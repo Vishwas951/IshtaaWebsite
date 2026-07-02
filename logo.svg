@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220">
+  <!-- Ishtaa mandala mark (SVG recreation — replace with exported brand asset if preferred) -->
+  <g fill="none" stroke-width="7" stroke-linejoin="round">
+    <g stroke="#002366">
+      <path d="M0,-100 C28,-66 28,-34 0,0 C-28,-34 -28,-66 0,-100 Z"/>
+      <path d="M0,-100 C28,-66 28,-34 0,0 C-28,-34 -28,-66 0,-100 Z" transform="rotate(90)"/>
+      <path d="M0,-100 C28,-66 28,-34 0,0 C-28,-34 -28,-66 0,-100 Z" transform="rotate(180)"/>
+      <path d="M0,-100 C28,-66 28,-34 0,0 C-28,-34 -28,-66 0,-100 Z" transform="rotate(270)"/>
+    </g>
+    <g stroke="#BC8E33">
+      <path d="M0,-100 C28,-66 28,-34 0,0 C-28,-34 -28,-66 0,-100 Z" transform="rotate(45)"/>
+      <path d="M0,-100 C28,-66 28,-34 0,0 C-28,-34 -28,-66 0,-100 Z" transform="rotate(135)"/>
+      <path d="M0,-100 C28,-66 28,-34 0,0 C-28,-34 -28,-66 0,-100 Z" transform="rotate(225)"/>
+      <path d="M0,-100 C28,-66 28,-34 0,0 C-28,-34 -28,-66 0,-100 Z" transform="rotate(315)"/>
+    </g>
+    <g stroke="#C25F2F" stroke-width="6">
+      <path d="M0,-62 C18,-42 18,-20 0,0 C-18,-20 -18,-42 0,-62 Z" transform="rotate(22.5)"/>
+      <path d="M0,-62 C18,-42 18,-20 0,0 C-18,-20 -18,-42 0,-62 Z" transform="rotate(112.5)"/>
+      <path d="M0,-62 C18,-42 18,-20 0,0 C-18,-20 -18,-42 0,-62 Z" transform="rotate(202.5)"/>
+      <path d="M0,-62 C18,-42 18,-20 0,0 C-18,-20 -18,-42 0,-62 Z" transform="rotate(292.5)"/>
+    </g>
+    <g stroke="#D08148" stroke-width="6">
+      <path d="M0,-62 C18,-42 18,-20 0,0 C-18,-20 -18,-42 0,-62 Z" transform="rotate(67.5)"/>
+      <path d="M0,-62 C18,-42 18,-20 0,0 C-18,-20 -18,-42 0,-62 Z" transform="rotate(157.5)"/>
+      <path d="M0,-62 C18,-42 18,-20 0,0 C-18,-20 -18,-42 0,-62 Z" transform="rotate(247.5)"/>
+      <path d="M0,-62 C18,-42 18,-20 0,0 C-18,-20 -18,-42 0,-62 Z" transform="rotate(337.5)"/>
+    </g>
+  </g>
+</svg>
