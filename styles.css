@@ -354,8 +354,8 @@ footer {
   padding: 64px 0 36px;
   margin-top: 60px;
 }
-/* Footer uses the vertical lockup: mark above wordmark + tagline */
-footer .brand-lockup { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+footer .foot-col .brand-lockup { display: inline-flex; align-items: center; gap: 12px; }
+footer .brand-mark { filter: brightness(0) invert(1); }
 footer .brand-word { background-color: #fff; }
 footer .brand-tag { color: rgba(255, 255, 255, 0.7); }
 .foot-grid { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
@@ -400,21 +400,20 @@ footer .brand-tag { color: rgba(255, 255, 255, 0.7); }
 }
 
 /* Diet filter toggles (Swiggy-style) */
+/* Floating diet-filter FAB, stacked above the MENU FAB (bottom right) */
 .filter-bar {
+  position: fixed;
+  right: 22px;
+  bottom: 104px;
+  z-index: 90;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 32px;
-  flex-wrap: wrap;
-  margin: 36px auto 0;
-  width: max-content;
-  max-width: calc(100% - 48px);
-  padding: 10px 28px;
-  border-radius: var(--radius-pill);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
 }
-@media (max-width: 480px) {
-  .filter-bar { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 24px; }
-}
+body:has(.tray.visible) .filter-bar { bottom: 170px; }
 .diet-toggle {
   display: inline-flex;
   align-items: center;
@@ -703,6 +702,10 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   .tray.visible { transform: translateY(0); }
   .fab { right: 14px; bottom: 24px; height: 54px; padding: 0 20px; }
   .fab-panel { right: 14px; }
+  .filter-bar { right: 14px; bottom: 94px; }
   body:has(.tray.visible) .fab { bottom: 88px; }
   body:has(.tray.visible) .fab-panel { bottom: 152px; }
+  body:has(.tray.visible) .filter-bar { bottom: 158px; }
+  .nav ul { gap: 0; }
+  .nav ul a { padding: 8px 8px; }
 }
