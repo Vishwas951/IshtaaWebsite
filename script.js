@@ -111,12 +111,20 @@ if (tray) {
     for (const [name, { price, qty }] of cart) {
       count += qty;
       subtotal += price * qty;
+      // Built with DOM APIs (not innerHTML) so item names can never inject markup
       const row = document.createElement("div");
       row.className = "t-row";
-      row.innerHTML =
-        `<span class="t-name">${qty} × ${name}</span>` +
-        `<span>${fmt(price * qty)}</span>` +
-        `<button class="t-x" aria-label="Remove ${name}" data-remove="${name}">✕</button>`;
+      const nm = document.createElement("span");
+      nm.className = "t-name";
+      nm.textContent = `${qty} × ${name}`;
+      const amt = document.createElement("span");
+      amt.textContent = fmt(price * qty);
+      const x = document.createElement("button");
+      x.className = "t-x";
+      x.textContent = "✕";
+      x.setAttribute("aria-label", `Remove ${name}`);
+      x.dataset.remove = name;
+      row.append(nm, amt, x);
       els.items.appendChild(row);
     }
     const svc = els.service.checked ? subtotal * TAX_CONFIG.serviceChargeRate : 0;
@@ -164,6 +172,19 @@ if (tray) {
   els.service.addEventListener("change", render);
   els.sst.addEventListener("change", render);
   els.clear.addEventListener("click", () => { cart.clear(); render(); });
+}
+
+// ---------------------------------------------------------------------
+// Cursor spotlight on glass cards (hover devices only)
+// ---------------------------------------------------------------------
+if (window.matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".glass-hover").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - r.left + "px");
+      card.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  });
 }
 
 // ---------------------------------------------------------------------

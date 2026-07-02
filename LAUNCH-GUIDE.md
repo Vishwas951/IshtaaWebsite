@@ -16,6 +16,10 @@ Your domain is already on Hostinger, so this takes about 10 minutes.
    - `wave.svg`
    - `robots.txt`
    - `sitemap.xml`
+   - `.htaccess` (security headers — upload this too; enable "show hidden files" in File Manager)
+
+   **Upload ONLY these files** — never the `.git`, `.claude` or `.agents` folders
+   (they contain local history/tooling and must not be public).
 4. Visit https://www.ishtaa.my — the site should be live.
 5. In hPanel, enable **free SSL** (Security → SSL) if not already active, and turn on "Force HTTPS". Google will not rank an http-only site well.
 
