@@ -158,9 +158,30 @@ if (tray) {
 
   els.bar.addEventListener("click", () => {
     const open = tray.classList.toggle("open");
+    els.bar.setAttribute("aria-expanded", open);
     els.hint.textContent = open ? "Hide ▾" : "View estimate ▴";
   });
   els.service.addEventListener("change", render);
   els.sst.addEventListener("change", render);
   els.clear.addEventListener("click", () => { cart.clear(); render(); });
 }
+
+// ---------------------------------------------------------------------
+// Accessible names for menu controls and dietary indicators
+// ---------------------------------------------------------------------
+document.querySelectorAll(".stepper").forEach((s) => {
+  const item = s.dataset.item;
+  s.querySelector(".plus")?.setAttribute("aria-label", `Add ${item}`);
+  s.querySelector(".minus")?.setAttribute("aria-label", `Remove ${item}`);
+});
+document.querySelectorAll(".mini-add").forEach((b) => {
+  b.setAttribute("aria-label", `Add ${b.dataset.item}`);
+});
+document.querySelectorAll(".veg-ind").forEach((el) => {
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", "Vegetarian");
+});
+document.querySelectorAll(".nonveg-ind").forEach((el) => {
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", el.title || "Non-vegetarian");
+});
