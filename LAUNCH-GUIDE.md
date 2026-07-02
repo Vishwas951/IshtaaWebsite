@@ -11,7 +11,7 @@ Your domain is already on Hostinger, so this takes about 10 minutes.
    - `menu.html`
    - `styles.css`
    - `script.js`
-   - `logo.svg`
+   - `brand-mark.svg`
    - `wordmark.svg`
    - `wave.svg`
    - `robots.txt`
@@ -60,8 +60,8 @@ Your website supports the ranking; your Business Profile IS the ranking for
 | Item | Where to update |
 |---|---|
 | Confirm SST / service charge rates with accountant | `script.js` top — `TAX_CONFIG` (currently 10% service, 6% SST) |
-| ~~Real logo file~~ | Done — official flower mark (`logo.svg`) + script wordmark (`wordmark.svg`) integrated |
-| Exact map pin | Send a Google Maps share link / coordinates for the restaurant — geocoders can't resolve unit "1A"; links + embed will be hardcoded to the pin |
+| ~~Real logo file~~ | Done — official flower mark (`brand-mark.svg`) + script wordmark (`wordmark.svg`) integrated |
+| ~~Exact map pin~~ | Done — Waze/Apple short links + Google coordinates (3.055611, 101.789444) wired into links, embed and schema |
 | Phone / WhatsApp / socials | `index.html` + `menu.html` Contact blocks + add `"telephone"` to JSON-LD in `index.html` |
 | Confirm hours (site says Tue–Sun 11–10, Mon closed) | `index.html` hours block + JSON-LD `openingHoursSpecification` |
 | Real photos when renovation done | Add to dish cards + Business Profile + `"image"` in JSON-LD |
