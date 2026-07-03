@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" preserveAspectRatio="none">
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path stroke="#BC8E33" d="M-20,62 C240,22 480,102 720,66 C960,30 1200,106 1460,62"/>
+    <path stroke="#BC8E33" d="M-20,106 C240,66 480,146 720,110 C960,74 1200,150 1460,106"/>
+    <path stroke="#BC8E33" d="M-20,150 C240,110 480,190 720,154 C960,118 1200,194 1460,150"/>
+    <path stroke="#BC8E33" d="M-20,194 C240,154 480,234 720,198 C960,162 1200,238 1460,194"/>
+    <path stroke="#BC8E33" d="M-20,238 C240,198 480,278 720,242 C960,206 1200,282 1460,238"/>
+  </g>
+</svg>

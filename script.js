@@ -93,10 +93,84 @@ if (vegToggle && nonvegToggle) {
 
   vegToggle.addEventListener("click", () => { mode = mode === "veg" ? null : "veg"; applyMenuFilters(); });
   nonvegToggle.addEventListener("click", () => { mode = mode === "nonveg" ? null : "nonveg"; applyMenuFilters(); });
+
+  // Live suggestions (Spotlight-style) under the search field
+  const suggestBox = document.getElementById("searchSuggest");
+  const searchIndex = [
+    ...[...document.querySelectorAll(".dish")].map((d) => ({
+      name: d.querySelector("h3").textContent,
+      price: d.querySelector(".price")?.textContent || "",
+      el: d,
+    })),
+    ...[...document.querySelectorAll(".bev-table tbody tr")].map((tr) => ({
+      name: tr.cells[0].textContent.trim().replace(/\s+/g, " "),
+      price: "",
+      el: tr,
+    })),
+  ];
+  let activeIdx = -1;
+
+  function pickSuggestion(item) {
+    menuSearch.value = item.name;
+    query = item.name.toLowerCase();
+    applyMenuFilters();
+    hideSuggestions();
+    item.el.scrollIntoView({ block: "center" });
+  }
+
+  function hideSuggestions() {
+    if (!suggestBox) return;
+    suggestBox.hidden = true;
+    activeIdx = -1;
+    menuSearch.setAttribute("aria-expanded", "false");
+  }
+
+  function renderSuggestions() {
+    if (!suggestBox) return;
+    if (!query) { hideSuggestions(); return; }
+    const matches = searchIndex.filter((it) => it.name.toLowerCase().includes(query)).slice(0, 7);
+    suggestBox.textContent = "";
+    activeIdx = -1;
+    if (!matches.length) { hideSuggestions(); return; }
+    matches.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const n = document.createElement("span");
+      n.textContent = it.name;
+      b.appendChild(n);
+      if (it.price) {
+        const p = document.createElement("span");
+        p.className = "s-price";
+        p.textContent = it.price;
+        b.appendChild(p);
+      }
+      // mousedown fires before the input's blur, so the pick always lands
+      b.addEventListener("mousedown", (ev) => { ev.preventDefault(); pickSuggestion(it); });
+      suggestBox.appendChild(b);
+    });
+    suggestBox.hidden = false;
+    menuSearch.setAttribute("aria-expanded", "true");
+  }
+
   menuSearch?.addEventListener("input", () => {
     query = menuSearch.value.trim().toLowerCase();
     applyMenuFilters();
+    renderSuggestions();
   });
+  menuSearch?.addEventListener("keydown", (e) => {
+    const btns = suggestBox ? [...suggestBox.querySelectorAll("button")] : [];
+    if (e.key === "Escape") { hideSuggestions(); return; }
+    if (!btns.length || suggestBox.hidden) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIdx = (activeIdx + (e.key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length;
+      btns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+    } else if (e.key === "Enter" && activeIdx >= 0) {
+      e.preventDefault();
+      btns[activeIdx].dispatchEvent(new MouseEvent("mousedown"));
+    }
+  });
+  menuSearch?.addEventListener("blur", () => setTimeout(hideSuggestions, 150));
 }
 
 // ---------------------------------------------------------------------

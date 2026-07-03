@@ -156,13 +156,17 @@
       </div>
       <div class="menu-search glass">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="menuSearch" placeholder="Search the menu — try &ldquo;varuval&rdquo; or &ldquo;chai&rdquo;" aria-label="Search the menu">
+        <input type="search" id="menuSearch" placeholder="Search the menu — try &ldquo;varuval&rdquo; or &ldquo;chai&rdquo;" aria-label="Search the menu" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list" autocomplete="off">
+        <div class="search-suggest" id="searchSuggest" hidden></div>
       </div>
       <p class="small-note">All prices in RM · Tap ADD on any dish to estimate your bill — nothing is ordered or paid online.</p>
     </div>
   </header>
 
-  <div class="wave-band" aria-hidden="true"><img src="wave.svg" alt="" loading="lazy"></div>
+  <div class="wave-band" aria-hidden="true">
+    <img class="wave-navy" src="wave-navy.svg" alt="" loading="lazy">
+    <img class="wave-gold" src="wave-gold.svg" alt="" loading="lazy">
+  </div>
 
   <main id="main">
     <p class="no-results" id="noResults" hidden>Nothing on the menu matches that — try another word, like &ldquo;chicken&rdquo; or &ldquo;rice&rdquo;.</p>
