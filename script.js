@@ -44,23 +44,31 @@ if (fabBtn && fabPanel) {
 }
 
 // ---------------------------------------------------------------------
-// Veg / Non-Veg filter toggles (mutually exclusive, Swiggy-style)
+// Menu filters: veg/non-veg toggles + text search, combined
 // ---------------------------------------------------------------------
 const vegToggle = document.getElementById("vegToggle");
 const nonvegToggle = document.getElementById("nonvegToggle");
+const menuSearch = document.getElementById("menuSearch");
 if (vegToggle && nonvegToggle) {
   let mode = null; // null | "veg" | "nonveg"
+  let query = "";
 
-  function applyDietFilter() {
-    // Dish cards: infer diet from indicator
+  function applyMenuFilters() {
+    // Dish cards: diet from indicator, text from full card content
     document.querySelectorAll(".dish").forEach((card) => {
       const isVeg = !!card.querySelector(".veg-ind");
-      const hide = (mode === "veg" && !isVeg) || (mode === "nonveg" && isVeg);
-      card.style.display = hide ? "none" : "";
+      const dietOk = !((mode === "veg" && !isVeg) || (mode === "nonveg" && isVeg));
+      const textOk = !query || card.textContent.toLowerCase().includes(query);
+      card.style.display = dietOk && textOk ? "" : "none";
     });
-    // Beverage tables are vegetarian
+    // Beverage rows (all vegetarian): match on drink name
+    document.querySelectorAll(".bev-table tbody tr").forEach((tr) => {
+      const ok = mode !== "nonveg" && (!query || tr.cells[0].textContent.toLowerCase().includes(query));
+      tr.style.display = ok ? "" : "none";
+    });
     document.querySelectorAll(".bev-wrap").forEach((w) => {
-      w.style.display = mode === "nonveg" ? "none" : "";
+      const any = [...w.querySelectorAll("tbody tr")].some((tr) => tr.style.display !== "none");
+      w.style.display = any ? "" : "none";
     });
     // Hide sections left with nothing visible
     document.querySelectorAll(".menu-section").forEach((sec) => {
@@ -72,6 +80,10 @@ if (vegToggle && nonvegToggle) {
       const sec = document.querySelector(a.getAttribute("href"));
       a.style.display = sec && sec.style.display === "none" ? "none" : "";
     });
+    // Empty state
+    const anySection = [...document.querySelectorAll(".menu-section")].some((s) => s.style.display !== "none");
+    const noRes = document.getElementById("noResults");
+    if (noRes) noRes.hidden = anySection;
     // Reflect state on the switches
     vegToggle.classList.toggle("on", mode === "veg");
     nonvegToggle.classList.toggle("on", mode === "nonveg");
@@ -79,8 +91,12 @@ if (vegToggle && nonvegToggle) {
     nonvegToggle.setAttribute("aria-pressed", mode === "nonveg");
   }
 
-  vegToggle.addEventListener("click", () => { mode = mode === "veg" ? null : "veg"; applyDietFilter(); });
-  nonvegToggle.addEventListener("click", () => { mode = mode === "nonveg" ? null : "nonveg"; applyDietFilter(); });
+  vegToggle.addEventListener("click", () => { mode = mode === "veg" ? null : "veg"; applyMenuFilters(); });
+  nonvegToggle.addEventListener("click", () => { mode = mode === "nonveg" ? null : "nonveg"; applyMenuFilters(); });
+  menuSearch?.addEventListener("input", () => {
+    query = menuSearch.value.trim().toLowerCase();
+    applyMenuFilters();
+  });
 }
 
 // ---------------------------------------------------------------------

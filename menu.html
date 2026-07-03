@@ -154,6 +154,10 @@
         <button class="diet-toggle veg" id="vegToggle" aria-pressed="false"><span class="sw" aria-hidden="true"></span> Veg only</button>
         <button class="diet-toggle nonveg" id="nonvegToggle" aria-pressed="false"><span class="sw" aria-hidden="true"></span> Non-Veg only</button>
       </div>
+      <div class="menu-search glass">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="menuSearch" placeholder="Search the menu — try &ldquo;varuval&rdquo; or &ldquo;chai&rdquo;" aria-label="Search the menu">
+      </div>
       <p class="small-note">All prices in RM · Tap ADD on any dish to estimate your bill — nothing is ordered or paid online.</p>
     </div>
   </header>
@@ -161,6 +165,7 @@
   <div class="wave-band" aria-hidden="true"><img src="wave.svg" alt="" loading="lazy"></div>
 
   <main id="main">
+    <p class="no-results" id="noResults" hidden>Nothing on the menu matches that — try another word, like &ldquo;chicken&rdquo; or &ldquo;rice&rdquo;.</p>
     <!-- NASI LEMAK -->
     <section class="menu-section" id="nasi-lemak">
       <div class="wrap">

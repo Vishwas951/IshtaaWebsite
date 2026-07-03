@@ -14,6 +14,7 @@ Your domain is already on Hostinger, so this takes about 10 minutes.
    - `brand-mark.svg`
    - `wordmark.svg`
    - `wave.svg`
+   - `waze-icon.svg`, `google-maps-icon.svg`, `apple-maps-icon.svg`
    - `robots.txt`
    - `sitemap.xml`
    - `.htaccess` (security headers — upload this too; enable "show hidden files" in File Manager)
