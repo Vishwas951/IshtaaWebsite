@@ -130,9 +130,11 @@ footer :focus-visible,
   transform: translateY(-5px);
   box-shadow: 0 26px 56px rgba(33, 44, 98, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
-/* Gold spotlight that follows the cursor inside hovered cards */
+/* Gold spotlight that follows the cursor inside hovered glass surfaces */
 @media (hover: hover) {
-  .glass-hover::after {
+  .glass-hover::after,
+  .nav::after,
+  .menu-search::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -142,7 +144,9 @@ footer :focus-visible,
     transition: opacity 0.35s;
     pointer-events: none;
   }
-  .glass-hover:hover::after { opacity: 1; }
+  .glass-hover:hover::after,
+  .nav:hover::after,
+  .menu-search:hover::after { opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------
@@ -160,7 +164,9 @@ footer :focus-visible,
   padding: 8px 10px 8px 18px;
   border-radius: var(--radius-pill);
 }
-.nav ul { display: flex; flex: 1; justify-content: center; gap: 8px; list-style: none; align-items: center; }
+/* Absolutely centered so links sit in the exact same spot on every page,
+   regardless of how wide the CTA label is */
+.nav ul { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; list-style: none; align-items: center; }
 .nav ul a {
   padding: 10px 16px;
   border-radius: var(--radius-pill);
@@ -812,6 +818,6 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   body:has(.tray.visible) .fab { bottom: 88px; }
   body:has(.tray.visible) .fab-panel { bottom: 152px; }
   body:has(.tray.visible) .filter-bar { bottom: 88px; }
-  .nav ul { gap: 0; }
+  .nav ul { position: static; transform: none; flex: 1; justify-content: center; gap: 0; }
   .nav ul a { padding: 8px 8px; }
 }

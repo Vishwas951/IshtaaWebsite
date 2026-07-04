@@ -53,17 +53,24 @@ if (vegToggle && nonvegToggle) {
   let mode = null; // null | "veg" | "nonveg"
   let query = "";
 
+  // Every typed word must appear somewhere in the text, any order —
+  // "chicken lemak" and "nasi chicken" both find Nasi Lemak with Chicken
+  function textMatches(text) {
+    const t = text.toLowerCase();
+    return query.split(/\s+/).filter(Boolean).every((tok) => t.includes(tok));
+  }
+
   function applyMenuFilters() {
     // Dish cards: diet from indicator, text from full card content
     document.querySelectorAll(".dish").forEach((card) => {
       const isVeg = !!card.querySelector(".veg-ind");
       const dietOk = !((mode === "veg" && !isVeg) || (mode === "nonveg" && isVeg));
-      const textOk = !query || card.textContent.toLowerCase().includes(query);
+      const textOk = !query || textMatches(card.textContent);
       card.style.display = dietOk && textOk ? "" : "none";
     });
     // Beverage rows (all vegetarian): match on drink name
     document.querySelectorAll(".bev-table tbody tr").forEach((tr) => {
-      const ok = mode !== "nonveg" && (!query || tr.cells[0].textContent.toLowerCase().includes(query));
+      const ok = mode !== "nonveg" && (!query || textMatches(tr.cells[0].textContent));
       tr.style.display = ok ? "" : "none";
     });
     document.querySelectorAll(".bev-wrap").forEach((w) => {
@@ -128,7 +135,7 @@ if (vegToggle && nonvegToggle) {
   function renderSuggestions() {
     if (!suggestBox) return;
     if (!query) { hideSuggestions(); return; }
-    const matches = searchIndex.filter((it) => it.name.toLowerCase().includes(query)).slice(0, 7);
+    const matches = searchIndex.filter((it) => textMatches(it.name)).slice(0, 7);
     suggestBox.textContent = "";
     activeIdx = -1;
     if (!matches.length) { hideSuggestions(); return; }
@@ -268,7 +275,7 @@ if (tray) {
 // Cursor spotlight on glass cards (hover devices only)
 // ---------------------------------------------------------------------
 if (window.matchMedia("(hover: hover)").matches) {
-  document.querySelectorAll(".glass-hover").forEach((card) => {
+  document.querySelectorAll(".glass-hover, .nav, .menu-search").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", e.clientX - r.left + "px");
