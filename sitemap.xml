@@ -1,15 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.ishtaa.my/</loc>
-    <lastmod>2026-07-02</lastmod>
+    <lastmod>2026-07-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ishtaa.my/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.ishtaa.my/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.ishtaa.my/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.ishtaa.my/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ishtaa.my/"/>
   </url>
   <url>
     <loc>https://www.ishtaa.my/menu.html</loc>
-    <lastmod>2026-07-02</lastmod>
+    <lastmod>2026-07-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ishtaa.my/menu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.ishtaa.my/zh/menu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.ishtaa.my/ja/menu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.ishtaa.my/ko/menu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ishtaa.my/menu.html"/>
+  </url>
+  <url>
+    <loc>https://www.ishtaa.my/zh/</loc>
+    <lastmod>2026-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ishtaa.my/zh/menu.html</loc>
+    <lastmod>2026-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ishtaa.my/ja/</loc>
+    <lastmod>2026-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ishtaa.my/ja/menu.html</loc>
+    <lastmod>2026-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ishtaa.my/ko/</loc>
+    <lastmod>2026-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ishtaa.my/ko/menu.html</loc>
+    <lastmod>2026-07-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

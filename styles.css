@@ -189,6 +189,53 @@ footer :focus-visible,
 }
 .nav .cta:hover { transform: scale(1.04); box-shadow: 0 12px 26px rgba(33, 44, 98, 0.4); }
 
+/* Language switcher */
+.lang { position: relative; margin-left: auto; margin-right: 10px; }
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: none;
+  color: var(--ink-dim);
+  font: 600 0.82rem var(--font-head);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s;
+}
+.lang-btn:hover { color: var(--navy); background: rgba(33, 44, 98, 0.07); }
+.lang-btn svg { width: 17px; height: 17px; }
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 110;
+  min-width: 150px;
+  padding: 8px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.94), rgba(255,255,255,0.8));
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 1px var(--glass-border), 0 30px 70px rgba(33, 44, 98, 0.22);
+}
+.lang-menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+}
+.lang-menu a:hover { background: rgba(33, 44, 98, 0.08); color: var(--navy); }
+.lang-menu a[aria-current] { color: var(--navy); font-weight: 600; }
+
+/* CJK font fallbacks per locale (Noto loaded only on those pages) */
+html[lang="zh-CN"] { --font-body: "Inter", "Noto Sans SC", -apple-system, sans-serif; --font-head: "Montserrat", "Noto Sans SC", sans-serif; --font-display: "Cormorant Garamond", "Noto Sans SC", Georgia, serif; }
+html[lang="ja"] { --font-body: "Inter", "Noto Sans JP", -apple-system, sans-serif; --font-head: "Montserrat", "Noto Sans JP", sans-serif; --font-display: "Cormorant Garamond", "Noto Sans JP", Georgia, serif; }
+html[lang="ko"] { --font-body: "Inter", "Noto Sans KR", -apple-system, sans-serif; --font-head: "Montserrat", "Noto Sans KR", sans-serif; --font-display: "Cormorant Garamond", "Noto Sans KR", Georgia, serif; }
+
 /* --------------------------------------------------------------------------
    Buttons & links
    -------------------------------------------------------------------------- */
@@ -820,4 +867,7 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   body:has(.tray.visible) .filter-bar { bottom: 88px; }
   .nav ul { position: static; transform: none; flex: 1; justify-content: center; gap: 0; }
   .nav ul a { padding: 8px 8px; }
+  .lang { margin-right: 6px; }
+  .lang-btn { padding: 8px 9px; }
+  .lang-btn .lang-cur { display: none; }
 }

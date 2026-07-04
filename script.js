@@ -10,6 +10,31 @@ const TAX_CONFIG = {
 };
 
 // ---------------------------------------------------------------------
+// UI strings per language (page language comes from <html lang>)
+// ---------------------------------------------------------------------
+const L10N = {
+  "zh-CN": { item: "项", items: "项", view: "查看账单 ▴", hide: "收起 ▾", add: "添加", remove: "移除" },
+  "ja":    { item: "品", items: "品", view: "会計を見る ▴", hide: "閉じる ▾", add: "追加", remove: "削除" },
+  "ko":    { item: "개", items: "개", view: "예상 금액 보기 ▴", hide: "접기 ▾", add: "추가", remove: "삭제" },
+}[document.documentElement.lang] || { item: "item", items: "items", view: "View estimate ▴", hide: "Hide ▾", add: "Add", remove: "Remove" };
+
+// ---------------------------------------------------------------------
+// Language switcher dropdown
+// ---------------------------------------------------------------------
+const langBtn = document.getElementById("langBtn");
+const langMenu = document.getElementById("langMenu");
+if (langBtn && langMenu) {
+  langBtn.addEventListener("click", () => {
+    const open = langMenu.hidden;
+    langMenu.hidden = !open;
+    langBtn.setAttribute("aria-expanded", open);
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".lang")) { langMenu.hidden = true; langBtn.setAttribute("aria-expanded", "false"); }
+  });
+}
+
+// ---------------------------------------------------------------------
 // Scroll-reveal
 // ---------------------------------------------------------------------
 const io = new IntersectionObserver(
@@ -219,7 +244,7 @@ if (tray) {
       const x = document.createElement("button");
       x.className = "t-x";
       x.textContent = "✕";
-      x.setAttribute("aria-label", `Remove ${name}`);
+      x.setAttribute("aria-label", `${L10N.remove} ${name}`);
       x.dataset.remove = name;
       row.append(nm, amt, x);
       els.items.appendChild(row);
@@ -230,7 +255,7 @@ if (tray) {
     els.serviceAmt.textContent = fmt(svc);
     els.sstAmt.textContent = fmt(sst);
     els.total.textContent = fmt(subtotal + svc + sst);
-    els.summary.textContent = `${count} item${count === 1 ? "" : "s"} · ${fmt(subtotal + svc + sst)}`;
+    els.summary.textContent = `${count} ${count === 1 ? L10N.item : L10N.items} · ${fmt(subtotal + svc + sst)}`;
     tray.classList.toggle("visible", count > 0);
     if (count === 0) tray.classList.remove("open");
     // sync steppers
@@ -264,7 +289,7 @@ if (tray) {
   els.bar.addEventListener("click", () => {
     const open = tray.classList.toggle("open");
     els.bar.setAttribute("aria-expanded", open);
-    els.hint.textContent = open ? "Hide ▾" : "View estimate ▴";
+    els.hint.textContent = open ? L10N.hide : L10N.view;
   });
   els.service.addEventListener("change", render);
   els.sst.addEventListener("change", render);
@@ -289,11 +314,11 @@ if (window.matchMedia("(hover: hover)").matches) {
 // ---------------------------------------------------------------------
 document.querySelectorAll(".stepper").forEach((s) => {
   const item = s.dataset.item;
-  s.querySelector(".plus")?.setAttribute("aria-label", `Add ${item}`);
-  s.querySelector(".minus")?.setAttribute("aria-label", `Remove ${item}`);
+  s.querySelector(".plus")?.setAttribute("aria-label", `${L10N.add} ${item}`);
+  s.querySelector(".minus")?.setAttribute("aria-label", `${L10N.remove} ${item}`);
 });
 document.querySelectorAll(".mini-add").forEach((b) => {
-  b.setAttribute("aria-label", `Add ${b.dataset.item}`);
+  b.setAttribute("aria-label", `${L10N.add} ${b.dataset.item}`);
 });
 document.querySelectorAll(".veg-ind").forEach((el) => {
   el.setAttribute("role", "img");
