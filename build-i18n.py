@@ -16,7 +16,8 @@ LANGS = {
 }
 
 ASSETS = ["styles.css", "script.js", "brand-mark.svg", "wave-navy.svg", "wave-gold.svg",
-          "waze-icon.svg", "google-maps-icon.svg", "apple-maps-icon.svg"]
+          "waze-icon.svg", "google-maps-icon.svg", "apple-maps-icon.svg",
+          "instagram-icon.svg", "facebook-icon.svg"]
 
 T = {
 "zh": {
@@ -28,7 +29,7 @@ T = {
  "Mon: Closed": "周一：休息", "Tue–Sun: 11 AM – 10 PM": "周二至周日 11 AM – 10 PM",
  "Monday: <span class=\"closed\">Closed</span>": "周一：<span class=\"closed\">休息</span>",
  "Tuesday – Sunday: 11:00 AM – 10:00 PM": "周二至周日 11:00 AM – 10:00 PM",
- "Phone &amp; socials<br>coming soon": "电话与社交平台<br>即将上线",
+ "Phone coming soon": "电话即将开通",
  "© 2026 Ishtaa Sdn. Bhd. All rights reserved.": "© 2026 Ishtaa Sdn. Bhd. 版权所有。",
  # ---- index head/meta ----
  "Ishtaa — South Indian Fusion Kitchen in Bandar Mahkota Cheras, Selangor": "Ishtaa — Bandar Mahkota Cheras 的南印度融合餐厅（雪兰莪）",
@@ -155,7 +156,7 @@ T = {
  "Mon: Closed": "月曜：定休", "Tue–Sun: 11 AM – 10 PM": "火〜日 11 AM – 10 PM",
  "Monday: <span class=\"closed\">Closed</span>": "月曜日：<span class=\"closed\">定休日</span>",
  "Tuesday – Sunday: 11:00 AM – 10:00 PM": "火曜日〜日曜日：11:00 AM – 10:00 PM",
- "Phone &amp; socials<br>coming soon": "電話・SNSは<br>近日公開",
+ "Phone coming soon": "電話は近日公開",
  "© 2026 Ishtaa Sdn. Bhd. All rights reserved.": "© 2026 Ishtaa Sdn. Bhd. All rights reserved.",
  "Ishtaa — South Indian Fusion Kitchen in Bandar Mahkota Cheras, Selangor": "Ishtaa — 南インドフュージョンキッチン | Bandar Mahkota Cheras, Selangor",
  "Ishtaa is a South Indian fusion kitchen in Bandar Mahkota Cheras, Cheras, Selangor — where South Indian tradition meets Malaysian flavours: nasi lemak, banana leaf, signature ghee rice and more. Open Tue–Sun, 11am–10pm.": "IshtaaはセランゴールBandar Mahkota Cherasの南インドフュージョンレストラン。ナシレマ、バナナリーフ、特製ギーライスなど、南インドの伝統とマレーシアの味の融合。火〜日 11時〜22時営業。",
@@ -278,7 +279,7 @@ T = {
  "Mon: Closed": "월: 휴무", "Tue–Sun: 11 AM – 10 PM": "화–일 11 AM – 10 PM",
  "Monday: <span class=\"closed\">Closed</span>": "월요일: <span class=\"closed\">휴무</span>",
  "Tuesday – Sunday: 11:00 AM – 10:00 PM": "화요일–일요일: 11:00 AM – 10:00 PM",
- "Phone &amp; socials<br>coming soon": "전화·소셜 미디어<br>준비 중",
+ "Phone coming soon": "전화 준비 중",
  "© 2026 Ishtaa Sdn. Bhd. All rights reserved.": "© 2026 Ishtaa Sdn. Bhd. All rights reserved.",
  "Ishtaa — South Indian Fusion Kitchen in Bandar Mahkota Cheras, Selangor": "Ishtaa — 남인도 퓨전 키친 | Bandar Mahkota Cheras, Selangor",
  "Ishtaa is a South Indian fusion kitchen in Bandar Mahkota Cheras, Cheras, Selangor — where South Indian tradition meets Malaysian flavours: nasi lemak, banana leaf, signature ghee rice and more. Open Tue–Sun, 11am–10pm.": "Ishtaa는 셀랑고르 Bandar Mahkota Cheras의 남인도 퓨전 레스토랑입니다. 나시르막, 바나나 잎 정식, 시그니처 기 라이스 등 남인도 전통과 말레이시아 풍미의 만남. 화–일 11:00–22:00 영업.",
