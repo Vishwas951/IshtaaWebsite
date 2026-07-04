@@ -530,7 +530,29 @@ body:has(.tray.visible) .filter-bar { bottom: 96px; }
   outline: none;
 }
 .menu-search input::placeholder { color: var(--ink-faint); }
+/* Hide the browser's own search clear button so ours isn't duplicated */
+.menu-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .menu-search:focus-within { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+/* Clear (×) button — only visible once the field has text */
+.search-clear {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink-faint);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.menu-search:has(input:not(:placeholder-shown)) .search-clear { display: inline-flex; }
+.search-clear:hover { color: var(--navy); background: rgba(33, 44, 98, 0.07); }
+.search-clear svg { width: 17px; height: 17px; }
 .no-results { text-align: center; padding: 60px 24px 20px; color: var(--ink-dim); font-size: 1.05rem; }
 
 /* Live suggestions dropdown (Spotlight results panel) */

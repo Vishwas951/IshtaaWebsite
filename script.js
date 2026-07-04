@@ -203,6 +203,14 @@ if (vegToggle && nonvegToggle) {
     }
   });
   menuSearch?.addEventListener("blur", () => setTimeout(hideSuggestions, 150));
+
+  document.getElementById("searchClear")?.addEventListener("click", () => {
+    menuSearch.value = "";
+    query = "";
+    applyMenuFilters();
+    hideSuggestions();
+    menuSearch.focus();
+  });
 }
 
 // ---------------------------------------------------------------------
