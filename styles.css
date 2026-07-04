@@ -173,6 +173,7 @@ footer :focus-visible,
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--ink-dim);
+  white-space: nowrap; /* CJK labels break per-character without this */
   transition: color 0.3s, background 0.3s;
 }
 .nav ul a:hover { color: var(--navy); background: rgba(33, 44, 98, 0.07); }
@@ -182,6 +183,7 @@ footer :focus-visible,
   background: var(--navy);
   color: #fff;
   font-weight: 600;
+  white-space: nowrap;
   padding: 10px 20px;
   border-radius: var(--radius-pill);
   box-shadow: 0 8px 20px rgba(33, 44, 98, 0.3);
@@ -502,7 +504,7 @@ body:has(.tray.visible) .filter-bar { bottom: 96px; }
   align-items: center;
   gap: 14px;
   max-width: 560px;
-  margin: 36px auto 0;
+  margin: 32px auto; /* .menu-hero p overrides margins on the note below, so the bar owns both gaps */
   padding: 0 16px 0 22px;
   border-radius: 18px;
   background: linear-gradient(160deg, rgba(255,255,255,0.85), rgba(255,255,255,0.58)), var(--glass-tint);
@@ -599,7 +601,6 @@ body:has(.tray.visible) .filter-bar { bottom: 96px; }
   text-align: center;
   color: var(--ink-faint);
   font-size: 0.88rem;
-  margin: 32px auto 0;
   max-width: 60ch;
 }
 
@@ -622,7 +623,7 @@ main { counter-reset: msec; }
 .menu-section .sec-head .line { flex: 1; height: 2px; background: linear-gradient(90deg, rgba(188, 142, 51, 0.5), transparent); }
 .menu-section .sec-desc { color: var(--ink-dim); font-size: 1rem; max-width: 68ch; margin-bottom: 28px; }
 
-.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 16px; }
 .dish {
   padding: 22px 22px 20px;
   border-radius: var(--radius-md);
@@ -666,6 +667,9 @@ main { counter-reset: msec; }
 .stepper .qty { min-width: 26px; text-align: center; font-weight: 700; font-size: 0.95rem; color: var(--navy); }
 .stepper[data-qty="0"] .qty, .stepper[data-qty="0"] .minus { display: none; }
 .stepper[data-qty="0"] .plus::before { content: "ADD  "; font-size: 0.72rem; letter-spacing: 0.06em; font-weight: 700; }
+html[lang="zh-CN"] .stepper[data-qty="0"] .plus::before { content: "加入 "; letter-spacing: 0; }
+html[lang="ja"] .stepper[data-qty="0"] .plus::before { content: "追加 "; letter-spacing: 0; }
+html[lang="ko"] .stepper[data-qty="0"] .plus::before { content: "담기 "; letter-spacing: 0; }
 .stepper[data-qty="0"] .plus { width: auto; padding: 0 16px; }
 
 /* Beverage table rows */
@@ -851,12 +855,11 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   .nav ul li.hide-m { display: none; }
 }
 @media (max-width: 560px) {
-  .nav { padding: 7px 8px 7px 14px; }
-  .brand-mark { width: 34px; height: 36px; }
-  .brand-word { width: 86px; height: 26px; }
+  .nav { padding: 7px 6px 7px 10px; }
+  .brand-mark { width: 30px; height: 32px; }
+  .brand-word { width: 72px; height: 22px; }
+  .brand-lockup { gap: 7px; }
   .brand-tag { display: none; }
-  .nav ul a { padding: 8px 10px; font-size: 0.86rem; }
-  .nav .cta { padding: 9px 14px; font-size: 0.86rem; }
   .tray { width: calc(100% - 28px); left: 14px; transform: translateY(120%); }
   .tray.visible { transform: translateY(0); }
   .fab { right: 14px; bottom: 24px; height: 54px; padding: 0 20px; }
@@ -866,8 +869,15 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   body:has(.tray.visible) .fab-panel { bottom: 152px; }
   body:has(.tray.visible) .filter-bar { bottom: 88px; }
   .nav ul { position: static; transform: none; flex: 1; justify-content: center; gap: 0; }
-  .nav ul a { padding: 8px 8px; }
-  .lang { margin-right: 6px; }
+  .nav ul a { padding: 8px 6px; font-size: 0.84rem; }
+  .nav .cta { padding: 9px 11px; font-size: 0.84rem; }
+  .lang { margin-right: 4px; }
   .lang-btn { padding: 8px 9px; }
   .lang-btn .lang-cur { display: none; }
+}
+
+/* Very small phones: the flower mark alone carries the brand in the nav */
+@media (max-width: 430px) {
+  .nav .brand-word { display: none; }
+  .nav .brand-mark { width: 34px; height: 36px; }
 }
