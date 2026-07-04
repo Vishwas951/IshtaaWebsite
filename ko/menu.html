@@ -168,9 +168,11 @@
         <button class="diet-toggle veg" id="vegToggle" aria-pressed="false"><span class="sw" aria-hidden="true"></span> 채식만</button>
         <button class="diet-toggle nonveg" id="nonvegToggle" aria-pressed="false"><span class="sw" aria-hidden="true"></span> 육류·해산물만</button>
       </div>
-      <div class="menu-search glass">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="menuSearch" placeholder="메뉴 검색" aria-label="메뉴 검색" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list" autocomplete="off">
+      <div class="menu-search-wrap">
+        <div class="menu-search glass">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="menuSearch" placeholder="메뉴 검색" aria-label="메뉴 검색" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list" autocomplete="off">
+        </div>
         <div class="search-suggest" id="searchSuggest" hidden></div>
       </div>
       <p class="small-note">모든 가격은 RM 기준 · 메뉴의 '담기'를 눌러 예상 금액을 계산해보세요 — 온라인 주문·결제는 없습니다.</p>
