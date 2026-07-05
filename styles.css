@@ -607,29 +607,45 @@ body:has(.tray.visible) .filter-bar { bottom: 96px; }
   color: var(--ink-dim);
   padding: 7px 4px;
 }
+/* Switch container — rounded rect with a coloured border per type (Figma) */
 .diet-toggle .sw {
   position: relative;
-  width: 42px; height: 24px;
-  border-radius: var(--radius-pill);
-  background: rgba(18, 18, 18, 0.16);
-  transition: background 0.25s;
+  width: 50px; height: 28px;
+  border-radius: 8px;
+  border: 1.5px solid;
+  background: rgba(255, 255, 255, 0.55);
   flex-shrink: 0;
 }
-/* Knob is a rounded square carrying the Indian veg/non-veg symbol
-   (green circle / red triangle), coloured per type so each toggle reads
-   at a glance even before it is switched on. */
+.diet-toggle.veg .sw { border-color: #12b433; }
+.diet-toggle.nonveg .sw { border-color: #e74335; }
+/* Track — shorter grey pill inside the container; fills with the type
+   colour when switched on. */
+.diet-toggle .sw::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 6px; right: 6px;
+  height: 12px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-pill);
+  background: rgba(18, 18, 18, 0.18);
+  transition: background 0.25s;
+}
+.diet-toggle.veg.on .sw::before { background: #12b433; }
+.diet-toggle.nonveg.on .sw::before { background: #e74335; }
+/* Knob — white rounded square carrying the veg/non-veg symbol, taller than
+   the track so it sits proud of it exactly as in the Figma design. */
 .diet-toggle .sw::after {
   content: "";
   position: absolute;
-  top: 2px; left: 2px;
-  width: 20px; height: 20px;
-  border-radius: 5px;
-  background: #fff no-repeat center / 11px 11px;
+  top: 1.5px; left: 2px;
+  width: 22px; height: 22px;
+  border-radius: 6px;
   border: 1.5px solid;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  background: #fff no-repeat center / 12px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   transition: transform 0.25s;
 }
-.diet-toggle.on .sw::after { transform: translateX(18px); }
+.diet-toggle.on .sw::after { transform: translateX(21px); }
 .diet-toggle.veg .sw::after {
   border-color: #12b433;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%2312b433'/%3E%3C/svg%3E");
@@ -638,8 +654,6 @@ body:has(.tray.visible) .filter-bar { bottom: 96px; }
   border-color: #e74335;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3.5 13 12.5 3 12.5Z' fill='%23e74335'/%3E%3C/svg%3E");
 }
-.diet-toggle.veg.on .sw { background: #12b433; }
-.diet-toggle.nonveg.on .sw { background: #e74335; }
 .diet-toggle.on { color: var(--ink); }
 .small-note {
   text-align: center;
