@@ -3,3 +3,6 @@
 .agents/
 .impeccable/
 skills-lock.json
+
+# Local translation-review notes (not for deploy)
+notes-translation-review-*.md
