@@ -607,17 +607,16 @@ body:has(.tray.visible) .filter-bar { bottom: 96px; }
   color: var(--ink-dim);
   padding: 7px 4px;
 }
-/* Switch container — rounded rect with a coloured border per type (Figma) */
+/* Switch container — rounded rect with a neutral casing (colour lives only
+   on the inner knob). */
 .diet-toggle .sw {
   position: relative;
   width: 50px; height: 28px;
   border-radius: 8px;
-  border: 1.5px solid;
+  border: 1px solid rgba(18, 18, 18, 0.14);
   background: rgba(255, 255, 255, 0.55);
   flex-shrink: 0;
 }
-.diet-toggle.veg .sw { border-color: #12b433; }
-.diet-toggle.nonveg .sw { border-color: #e74335; }
 /* Track — shorter grey pill inside the container; fills with the type
    colour when switched on. */
 .diet-toggle .sw::before {
@@ -637,15 +636,16 @@ body:has(.tray.visible) .filter-bar { bottom: 96px; }
 .diet-toggle .sw::after {
   content: "";
   position: absolute;
-  top: 1.5px; left: 2px;
+  top: 50%; left: 2px;
   width: 22px; height: 22px;
   border-radius: 6px;
   border: 1.5px solid;
   background: #fff no-repeat center / 12px 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transform: translateY(-50%);
   transition: transform 0.25s;
 }
-.diet-toggle.on .sw::after { transform: translateX(21px); }
+.diet-toggle.on .sw::after { transform: translateY(-50%) translateX(22px); }
 .diet-toggle.veg .sw::after {
   border-color: #12b433;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%2312b433'/%3E%3C/svg%3E");
