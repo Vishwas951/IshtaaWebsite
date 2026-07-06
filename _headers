@@ -6,3 +6,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=15552000
+
+# Cache static assets (Cloudflare default is max-age=0, must-revalidate).
+# Stylesheet/script get a modest TTL (still iterating); images are stable.
+/*.css
+  Cache-Control: public, max-age=86400
+/*.js
+  Cache-Control: public, max-age=86400
+/*.svg
+  Cache-Control: public, max-age=2592000

@@ -1,4 +1,7 @@
 // Ishtaa — shared interactions
+// Apply web fonts without blocking first paint (the <link> is media="print")
+var _gf = document.getElementById("gfont"); if (_gf) _gf.media = "all";
+
 
 /* =====================================================================
    TAX / CHARGE CONFIGURATION — edit these two numbers when your
