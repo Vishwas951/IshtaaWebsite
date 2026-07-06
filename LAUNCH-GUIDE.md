@@ -17,6 +17,7 @@ Your domain is already on Hostinger, so this takes about 10 minutes.
    - `waze-icon.svg`, `google-maps-icon.svg`, `apple-maps-icon.svg`
    - `robots.txt`
    - `sitemap.xml`
+   - `llms.txt`
    - `.htaccess` (security headers — upload this too; enable "show hidden files" in File Manager)
 
    **Upload ONLY these files** — never the `.git`, `.claude` or `.agents` folders

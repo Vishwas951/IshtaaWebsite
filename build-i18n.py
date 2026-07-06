@@ -435,10 +435,12 @@ def localize(src_html, page, prefix, cfg, table):
         h = h.replace('rel="canonical" href="https://www.ishtaa.my/"', f'rel="canonical" href="https://www.ishtaa.my/{prefix}/"')
         h = h.replace('property="og:url" content="https://www.ishtaa.my/"', f'property="og:url" content="https://www.ishtaa.my/{prefix}/"')
         h = h.replace('"url": "https://www.ishtaa.my/"', f'"url": "https://www.ishtaa.my/{prefix}/"')
-        h = h.replace('"hasMenu": "https://www.ishtaa.my/menu.html"', f'"hasMenu": "https://www.ishtaa.my/{prefix}/menu.html"')
+        h = h.replace('"hasMenu": "https://www.ishtaa.my/menu"', f'"hasMenu": "https://www.ishtaa.my/{prefix}/menu"')
     else:
-        h = h.replace('https://www.ishtaa.my/menu.html"', f'https://www.ishtaa.my/{prefix}/menu.html"')  # canonical + og:url
-        h = h.replace('"@id": "https://www.ishtaa.my/{}/menu.html#menu"'.format(prefix), '"@id": "https://www.ishtaa.my/menu.html#menu"')  # keep entity id shared
+        # Targeted: only canonical + og:url get localised. hreflang/x-default and
+        # the shared schema @id must keep pointing at the English /menu URLs.
+        h = h.replace('rel="canonical" href="https://www.ishtaa.my/menu"', f'rel="canonical" href="https://www.ishtaa.my/{prefix}/menu"')
+        h = h.replace('property="og:url" content="https://www.ishtaa.my/menu"', f'property="og:url" content="https://www.ishtaa.my/{prefix}/menu"')
     # CJK font for this locale
     h = h.replace('&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap',
                   f'&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family={cfg["font"]}:wght@400;500;600;700&display=swap')
