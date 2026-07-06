@@ -93,12 +93,12 @@ if (vegToggle && nonvegToggle) {
     document.querySelectorAll(".dish").forEach((card) => {
       const isVeg = !!card.querySelector(".veg-ind");
       const dietOk = !((mode === "veg" && !isVeg) || (mode === "nonveg" && isVeg));
-      const textOk = !query || textMatches(card.textContent);
+      const textOk = !query || textMatches(card.textContent + " " + (card.dataset.en || ""));
       card.style.display = dietOk && textOk ? "" : "none";
     });
     // Beverage rows (all vegetarian): match on drink name
     document.querySelectorAll(".bev-table tbody tr").forEach((tr) => {
-      const ok = mode !== "nonveg" && (!query || textMatches(tr.cells[0].textContent));
+      const ok = mode !== "nonveg" && (!query || textMatches(tr.cells[0].textContent + " " + (tr.dataset.en || "")));
       tr.style.display = ok ? "" : "none";
     });
     document.querySelectorAll(".bev-wrap").forEach((w) => {
@@ -134,11 +134,13 @@ if (vegToggle && nonvegToggle) {
   const searchIndex = [
     ...[...document.querySelectorAll(".dish")].map((d) => ({
       name: d.querySelector("h3").textContent,
+      search: d.querySelector("h3").textContent + " " + (d.dataset.en || ""),
       price: d.querySelector(".price")?.textContent || "",
       el: d,
     })),
     ...[...document.querySelectorAll(".bev-table tbody tr")].map((tr) => ({
       name: tr.cells[0].textContent.trim().replace(/\s+/g, " "),
+      search: tr.cells[0].textContent + " " + (tr.dataset.en || ""),
       price: "",
       el: tr,
     })),
@@ -163,7 +165,7 @@ if (vegToggle && nonvegToggle) {
   function renderSuggestions() {
     if (!suggestBox) return;
     if (!query) { hideSuggestions(); return; }
-    const matches = searchIndex.filter((it) => textMatches(it.name)).slice(0, 7);
+    const matches = searchIndex.filter((it) => textMatches(it.search)).slice(0, 7);
     suggestBox.textContent = "";
     activeIdx = -1;
     if (!matches.length) { hideSuggestions(); return; }

@@ -536,6 +536,18 @@ def localize(src_html, page, prefix, cfg, table):
     h = h.replace('<span class="lang-cur">EN</span>', f'<span class="lang-cur">{cfg["label"]}</span>')
     h = h.replace(' hreflang="en" aria-current="true"', ' hreflang="en"')
     h = h.replace(f' hreflang="{code}" lang="{code}"', f' hreflang="{code}" lang="{code}" aria-current="true"')
+    # Inject English search aliases onto menu dishes/drinks so a localized page
+    # can still be searched with English keywords (the visible text is translated
+    # below, but data-en stays English — lowercase, so it never matches a dict key).
+    if page == "menu.html":
+        def _dish_en(m):
+            text = re.sub(r"<[^>]+>", " ", m.group(1))
+            text = re.sub(r"\s+", " ", text).strip().lower().replace('"', "")
+            return m.group(0).replace('<article class="dish', f'<article data-en="{text}" class="dish', 1)
+        h = re.sub(r'<article class="dish[^"]*">(.*?)</article>', _dish_en, h, flags=re.S)
+        h = re.sub(r'<tr><td>([^<]+)',
+                   lambda m: f'<tr data-en="{m.group(1).strip().lower()}"><td>{m.group(1)}', h)
+
     # -- text translation, longest strings first --
     for en, local in sorted(table.items(), key=lambda kv: -len(kv[0])):
         h = h.replace(en, local)
