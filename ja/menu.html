@@ -138,7 +138,7 @@
           { "@type": "MenuItem", "name": "Chai", "offers": { "@type": "Offer", "price": "4.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "Masala Chai", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "Mango Lassi", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Fresh Juices", "description": "Watermelon, Orange or Carrot", "offers": { "@type": "Offer", "price": "8.00", "priceCurrency": "MYR" } }
+          { "@type": "MenuItem", "name": "搾りたてジュース", "description": "スイカ・オレンジ・人参", "offers": { "@type": "Offer", "price": "8.00", "priceCurrency": "MYR" } }
         ]
       }
     ]
@@ -182,7 +182,7 @@
       <div class="menu-search-wrap">
         <div class="menu-search glass">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="menuSearch" placeholder="メニューを検索" aria-label="メニューを検索" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list" autocomplete="off">
+          <input type="search" id="menuSearch" placeholder="メニュー名や食材で検索" aria-label="メニューを検索" role="combobox" aria-expanded="false" aria-controls="searchSuggest" aria-autocomplete="list" autocomplete="off">
           <button type="button" class="search-clear" id="searchClear" aria-label="検索をクリア">
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -199,7 +199,7 @@
   </div>
 
   <main id="main">
-    <p class="no-results" id="noResults" hidden>該当するメニューがありません。チキンやライスなど別のキーワードでお試しください。</p>
+    <p class="no-results" id="noResults" hidden>検索結果が見つかりませんでした。「チキン」や「ライス」など、別のキーワードで検索してみてください。</p>
     <!-- NASI LEMAK -->
     <section class="menu-section" id="nasi-lemak">
       <div class="wrap">
@@ -234,7 +234,7 @@
     <section class="menu-section" id="ghee-rice">
       <div class="wrap">
         <div class="sec-head"><h2>特製ギーライス</h2><div class="line"></div></div>
-        <p class="sec-desc">香り高いギー・バガラライスに自家製カレーを合わせて。副菜、日替わり野菜2種、ライタ、ゆで卵、甘いセミヤ付き。</p>
+        <p class="sec-desc">スパイスと澄ましバター（ギー）の芳醇な香りをまとわせた自慢のギー・バガラライスに、自家製カレーを合わせて。日替わり野菜料理2種、爽やかなヨーグルトサラダ「ライタ」、ゆで卵、そして優しい甘さの伝統デザート「セミヤ・パヤサム」まで揃った、大満足のワンプレートです。</p>
         <div class="menu-grid">
           <article data-en="green chicken masala rm 28 slow-cooked with fresh mint, coriander and green chilies, made rich with cashew and creamy yogurt. − 0 +" class="dish glass glass-hover">
             <div class="top"><h3>Green Chicken Masala</h3><span class="price">RM 28</span></div>
@@ -274,7 +274,7 @@
     <section class="menu-section" id="banana-leaf">
       <div class="wrap">
         <div class="sec-head"><h2>伝統のバナナリーフ</h2><div class="line"></div></div>
-        <p class="sec-desc">定番の南インド白米ミールス。日替わり野菜3種、サンバル、ラッサム、ソティ、パパダム、甘酸っぱいマンゴーピクルス付き。お好みのメインでアップグレードを。</p>
+        <p class="sec-desc">バナナリーフの上に美しく広がる、南インド伝統の白米ミールス。日替わりのスパイス香る野菜料理3種、本場のサンバル、酸味と辛味がクセになるラッサム、ココナッツが優しく香るソティ、パリパリのパパダム、甘酸っぱいマンゴーピクルスを添えて。お好みのお肉やシーフードを追加して、自分だけの贅沢な一皿へ。</p>
         <div class="menu-grid">
           <article data-en="vegetarian base set rm 12 steamed rice on banana leaf with three daily vegetables, sambar, rasam, sothy, papadam and tangy mango pickle. − 0 +" class="dish glass glass-hover">
             <div class="top"><h3>Vegetarian Base Set</h3><span class="price">RM 12</span></div>
@@ -522,13 +522,13 @@
               <tbody>
                 <tr data-en="salt / sweet lassi"><td>ソルト／スイート・ラッシー</td><td class="num"><span class="p">—</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">8.00</span><button class="mini-add" data-item="Lassi (Salt/Sweet)" data-price="8">+</button></td></tr>
                 <tr data-en="mango lassi"><td>マンゴーラッシー</td><td class="num"><span class="p">—</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">12.00</span><button class="mini-add" data-item="Mango Lassi" data-price="12">+</button></td></tr>
-                <tr data-en="fresh juices"><td>Fresh Juices <span style="color:var(--ink-faint); font-size:0.85rem;">(Watermelon · Orange · Carrot)</span></td><td class="num"><span class="p">—</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">8.00</span><button class="mini-add" data-item="Fresh Juice" data-price="8">+</button></td></tr>
+                <tr data-en="fresh juices"><td>搾りたてジュース <span style="color:var(--ink-faint); font-size:0.85rem;">（スイカ · オレンジ · 人参）</span></td><td class="num"><span class="p">—</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">8.00</span><button class="mini-add" data-item="Fresh Juice" data-price="8">+</button></td></tr>
                 <tr data-en="fresh milk"><td>フレッシュミルク</td><td class="num"><span class="p">4.00</span><button class="mini-add" data-item="Fresh Milk (Hot)" data-price="4">+</button></td><td class="num"><span class="p">8.00</span><button class="mini-add" data-item="Fresh Milk (Cold)" data-price="8">+</button></td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <p class="sec-desc" style="margin-top:26px;">価格はすべてRM表示。別途税金がかかる場合があります。</p>
+        <p class="sec-desc" style="margin-top:26px;">すべての表示価格はマレーシアリンギット（RM）基準であり、別途、現地税が加算される場合がございます。</p>
       </div>
     </section>
   </main>
