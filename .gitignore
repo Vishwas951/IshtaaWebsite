@@ -6,3 +6,10 @@ skills-lock.json
 
 # Local translation-review notes (not for deploy)
 notes-translation-review-*.md
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
