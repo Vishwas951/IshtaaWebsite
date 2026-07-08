@@ -1,5 +1,6 @@
 .DS_Store
 .claude/
+.wrangler/
 .agents/
 .impeccable/
 skills-lock.json
