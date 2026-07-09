@@ -1,17 +1,21 @@
-# Cloudflare Pages security headers (mirror of .htaccess for Apache)
+# Cloudflare security headers (edge-level; this file is the source of truth).
+# CSP allows: our own code, Google Analytics (gtag loader + beacons),
+# and Cloudflare Web Analytics. Everything else stays locked down.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Strict-Transport-Security: max-age=15552000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin
 
 # Cache static assets (Cloudflare default is max-age=0, must-revalidate).
-# Stylesheet/script get a modest TTL (still iterating); images are stable.
+# CSS/JS are version-stamped in the HTML (?v=YYYYMMDD) — bump the stamp
+# whenever styles.css / script.js / ga.js change, then long TTLs are safe.
 /*.css
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=2592000
 /*.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=2592000
 /*.svg
   Cache-Control: public, max-age=2592000

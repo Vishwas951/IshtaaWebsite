@@ -260,6 +260,7 @@ T = {
  "data-item=\"Fresh Milk (Hot)\"": "data-item=\"鲜牛奶（热）\"",
  "data-item=\"Fresh Milk (Cold)\"": "data-item=\"鲜牛奶（冰）\"",
  "Your thoughts help us serve you better:": "您的宝贵意见，让我们做得更好：",
+ "aria-label=\"Ishtaa — Home\"": "aria-label=\"Ishtaa — 首页\"",
  "Signature Ghee Bagara Rice (Bowl)": "招牌酥油 Bagara 饭（碗）",
  "Premium Basmati Rice (Bowl)": "优质巴斯马蒂香米（碗）",
  "Traditional Ponni Rice (Bowl)": "传统 Ponni 米（碗）",
@@ -519,6 +520,7 @@ T = {
  "data-item=\"Fresh Milk (Hot)\"": "data-item=\"新鮮な生乳（ホット）\"",
  "data-item=\"Fresh Milk (Cold)\"": "data-item=\"新鮮な生乳（アイス）\"",
  "Your thoughts help us serve you better:": "お客様の声が、より良いおもてなしにつながります。",
+ "aria-label=\"Ishtaa — Home\"": "aria-label=\"Ishtaa — ホーム\"",
 },
 "ko": {
  "Skip to content": "본문으로 건너뛰기",
@@ -768,6 +770,7 @@ T = {
  "data-item=\"Fresh Milk (Hot)\"": "data-item=\"신선한 생우유 (핫)\"",
  "data-item=\"Fresh Milk (Cold)\"": "data-item=\"신선한 생우유 (아이스)\"",
  "Your thoughts help us serve you better:": "고객님의 소중한 의견이 더 나은 서비스를 만듭니다.",
+ "aria-label=\"Ishtaa — Home\"": "aria-label=\"Ishtaa — 홈\"",
 },
 }
 
