@@ -825,7 +825,21 @@ def localize(src_html, page, prefix, cfg, table):
     return h
 
 
+def minify_css():
+    """Conservative minify: strip comments, indentation and blank lines only —
+    never rewrites declarations, so it cannot break the CSS. Pages reference
+    styles.min.css; styles.css stays the readable source of truth."""
+    css = open("styles.css", encoding="utf-8").read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    lines = [ln.strip() for ln in css.splitlines()]
+    out = "\n".join(ln for ln in lines if ln)
+    with open("styles.min.css", "w", encoding="utf-8") as f:
+        f.write(out)
+    print(f"styles.min.css written ({len(css)} -> {len(out)} bytes)")
+
+
 def main():
+    minify_css()
     for prefix, cfg in LANGS.items():
         os.makedirs(prefix, exist_ok=True)
         for page in ("index.html", "menu.html"):

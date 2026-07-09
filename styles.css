@@ -24,12 +24,19 @@
   --radius-lg: 26px;
   --radius-md: 18px;
   --radius-pill: 999px;
-  --font-head: "Montserrat", -apple-system, sans-serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Inter", -apple-system, sans-serif;
+  --font-head: "Montserrat", "Montserrat Fallback", -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif;
+  --font-body: "Inter", "Inter Fallback", -apple-system, sans-serif;
   --font-script: "Great Vibes", cursive;
   --max-w: 1160px;
 }
+
+/* Metric-matched local fallbacks: size-adjust makes fallback text occupy the
+   same width as the webfont (ratios measured in-browser), so the font swap
+   doesn't rewrap lines — the source of the wave-band layout shift (CLS). */
+@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Georgia"); size-adjust: 86%; }
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial"); size-adjust: 111%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 106%; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }

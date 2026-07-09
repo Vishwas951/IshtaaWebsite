@@ -341,3 +341,21 @@ document.querySelectorAll(".nonveg-ind").forEach((el) => {
   el.setAttribute("role", "img");
   el.setAttribute("aria-label", el.title || "Non-vegetarian");
 });
+
+// ---------------------------------------------------------------------
+// Defer the Google Maps embed (~460 KiB) until the visitor nears the map.
+// Native loading="lazy" fires too early (Chrome preloads iframes ~2000px
+// out); a tight observer keeps it off the initial-load critical path.
+// ---------------------------------------------------------------------
+const mapFrame = document.querySelector("iframe[data-src]");
+if (mapFrame) {
+  const loadMap = () => { mapFrame.src = mapFrame.dataset.src; mapFrame.removeAttribute("data-src"); };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); loadMap(); }
+    }, { rootMargin: "600px" });
+    io.observe(mapFrame);
+  } else {
+    loadMap();
+  }
+}
