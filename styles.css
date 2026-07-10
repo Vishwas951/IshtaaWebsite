@@ -34,9 +34,9 @@
 /* Metric-matched local fallbacks: size-adjust makes fallback text occupy the
    same width as the webfont (ratios measured in-browser), so the font swap
    doesn't rewrap lines — the source of the wave-band layout shift (CLS). */
-@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Georgia"); size-adjust: 86%; }
-@font-face { font-family: "Montserrat Fallback"; src: local("Arial"); size-adjust: 111%; }
-@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 106%; }
+@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Georgia"); size-adjust: 88.59%; ascent-override: 103.85%; descent-override: 32.73%; line-gap-override: 0%; }
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial"); size-adjust: 113.52%; ascent-override: 85.45%; descent-override: 22.02%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 105.49%; ascent-override: 91.95%; descent-override: 22.75%; line-gap-override: 0%; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
