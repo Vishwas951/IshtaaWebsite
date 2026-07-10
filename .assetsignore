@@ -1,0 +1,6 @@
+# Repo-only files — not uploaded as public site assets (wrangler deploy)
+build-i18n.py
+*.md
+styles.css
+wrangler.jsonc
+.gitignore
