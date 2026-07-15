@@ -7,3 +7,9 @@ skills-lock.json
 
 # Local translation-review notes (not for deploy)
 notes-translation-review-*.md
+
+# SEO audit artifacts (local only)
+www.ishtaa.my-audit/
+
+# Source photography (originals local-only; web versions in photos/)
+Ishtaa Menu Photos copy/
