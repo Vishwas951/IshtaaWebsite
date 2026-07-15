@@ -15,10 +15,6 @@ LANGS = {
     "ko": {"code": "ko",    "og": "ko_KR", "font": "Noto+Sans+KR", "label": "한국어"},
 }
 
-ASSETS = ["styles.css", "script.js", "brand-mark.svg", "wave-navy.svg", "wave-gold.svg",
-          "waze-icon.svg", "google-maps-icon.svg", "apple-maps-icon.svg",
-          "instagram-icon.svg", "facebook-icon.svg"]
-
 T = {
 "zh": {
  # ---- shared chrome ----
@@ -796,9 +792,13 @@ def localize(src_html, page, prefix, cfg, table):
     # CJK font for this locale
     h = h.replace('&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap',
                   f'&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family={cfg["font"]}:wght@400;500;600;700&display=swap')
-    # asset paths -> absolute
-    for a in ASSETS:
-        h = h.replace(f'href="{a}"', f'href="/{a}"').replace(f'src="{a}"', f'src="/{a}"')
+    # asset paths -> root-relative so they resolve from /zh/ /ja/ /ko/ too.
+    # Regex roots every local src (scripts, images) — robust to ?v= stamps and
+    # new files, unlike the old exact-filename list. Page-nav hrefs stay relative
+    # (handled just below); only the stylesheet + icon hrefs need rooting.
+    h = re.sub(r'(?<![\w-])src="(?!https?://|//|/|data:)', 'src="/', h)
+    h = h.replace('href="styles.min.css', 'href="/styles.min.css')
+    h = h.replace('rel="icon" href="brand-mark.svg"', 'rel="icon" href="/brand-mark.svg"')
     # brand + footer home links -> locale home (protect the switcher's EN link first)
     h = h.replace('href="/" hreflang="en"', 'href="__EN_HOME__" hreflang="en"')
     h = h.replace('href="/"', f'href="/{prefix}/"')
