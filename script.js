@@ -386,3 +386,186 @@ if (mapFrame) {
     loadMap();
   }
 }
+
+// ---------------------------------------------------------------------
+// ROUND B — Framed homepage hero
+// ---------------------------------------------------------------------
+
+// Navbar attach/detach: sentinel leaves viewport -> nav floats as glass
+// rectangle; returning to top seals it back into the white frame.
+const navSentinel = document.querySelector(".nav-sentinel");
+if (navSentinel && "IntersectionObserver" in window) {
+  const navObs = new IntersectionObserver(
+    ([e]) => document.body.classList.toggle("nav-detached", !e.isIntersecting),
+    { rootMargin: "-48px 0px 0px 0px" }
+  );
+  navObs.observe(navSentinel);
+}
+
+// Specular rim shine on hero buttons: highlight angle tracks the cursor,
+// fades with distance (adapted from the Specular Button reference).
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const specs = Array.from(document.querySelectorAll(".specular"));
+  const specZone = document.querySelector(".hero-canvas");
+  if (specs.length && specZone) {
+    specZone.addEventListener("pointermove", (e) => {
+      for (const b of specs) {
+        const r = b.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const dist = Math.hypot(dx, dy);
+        const o = Math.max(0, 1 - dist / 300);
+        b.style.setProperty("--spec-o", o.toFixed(3));
+        const ang = Math.atan2(dx, -dy) * 57.29578;
+        b.style.setProperty("--spec-ang", (ang - 68).toFixed(1) + "deg");
+      }
+    });
+    specZone.addEventListener("pointerleave", () => {
+      specs.forEach((b) => b.style.setProperty("--spec-o", "0"));
+    });
+  }
+}
+
+// Grainient background — WebGL2 port of the reference shader.
+(function grainient() {
+  const cv = document.getElementById("grainient");
+  if (!cv) return;
+  let gl;
+  try { gl = cv.getContext("webgl2", { antialias: false, alpha: false }); } catch (e) { gl = null; }
+  if (!gl) return; // CSS gradient fallback on .hero-canvas remains
+
+  const VERT = `#version 300 es
+in vec2 position;
+void main(){ gl_Position = vec4(position, 0.0, 1.0); }`;
+
+  const FRAG = `#version 300 es
+precision highp float;
+uniform vec2 iResolution;
+uniform float iTime;
+uniform float uTimeSpeed,uColorBalance,uWarpStrength,uWarpFrequency,uWarpSpeed,uWarpAmplitude;
+uniform float uBlendAngle,uBlendSoftness,uRotationAmount,uNoiseScale,uGrainAmount,uGrainScale;
+uniform float uGrainAnimated,uContrast,uGamma,uSaturation,uZoom;
+uniform vec2 uCenterOffset;
+uniform vec3 uColor1,uColor2,uColor3;
+out vec4 fragColor;
+#define S(a,b,t) smoothstep(a,b,t)
+mat2 Rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
+vec2 hash(vec2 p){p=vec2(dot(p,vec2(2127.1,81.17)),dot(p,vec2(1269.5,283.37)));return fract(sin(p)*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.0-2.0*f);float n=mix(mix(dot(-1.0+2.0*hash(i+vec2(0.0,0.0)),f-vec2(0.0,0.0)),dot(-1.0+2.0*hash(i+vec2(1.0,0.0)),f-vec2(1.0,0.0)),u.x),mix(dot(-1.0+2.0*hash(i+vec2(0.0,1.0)),f-vec2(0.0,1.0)),dot(-1.0+2.0*hash(i+vec2(1.0,1.0)),f-vec2(1.0,1.0)),u.x),u.y);return 0.5+0.5*n;}
+void main(){
+  float t=iTime*uTimeSpeed;
+  vec2 uv=gl_FragCoord.xy/iResolution.xy;
+  float ratio=iResolution.x/iResolution.y;
+  vec2 tuv=uv-0.5+uCenterOffset;
+  tuv/=max(uZoom,0.001);
+  float degree=noise(vec2(t*0.1,tuv.x*tuv.y)*uNoiseScale);
+  tuv.y*=1.0/ratio;
+  tuv*=Rot(radians((degree-0.5)*uRotationAmount+180.0));
+  tuv.y*=ratio;
+  float frequency=uWarpFrequency;
+  float ws=max(uWarpStrength,0.001);
+  float amplitude=uWarpAmplitude/ws;
+  float warpTime=t*uWarpSpeed;
+  tuv.x+=sin(tuv.y*frequency+warpTime)/amplitude;
+  tuv.y+=sin(tuv.x*(frequency*1.5)+warpTime)/(amplitude*0.5);
+  float b=uColorBalance;
+  float s=max(uBlendSoftness,0.0);
+  mat2 blendRot=Rot(radians(uBlendAngle));
+  float blendX=(tuv*blendRot).x;
+  float edge0=-0.3-b-s;
+  float edge1=0.2-b+s;
+  vec3 layer1=mix(uColor3,uColor2,S(edge0,edge1,blendX));
+  vec3 layer2=mix(uColor2,uColor1,S(edge0,edge1,blendX));
+  vec3 col=mix(layer1,layer2,S(0.5-b+s,-0.3-b-s,tuv.y));
+  vec2 grainUv=uv*max(uGrainScale,0.001);
+  if(uGrainAnimated>0.5){grainUv+=vec2(iTime*0.05);}
+  float grain=fract(sin(dot(grainUv,vec2(12.9898,78.233)))*43758.5453);
+  col+=(grain-0.5)*uGrainAmount;
+  col=(col-0.5)*uContrast+0.5;
+  float luma=dot(col,vec3(0.2126,0.7152,0.0722));
+  col=mix(vec3(luma),col,uSaturation);
+  col=pow(max(col,vec3(0.0)),vec3(1.0/max(uGamma,0.001)));
+  fragColor=vec4(clamp(col,0.0,1.0),1.0);
+}`;
+
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+    return sh;
+  }
+  const vs = compile(gl.VERTEX_SHADER, VERT);
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "position");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  // Brand palette: gold light, royal navy mid, deep navy base
+  gl.uniform3fv(U("uColor1"), hex("#c9962e"));
+  gl.uniform3fv(U("uColor2"), hex("#2a3a7d"));
+  gl.uniform3fv(U("uColor3"), hex("#131b3f"));
+  gl.uniform1f(U("uTimeSpeed"), 0.18);
+  gl.uniform1f(U("uColorBalance"), 0);
+  gl.uniform1f(U("uWarpStrength"), 1);
+  gl.uniform1f(U("uWarpFrequency"), 5);
+  gl.uniform1f(U("uWarpSpeed"), 1.4);
+  gl.uniform1f(U("uWarpAmplitude"), 50);
+  gl.uniform1f(U("uBlendAngle"), 0);
+  gl.uniform1f(U("uBlendSoftness"), 0.05);
+  gl.uniform1f(U("uRotationAmount"), 500);
+  gl.uniform1f(U("uNoiseScale"), 2);
+  gl.uniform1f(U("uGrainAmount"), 0.08);
+  gl.uniform1f(U("uGrainScale"), 2);
+  gl.uniform1f(U("uGrainAnimated"), 0);
+  gl.uniform1f(U("uContrast"), 1.15);
+  gl.uniform1f(U("uGamma"), 1);
+  gl.uniform1f(U("uSaturation"), 1);
+  gl.uniform2f(U("uCenterOffset"), 0, 0);
+  gl.uniform1f(U("uZoom"), 0.9);
+  const uRes = U("iResolution");
+  const uTime = U("iTime");
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = Math.max(1, Math.round(cv.clientWidth * dpr));
+    const h = Math.max(1, Math.round(cv.clientHeight * dpr));
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w;
+      cv.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+    gl.uniform2f(uRes, cv.width, cv.height);
+  }
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let visible = true;
+  let raf = 0;
+  const t0 = performance.now();
+  function frame() {
+    resize();
+    gl.uniform1f(uTime, (performance.now() - t0) / 1000);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!reduceMotion && visible) raf = requestAnimationFrame(frame);
+  }
+  new ResizeObserver(() => { if (reduceMotion || !visible) frame(); }).observe(cv);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !reduceMotion) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    else cancelAnimationFrame(raf);
+  }).observe(cv);
+  frame();
+})();
