@@ -36,7 +36,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/styles.min.css?v=20260716">
+  <link rel="stylesheet" href="/styles.min.css?v=20260719">
 
   <script type="application/ld+json">
   {
@@ -148,8 +148,8 @@
   <header class="hero">
     <div class="wrap">
       <span class="badge glass"><span class="dot"></span> 近日グランドオープン予定 · Bandar Mahkota Cheras</span>
-      <h1><span class="seg">南インド</span><span class="seg">フュージョンを、</span><span class="gold seg">再定義。</span></h1>
-      <p class="lede">南インドの厨房と、マレーシアが誇る魅惑の味わいが出会う場所。濃厚なマトン・ヴァルヴァルを添えたナシレマク、伝統のバナナリーフ・ミールス、そして遠方からでもわざわざ訪れる価値のある自慢の特製ギーライス。</p>
+      <h1><span class="seg">南インドフュージョンを、</span><br><span class="seg gold">再定義。</span></h1>
+      <p class="lede">南インドの厨房と、マレーシアの味わいが出会う場所</p>
       <div class="actions">
         <a class="btn btn-navy" href="menu">メニューを見る</a>
         <a class="btn btn-glass glass" href="#find-us">アクセス</a>
@@ -181,28 +181,48 @@
     <div class="wrap">
       <div class="section-head center reveal">
         <span class="kicker">看板メニュー</span>
-        <h2>まずはこちらから</h2>
+        <h2>おすすめ</h2>
       </div>
       <div class="cards">
-        <div class="fav-card glass glass-hover reveal">
+        <div class="fav-card glass glass-hover reveal" data-rec="ghee-rice">
           <span class="fav-price">RM 28–35</span>
           <h3>シグネチャー・ギーライス</h3>
           <p>香り高いギー・バガラライスに、自家製カレー、日替わり野菜2種、ライタ、ゆで卵、甘いセミヤを添えて。</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d1">
+        <div class="fav-card glass glass-hover reveal d1" data-rec="banana-leaf">
           <span class="fav-price">RM 12〜</span>
           <h3>伝統のバナナリーフライス</h3>
           <p>定番の南インド白米ミールス——日替わり野菜3種、サンバル、ラッサム、ソティ、パパドと甘酸っぱいマンゴーピクルス。お好みのメインを追加で。</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d2">
+        <div class="fav-card glass glass-hover reveal d2" data-rec="fish-head">
           <span class="fav-price">RM 48</span>
           <h3>フィッシュヘッドカレー（高級魚の頭のカレー大皿）</h3>
           <p>テーブルの主役、シェア必須の一皿。大切な人と囲んでください。</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d3">
-          <span class="fav-price">RM 10</span>
+        <div class="fav-card glass glass-hover reveal d3" data-rec="apricot">
+          <span class="fav-price">RM 12</span>
           <h3>アプリコット・ディライト</h3>
           <p>看板デザート——じっくり煮込んだアプリコットコンポート、ふんわりスポンジ、雲のような冷たいクリーム。</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="nasi-lemak" hidden>
+          <span class="fav-price">RM 9.90</span>
+          <h3>クラシック・ナシレマク</h3>
+          <p>ココナッツの香り豊かなご飯に自家製サンバル、カリカリの煮干し、ローストピーナッツ、お好みの卵料理を添えて。</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="masala-chai" hidden>
+          <span class="fav-price">RM 5</span>
+          <h3>Masala Chai</h3>
+          <p>手挽きスパイスとミルクでじっくり煮出した本格チャイ。</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="chicken-65" hidden>
+          <span class="fav-price">RM 12</span>
+          <h3>チキン65（骨なし）</h3>
+          <p>上質な骨なしチキンを外はカリッと、中はジューシーに。</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="polichattu" hidden>
+          <span class="fav-price">RM 39.90</span>
+          <h3>ポリチャットゥフィッシュ</h3>
+          <p>スズキを一尾まるごと、バナナリーフに包んで焦がし焼きに.</p>
         </div>
       </div>
       <p style="text-align:center; margin-top:38px;"><a class="link-gold" href="menu">フルメニューを見る →</a></p>
@@ -327,6 +347,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20260710" defer></script>
+  <script src="/script.js?v=20260719" defer></script>
 </body>
 </html>

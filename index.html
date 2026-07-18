@@ -36,7 +36,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.min.css?v=20260716">
+  <link rel="stylesheet" href="styles.min.css?v=20260719">
 
   <script type="application/ld+json">
   {
@@ -148,8 +148,8 @@
   <header class="hero">
     <div class="wrap">
       <span class="badge glass"><span class="dot"></span> Opening soon · Bandar Mahkota Cheras</span>
-      <h1>South Indian Fusion. <span class="gold">Redefined.</span></h1>
-      <p class="lede">Where the kitchens of South India meet the flavours of Malaysia — nasi lemak with mutton varuval, traditional banana leaf, and ghee rice worth crossing town for.</p>
+      <h1><span class="seg">South Indian Fusion</span><br><span class="seg gold">Redefined.</span></h1>
+      <p class="lede">Where the kitchens of South India meet the flavours of Malaysia</p>
       <div class="actions">
         <a class="btn btn-navy" href="menu">View Menu</a>
         <a class="btn btn-glass glass" href="#find-us">Find us</a>
@@ -181,28 +181,48 @@
     <div class="wrap">
       <div class="section-head center reveal">
         <span class="kicker">Ishtaa favourites</span>
-        <h2>Start with these</h2>
+        <h2>We recommend</h2>
       </div>
       <div class="cards">
-        <div class="fav-card glass glass-hover reveal">
+        <div class="fav-card glass glass-hover reveal" data-rec="ghee-rice">
           <span class="fav-price">RM 28–35</span>
           <h3>Signature Ghee Rice</h3>
           <p>Aromatic ghee bagara rice with our house specialty curries, two daily vegetables, raita, boiled egg and sweet semiya.</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d1">
+        <div class="fav-card glass glass-hover reveal d1" data-rec="banana-leaf">
           <span class="fav-price">from RM 12</span>
           <h3>Traditional Banana Leaf</h3>
           <p>Classic South Indian white rice meal — three daily vegetables, sambar, rasam, sothy, papadam and tangy mango pickle. Add your protein.</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d2">
+        <div class="fav-card glass glass-hover reveal d2" data-rec="fish-head">
           <span class="fav-price">RM 48</span>
           <h3>Fish Head Curry</h3>
           <p>The shared centerpiece platter. Bring people you like — this one's for the table.</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d3">
-          <span class="fav-price">RM 10</span>
+        <div class="fav-card glass glass-hover reveal d3" data-rec="apricot">
+          <span class="fav-price">RM 12</span>
           <h3>Apricot Delight</h3>
           <p>Our signature dessert — slow-simmered apricot compote, delicate sponge and chilled, cloud-like cream.</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="nasi-lemak" hidden>
+          <span class="fav-price">RM 9.90</span>
+          <h3>Classic Nasi Lemak</h3>
+          <p>Fragrant coconut rice with house sambal, crisp anchovies, roasted peanuts and your egg your way.</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="masala-chai" hidden>
+          <span class="fav-price">RM 5</span>
+          <h3>Masala Chai</h3>
+          <p>Slow-brewed black tea with milk and hand-ground spices.</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="chicken-65" hidden>
+          <span class="fav-price">RM 12</span>
+          <h3>Chicken 65</h3>
+          <p>Premium boneless chicken, crisp outside and juicy inside.</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="polichattu" hidden>
+          <span class="fav-price">RM 39.90</span>
+          <h3>Polichattu Fish</h3>
+          <p>Whole seabass, wrapped and roasted in banana leaf.</p>
         </div>
       </div>
       <p style="text-align:center; margin-top:38px;"><a class="link-gold" href="menu">See the full menu →</a></p>
@@ -327,6 +347,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20260710" defer></script>
+  <script src="script.js?v=20260719" defer></script>
 </body>
 </html>

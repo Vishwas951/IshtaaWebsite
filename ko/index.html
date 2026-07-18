@@ -36,7 +36,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/styles.min.css?v=20260716">
+  <link rel="stylesheet" href="/styles.min.css?v=20260719">
 
   <script type="application/ld+json">
   {
@@ -148,8 +148,8 @@
   <header class="hero">
     <div class="wrap">
       <span class="badge glass"><span class="dot"></span> 오픈 예정 · Bandar Mahkota Cheras</span>
-      <h1><span class="seg">남인도 퓨전.</span> <span class="gold seg">새롭게 정의하다.</span></h1>
-      <p class="lede">남인도의 주방과 말레이시아의 맛이 만나는 곳 — 머튼 바루발 나시르막, 전통 바나나 잎 정식, 그리고 일부러 찾아올 가치가 있는 기 라이스.</p>
+      <h1><span class="seg">남인도 퓨전</span><br><span class="seg gold">새롭게 정의하다.</span></h1>
+      <p class="lede">남인도의 주방과 말레이시아의 맛이 만나는 곳</p>
       <div class="actions">
         <a class="btn btn-navy" href="menu">메뉴 보기</a>
         <a class="btn btn-glass glass" href="#find-us">오시는 길</a>
@@ -181,28 +181,48 @@
     <div class="wrap">
       <div class="section-head center reveal">
         <span class="kicker">인기 메뉴</span>
-        <h2>먼저 이 메뉴부터</h2>
+        <h2>추천 메뉴</h2>
       </div>
       <div class="cards">
-        <div class="fav-card glass glass-hover reveal">
+        <div class="fav-card glass glass-hover reveal" data-rec="ghee-rice">
           <span class="fav-price">RM 28–35</span>
           <h3>시그니처 기 라이스</h3>
           <p>향긋한 기 바가라 라이스에 시그니처 커리, 매일 바뀌는 채소 2종, 라이타, 삶은 계란, 달콤한 세미야를 곁들였습니다.</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d1">
+        <div class="fav-card glass glass-hover reveal d1" data-rec="banana-leaf">
           <span class="fav-price">RM 12부터</span>
           <h3>전통 바나나 리프 라이스</h3>
           <p>클래식 남인도 백미 정식 — 매일 바뀌는 채소 3종, 삼바르, 라삼, 소티, 파파담과 새콤한 망고 피클. 원하는 메인을 추가하세요.</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d2">
+        <div class="fav-card glass glass-hover reveal d2" data-rec="fish-head">
           <span class="fav-price">RM 48</span>
           <h3>피쉬 헤드 커리 (생선 머리 커리)</h3>
           <p>테이블의 주인공, 함께 나누는 대표 요리. 좋아하는 사람들과 함께 즐기세요.</p>
         </div>
-        <div class="fav-card glass glass-hover reveal d3">
-          <span class="fav-price">RM 10</span>
+        <div class="fav-card glass glass-hover reveal d3" data-rec="apricot">
+          <span class="fav-price">RM 12</span>
           <h3>살구 딜라이트 (에이프리콧 딜라이트)</h3>
           <p>시그니처 디저트 — 뭉근히 졸인 살구 콩포트, 부드러운 스펀지, 구름처럼 가벼운 차가운 크림.</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="nasi-lemak" hidden>
+          <span class="fav-price">RM 9.90</span>
+          <h3>클래식 나시레막</h3>
+          <p>향긋한 코코넛 라이스에 하우스 삼발, 바삭한 멸치, 볶은 땅콩, 원하는 스타일의 달걀을 곁들입니다.</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="masala-chai" hidden>
+          <span class="fav-price">RM 5</span>
+          <h3>Masala Chai</h3>
+          <p>손으로 간 향신료와 우유로 천천히 끓여낸 정통 짜이.</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="chicken-65" hidden>
+          <span class="fav-price">RM 12</span>
+          <h3>치킨 65 (순살)</h3>
+          <p>뼈 없는 프리미엄 치킨을 겉은 바삭, 속은 촉촉하게.</p>
+        </div>
+        <div class="fav-card glass glass-hover reveal" data-rec="polichattu" hidden>
+          <span class="fav-price">RM 39.90</span>
+          <h3>폴리차투 피시</h3>
+          <p>농어 한 마리를 통째로 바나나잎에 싸서 구워냅니다.</p>
         </div>
       </div>
       <p style="text-align:center; margin-top:38px;"><a class="link-gold" href="menu">전체 메뉴 보기 →</a></p>
@@ -327,6 +347,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20260710" defer></script>
+  <script src="/script.js?v=20260719" defer></script>
 </body>
 </html>

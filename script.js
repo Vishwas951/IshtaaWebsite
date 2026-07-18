@@ -310,6 +310,33 @@ if (tray) {
 }
 
 // ---------------------------------------------------------------------
+// Homepage "We recommend" cards: pick 4 of the 8 pre-rendered cards by
+// time of day. To integrate the POS API later, replace pickRecIds() with
+// a fetch that returns an array of data-rec ids (same contract).
+// ---------------------------------------------------------------------
+const recCards = document.querySelectorAll("#favourites .fav-card[data-rec]");
+if (recCards.length) {
+  const REC_POOLS = {
+    morning: ["nasi-lemak", "masala-chai", "banana-leaf", "ghee-rice"],
+    lunch: ["banana-leaf", "ghee-rice", "nasi-lemak", "fish-head"],
+    tea: ["masala-chai", "chicken-65", "apricot", "ghee-rice"],
+    dinner: ["ghee-rice", "polichattu", "fish-head", "apricot"],
+    late: ["ghee-rice", "chicken-65", "apricot", "nasi-lemak"],
+  };
+  function pickRecIds() {
+    const h = new Date().getHours();
+    const part = h < 5 || h >= 23 ? "late" : h < 11 ? "morning" : h < 15 ? "lunch" : h < 18 ? "tea" : "dinner";
+    return REC_POOLS[part];
+  }
+  const ids = pickRecIds();
+  recCards.forEach((card) => {
+    const i = ids.indexOf(card.dataset.rec);
+    card.hidden = i === -1;
+    card.style.order = i === -1 ? "" : String(i);
+  });
+}
+
+// ---------------------------------------------------------------------
 // Cursor spotlight on glass cards (hover devices only)
 // ---------------------------------------------------------------------
 if (window.matchMedia("(hover: hover)").matches) {
