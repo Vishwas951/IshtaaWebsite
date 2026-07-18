@@ -569,3 +569,24 @@ void main(){
   }).observe(cv);
   frame();
 })();
+
+// ---------------------------------------------------------------------
+// ROUND C — Dock-style magnification for FAB categories and language
+// menu (desktop pointers only; grows outward from the anchored edge).
+// ---------------------------------------------------------------------
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".fab-panel, .lang-menu").forEach((list) => {
+    const rightAnchored = list.classList.contains("lang-menu") || list.classList.contains("fab-panel");
+    const links = () => Array.from(list.querySelectorAll("a"));
+    list.addEventListener("pointermove", (e) => {
+      for (const a of links()) {
+        const r = a.getBoundingClientRect();
+        const d = Math.abs(e.clientY - (r.top + r.height / 2));
+        const s = Math.max(0, 1 - d / 90);
+        const shift = (rightAnchored ? -5 : 5) * s;
+        a.style.transform = s > 0.01 ? `translateX(${shift.toFixed(1)}px) scale(${(1 + 0.12 * s).toFixed(3)})` : "";
+      }
+    });
+    list.addEventListener("pointerleave", () => links().forEach((a) => { a.style.transform = ""; }));
+  });
+}

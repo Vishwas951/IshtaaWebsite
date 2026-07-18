@@ -1109,3 +1109,25 @@ body.home-framed.nav-detached .nav-fillet { opacity: 0; }
   .nav .cta.star-border::after { animation: none; }
   body.home-framed .nav { transition: none; }
 }
+
+/* --- Round C: FAB specular sweep + dock magnification --- */
+@property --spec-ang { syntax: "<angle>"; initial-value: 210deg; inherits: false; }
+.fab.specular-auto::after {
+  --spec-color: #ffd98a;
+  opacity: 0.55;
+  animation: spec-sweep 6s linear infinite;
+}
+@keyframes spec-sweep { to { --spec-ang: 570deg; } }
+
+/* Dock-style magnify (JS drives transform; pointer devices only) */
+.fab-panel a, .lang-menu a {
+  transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: left center;
+  will-change: transform;
+}
+.lang-menu a { transform-origin: right center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fab.specular-auto::after { animation: none; opacity: 0.45; }
+  .fab-panel a, .lang-menu a { transition: none; }
+}

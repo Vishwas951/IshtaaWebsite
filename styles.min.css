@@ -963,3 +963,20 @@ body.home-framed .hero .badge { font-size: 0.66rem; letter-spacing: 0.1em; paddi
 .nav .cta.star-border::after { animation: none; }
 body.home-framed .nav { transition: none; }
 }
+@property --spec-ang { syntax: "<angle>"; initial-value: 210deg; inherits: false; }
+.fab.specular-auto::after {
+--spec-color: #ffd98a;
+opacity: 0.55;
+animation: spec-sweep 6s linear infinite;
+}
+@keyframes spec-sweep { to { --spec-ang: 570deg; } }
+.fab-panel a, .lang-menu a {
+transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+transform-origin: left center;
+will-change: transform;
+}
+.lang-menu a { transform-origin: right center; }
+@media (prefers-reduced-motion: reduce) {
+.fab.specular-auto::after { animation: none; opacity: 0.45; }
+.fab-panel a, .lang-menu a { transition: none; }
+}
