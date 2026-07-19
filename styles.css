@@ -784,7 +784,7 @@ html[lang="ko"] .stepper[data-qty="0"] .plus::before { content: "담기 "; lette
    -------------------------------------------------------------------------- */
 .fab {
   position: fixed;
-  right: 22px; bottom: 30px;
+  right: 22px; bottom: calc(30px + env(safe-area-inset-bottom, 0px));
   z-index: 90;
   display: inline-flex;
   align-items: center;
@@ -1002,7 +1002,7 @@ body.home-framed .btn-glass {
 /* --- Navbar: ONE design everywhere = floating glass rectangle
        (menu-search recipe). --- */
 .nav {
-  top: 12px;
+  top: calc(12px + env(safe-area-inset-top, 0px));
   border-radius: 18px;
   background: linear-gradient(160deg, rgba(255,255,255,0.85), rgba(255,255,255,0.58)), var(--glass-tint);
   -webkit-backdrop-filter: blur(28px) saturate(180%);

@@ -677,7 +677,7 @@ transition: background 0.2s, color 0.2s;
 .bev-wrap { padding: 26px 26px 30px; border-radius: var(--radius-md); }
 .fab {
 position: fixed;
-right: 22px; bottom: 30px;
+right: 22px; bottom: calc(30px + env(safe-area-inset-bottom, 0px));
 z-index: 90;
 display: inline-flex;
 align-items: center;
@@ -867,7 +867,7 @@ backdrop-filter: blur(14px) saturate(160%);
 box-shadow: none;
 }
 .nav {
-top: 12px;
+top: calc(12px + env(safe-area-inset-top, 0px));
 border-radius: 18px;
 background: linear-gradient(160deg, rgba(255,255,255,0.85), rgba(255,255,255,0.58)), var(--glass-tint);
 -webkit-backdrop-filter: blur(28px) saturate(180%);
