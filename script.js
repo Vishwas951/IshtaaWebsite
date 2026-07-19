@@ -545,3 +545,116 @@ void main(){
   }).observe(cv);
   frame();
 })();
+
+
+// ---------------------------------------------------------------------
+// ROUND E — Mobile hamburger sheet
+// ---------------------------------------------------------------------
+const burgerBtn = document.getElementById("navBurger");
+const burgerPanel = document.getElementById("burgerPanel");
+if (burgerBtn && burgerPanel) {
+  burgerBtn.addEventListener("click", () => {
+    const open = burgerPanel.hidden;
+    burgerPanel.hidden = !open;
+    burgerBtn.setAttribute("aria-expanded", open);
+  });
+  burgerPanel.addEventListener("click", (e) => {
+    if (e.target.closest("a")) { burgerPanel.hidden = true; burgerBtn.setAttribute("aria-expanded", "false"); }
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-burger") && !e.target.closest(".burger-panel")) {
+      burgerPanel.hidden = true;
+      burgerBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+// ---------------------------------------------------------------------
+// ROUND E — Liquid lens (static Fluid Glass): SVG displacement map as
+// backdrop-filter, with chromatic aberration. Blink-only; other engines
+// keep the frosted fallback styling.
+// ---------------------------------------------------------------------
+(function liquidLens() {
+  const els = document.querySelectorAll(".liquid-lens");
+  if (!els.length || !window.chrome) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const host = document.createElementNS(NS, "svg");
+  host.setAttribute("width", "0");
+  host.setAttribute("height", "0");
+  host.style.position = "absolute";
+  host.setAttribute("aria-hidden", "true");
+  const defs = document.createElementNS(NS, "defs");
+  host.appendChild(defs);
+  document.body.appendChild(host);
+
+  const SCALE = -120, R_OFF = 0, G_OFF = 10, B_OFF = 20;
+
+  function makeMap(w, h, radius) {
+    const edge = Math.min(w, h) * 0.035;
+    const svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="rg" x1="100%" y1="0%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#0000"/><stop offset="100%" stop-color="red"/>
+        </linearGradient>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0000"/><stop offset="100%" stop-color="blue"/>
+        </linearGradient>
+      </defs>
+      <rect width="${w}" height="${h}" fill="black"/>
+      <rect width="${w}" height="${h}" rx="${radius}" fill="url(#rg)"/>
+      <rect width="${w}" height="${h}" rx="${radius}" fill="url(#bg)" style="mix-blend-mode: difference"/>
+      <rect x="${edge}" y="${edge}" width="${w - edge * 2}" height="${h - edge * 2}" rx="${radius}" fill="hsl(0 0% 50% / 0.93)" style="filter:blur(11px)"/>
+    </svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  }
+
+  let n = 0;
+  els.forEach((el) => {
+    const id = "lens-" + ++n;
+    const f = document.createElementNS(NS, "filter");
+    f.setAttribute("id", id);
+    f.setAttribute("color-interpolation-filters", "sRGB");
+    const img = document.createElementNS(NS, "feImage");
+    img.setAttribute("result", "map");
+    img.setAttribute("preserveAspectRatio", "none");
+    f.appendChild(img);
+    const keep = { R: "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",
+                   G: "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0",
+                   B: "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" };
+    [["R", R_OFF], ["G", G_OFF], ["B", B_OFF]].forEach(([ch, off]) => {
+      const d = document.createElementNS(NS, "feDisplacementMap");
+      d.setAttribute("in", "SourceGraphic");
+      d.setAttribute("in2", "map");
+      d.setAttribute("scale", String(SCALE + off));
+      d.setAttribute("xChannelSelector", "R");
+      d.setAttribute("yChannelSelector", "G");
+      d.setAttribute("result", "d" + ch);
+      const m = document.createElementNS(NS, "feColorMatrix");
+      m.setAttribute("in", "d" + ch);
+      m.setAttribute("type", "matrix");
+      m.setAttribute("values", keep[ch]);
+      m.setAttribute("result", "c" + ch);
+      f.appendChild(d);
+      f.appendChild(m);
+    });
+    const b1 = document.createElementNS(NS, "feBlend");
+    b1.setAttribute("in", "cR"); b1.setAttribute("in2", "cG");
+    b1.setAttribute("mode", "screen"); b1.setAttribute("result", "rg");
+    const b2 = document.createElementNS(NS, "feBlend");
+    b2.setAttribute("in", "rg"); b2.setAttribute("in2", "cB");
+    b2.setAttribute("mode", "screen");
+    f.appendChild(b1);
+    f.appendChild(b2);
+    defs.appendChild(f);
+
+    function refresh() {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const radius = Math.min(parseFloat(getComputedStyle(el).borderRadius) || r.height / 2, r.height / 2);
+      img.setAttribute("href", makeMap(Math.round(r.width), Math.round(r.height), radius));
+      el.style.backdropFilter = `url(#${id}) saturate(1.5) brightness(1.08)`;
+    }
+    new ResizeObserver(refresh).observe(el);
+    refresh();
+  });
+})();

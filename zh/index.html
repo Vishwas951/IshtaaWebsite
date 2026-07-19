@@ -36,7 +36,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/styles.min.css?v=20260720">
+  <link rel="stylesheet" href="/styles.min.css?v=20260721">
 
   <script type="application/ld+json">
   {
@@ -142,6 +142,18 @@
       </div>
     </div>
     <a class="cta star-border" href="menu"><span class="cta-label">查看菜单</span></a>
+    <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="burgerPanel" aria-label="Navigation"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    <div class="burger-panel" id="burgerPanel" hidden>
+      <a href="#about">关于我们</a>
+      <a href="#find-us">位置</a>
+      <a href="#contact">联系我们</a>
+      <div class="burger-langs">
+      <a href="/" hreflang="en">English</a>
+      <a href="/zh/" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>
+      <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+      </div>
+    </div>
   </nav>
 
   <main id="main">
@@ -153,12 +165,12 @@
       <canvas id="grainient" aria-hidden="true"></canvas>
       <header class="hero">
         <div class="wrap">
-          <span class="badge glass"><span class="dot"></span> 即将开业 · Bandar Mahkota Cheras</span>
+          <span class="badge glass liquid-lens"><span class="dot"></span> 即将开业 · Bandar Mahkota Cheras</span>
           <h1><span class="seg">南印度融合料理</span><br><span class="seg gold">焕然一新。</span></h1>
           <p class="lede">当南印度的厨房遇上马来西亚的风味</p>
           <div class="actions">
             <a class="btn btn-navy specular" href="menu">查看菜单</a>
-            <a class="btn btn-glass glass specular" href="#find-us">找到我们</a>
+            <a class="btn btn-glass glass specular liquid-lens" href="#find-us">找到我们</a>
           </div>
         </div>
       </header>
@@ -355,6 +367,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20260720" defer></script>
+  <script src="/script.js?v=20260721" defer></script>
 </body>
 </html>

@@ -969,7 +969,8 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   position: relative;
   border-radius: 28px;
   overflow: hidden;
-  min-height: calc(100dvh - 32px);
+  min-height: calc(100vh - 32px);
+  min-height: calc(100lvh - 32px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1120,23 +1121,23 @@ body.home-framed:not(.nav-detached) .nav-fillet { opacity: 1; }
 .fab.specular-auto::after {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -2.5px;
   border-radius: inherit;
-  padding: 2px;
+  padding: 2.5px;
   background:
     conic-gradient(from var(--spec-ang),
-      transparent 0deg 40deg,
-      #ffe3a1 58deg,
-      #fff6df 68deg,
-      #ffe3a1 78deg,
-      transparent 96deg 360deg),
-    linear-gradient(var(--gold-bright), var(--gold-bright));
+      transparent 0deg 24deg,
+      rgba(255, 227, 161, 0.95) 58deg,
+      #fffdf4 76deg,
+      rgba(255, 227, 161, 0.95) 94deg,
+      transparent 128deg 360deg),
+    linear-gradient(rgba(212, 169, 74, 0.38), rgba(212, 169, 74, 0.38));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
   opacity: 1;
-  animation: spec-sweep 6s linear infinite;
+  animation: spec-sweep 4.5s linear infinite;
   pointer-events: none;
 }
 
@@ -1158,7 +1159,7 @@ body.home-framed:not(.nav-detached) .nav-fillet { opacity: 1; }
 /* --- Responsive collapse --- */
 @media (max-width: 560px) {
   .hero-frame { padding: 8px 10px 10px; margin-bottom: 28px; }
-  .hero-canvas { border-radius: 18px; min-height: calc(100dvh - 18px); }
+  .hero-canvas { border-radius: 18px; min-height: calc(100vh - 18px); min-height: calc(100lvh - 18px); }
   body.home-framed:not(.nav-detached) .nav { width: calc(100% - 16px); border-radius: 0 0 16px 16px; }
   .nav { border-radius: 14px; }
   .nav-fillet { display: none; }
@@ -1172,4 +1173,117 @@ body.home-framed:not(.nav-detached) .nav-fillet { opacity: 1; }
   .btn.specular:hover::after { animation: none; }
   .fab.specular-auto::after { animation: none; }
   .fab-panel a, .lang-menu a { transition: none; }
+}
+
+
+/* ====================================================================
+   ROUND E — Dynamic-Island mobile navbar, liquid-lens hero elements,
+   designed mobile hamburger.
+   ==================================================================== */
+
+/* --- Liquid lens (Fluid Glass look, static). JS applies the SVG
+       displacement backdrop-filter on Blink; this is the shared shell
+       and the graceful fallback elsewhere. --- */
+.liquid-lens {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -8px 16px rgba(255, 255, 255, 0.1),
+    0 10px 30px rgba(10, 15, 40, 0.25);
+}
+body.home-framed .hero .badge.liquid-lens {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+body.home-framed .btn-glass.liquid-lens {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* --- Mobile hamburger (<=560px): primary CTA stays outside; the sheet
+       carries About/Location/Contact + language chips. --- */
+.nav-burger { display: none; }
+.burger-panel { display: none; }
+@media (max-width: 560px) {
+  .nav ul, .nav .lang { display: none; }
+  .nav .cta { margin-left: auto; }
+  .nav-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 8px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .nav-burger svg { width: 20px; height: 20px; }
+  .burger-panel {
+    display: block;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 8px;
+    z-index: 110;
+    min-width: 220px;
+    padding: 8px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.94), rgba(255,255,255,0.8));
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 0 1px var(--glass-border), 0 30px 70px rgba(33, 44, 98, 0.22);
+  }
+  .burger-panel[hidden] { display: none; }
+  .burger-panel > a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-weight: 500;
+    color: var(--ink-dim);
+  }
+  .burger-panel > a:active { background: rgba(33, 44, 98, 0.07); color: var(--navy); }
+  .burger-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(33, 44, 98, 0.1);
+  }
+  .burger-langs a {
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-dim);
+    background: rgba(33, 44, 98, 0.06);
+  }
+  .burger-langs a[aria-current] { background: var(--navy); color: #fff; }
+}
+
+/* --- Dynamic-Island attached navbar (framed homepage, mobile).
+       Logo-only notch at the top centre; morphs into the full bar on
+       detach. --- */
+@media (max-width: 560px) {
+  body.home-framed .nav ul,
+  body.home-framed .nav .lang,
+  body.home-framed .nav .cta,
+  body.home-framed .nav-burger { transition: opacity 0.3s ease 0.15s; }
+  body.home-framed:not(.nav-detached) .nav {
+    width: 190px;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 0 0 18px 18px;
+    overflow: hidden;
+  }
+  body.home-framed:not(.nav-detached) .nav .cta,
+  body.home-framed:not(.nav-detached) .nav-burger {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  body.home-framed:not(.nav-detached) .nav .brand-word { display: inline-block; }
 }
