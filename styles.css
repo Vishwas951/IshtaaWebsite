@@ -1137,6 +1137,10 @@ body.home-framed .btn-glass {
 /* --- Responsive collapse --- */
 @media (max-width: 560px) {
   .hero-frame { margin-bottom: 28px; }
+  /* iPhone Safari under-reports the viewport in some toolbar states, so
+     dvh leaves the waves peeking. Largest viewport + a 24px cushion
+     guarantees the first screen is grainient only. */
+  .hero-canvas { min-height: calc(100vh + 24px); min-height: calc(100lvh + 24px); }
   .nav { border-radius: 14px; }
   body.home-framed .hero { padding: 104px 0 56px; }
 }
