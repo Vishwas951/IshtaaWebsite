@@ -953,24 +953,26 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
 }
 
 /* ====================================================================
-   ROUND B — Framed homepage hero (Solidroad-style), navbar morph,
-   Star Border CTA, Specular hero buttons, glow-under-CTA.
-   TEST baseline: commit 7a67753. Removing this block (and the matching
-   Round B additions in index.html/script.js) reverts every TEST here.
+   ROUND B/C/D — Framed homepage hero, navbar morph, button effects,
+   dock magnify. TEST baseline: commit 7a67753 (pre-effects state).
    ==================================================================== */
 
-/* --- White frame + grainient canvas --- */
-.hero-frame { background: #fff; padding: 12px 20px 0; position: relative; }
-.nav-sentinel { position: absolute; top: 0; height: 1px; width: 1px; }
+/* --- White frame + grainient canvas (white border on ALL four sides) --- */
+.hero-frame {
+  background: #fff;
+  padding: 12px 20px 20px;
+  position: relative;
+  margin-bottom: clamp(28px, 5vw, 64px);
+}
+.nav-sentinel { position: absolute; top: 0; height: 60px; width: 1px; }
 .hero-canvas {
   position: relative;
   border-radius: 28px;
   overflow: hidden;
-  min-height: calc(100dvh - 12px);
+  min-height: calc(100dvh - 32px);
   display: flex;
   align-items: center;
   justify-content: center;
-  /* static fallback if WebGL is unavailable */
   background:
     radial-gradient(120% 90% at 82% 12%, rgba(201, 150, 46, 0.55), transparent 55%),
     linear-gradient(152deg, #131b3f 8%, #212c62 52%, #3b4a96 78%, #96702a 130%);
@@ -1000,16 +1002,17 @@ body.home-framed .btn-glass {
   box-shadow: none;
 }
 
-/* --- Navbar: attached (in the frame) <-> detached (floating glass) --- */
-body.home-framed .nav {
-  top: 0;
-  width: min(880px, calc(100% - 48px));
-  background: #fff;
-  border-color: transparent;
-  border-radius: 0 0 22px 22px;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+/* --- Navbar: ONE design everywhere = floating glass rectangle
+       (menu-search recipe). On the framed homepage it starts merged
+       into the white frame and detaches on scroll. --- */
+.nav {
+  top: 12px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.85), rgba(255,255,255,0.58)), var(--glass-tint);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 1px var(--glass-border), 0 26px 60px rgba(33, 44, 98, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition:
     top 0.45s cubic-bezier(0.32, 0.72, 0, 1),
     width 0.45s cubic-bezier(0.32, 0.72, 0, 1),
@@ -1017,20 +1020,24 @@ body.home-framed .nav {
     background 0.45s ease,
     box-shadow 0.45s ease;
 }
-.nav-fillet { position: absolute; top: 0; width: 22px; height: 22px; pointer-events: none; opacity: 1; transition: opacity 0.25s ease; }
+@media (min-width: 901px) {
+  .nav ul { gap: 30px; }
+}
+/* Merged state at the top of the framed homepage */
+body.home-framed:not(.nav-detached) .nav {
+  top: 0;
+  width: min(880px, calc(100% - 48px));
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: transparent;
+  border-radius: 0 0 22px 22px;
+  box-shadow: none;
+}
+.nav-fillet { position: absolute; top: 0; width: 22px; height: 22px; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
 .nav-fillet-l { left: -22px; background: radial-gradient(circle at 0 100%, transparent 21.5px, #fff 22px); }
 .nav-fillet-r { right: -22px; background: radial-gradient(circle at 100% 100%, transparent 21.5px, #fff 22px); }
-body.home-framed.nav-detached .nav {
-  top: 12px;
-  width: min(var(--max-w), calc(100% - 28px));
-  border-radius: 18px; /* rectangle-ish, matching .menu-search */
-  background: linear-gradient(160deg, rgba(255,255,255,0.85), rgba(255,255,255,0.58)), var(--glass-tint);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-  border-color: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 0 0 1px var(--glass-border), 0 26px 60px rgba(33, 44, 98, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-body.home-framed.nav-detached .nav-fillet { opacity: 0; }
+body.home-framed:not(.nav-detached) .nav-fillet { opacity: 1; }
 
 /* --- Cursor glow passes UNDER the nav CTA (View Menu / Home) --- */
 @media (hover: hover) {
@@ -1038,9 +1045,18 @@ body.home-framed.nav-detached .nav-fillet { opacity: 0; }
   .nav .cta { position: relative; z-index: 1; }
 }
 
-/* --- Star Border on the nav CTA (hover) --- */
-.nav .cta.star-border { position: relative; overflow: hidden; }
-.nav .cta.star-border .cta-label { position: relative; z-index: 2; }
+/* --- Star Border on the homepage nav CTA: shine rides the button EDGE.
+       The opaque .cta-label covers the cavity; the moving gradients
+       only peek through the 2px rim. --- */
+.nav .cta.star-border { position: relative; overflow: hidden; padding: 2px; }
+.nav .cta.star-border .cta-label {
+  display: block;
+  position: relative;
+  z-index: 2;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+}
 .nav .cta.star-border::before,
 .nav .cta.star-border::after {
   content: "";
@@ -1060,20 +1076,22 @@ body.home-framed.nav-detached .nav-fillet { opacity: 0; }
   .nav .cta.star-border:hover::before,
   .nav .cta.star-border:hover::after,
   .nav .cta.star-border:focus-visible::before,
-  .nav .cta.star-border:focus-visible::after { opacity: 0.8; }
+  .nav .cta.star-border:focus-visible::after { opacity: 0.9; }
 }
 @keyframes star-mv-b { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
 @keyframes star-mv-t { 0% { transform: translate(0, 0); } 100% { transform: translate(100%, 0); } }
 
-/* --- Specular rim shine on hero buttons (cursor-following) --- */
-.specular { position: relative; }
+/* --- Specular rim on hero buttons: gold shine sweeps the button edge
+       on ITS OWN hover only (no cross-triggering). --- */
+@property --spec-ang { syntax: "<angle>"; initial-value: 210deg; inherits: false; }
+.btn.specular { position: relative; }
 .specular::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.6px;
-  background: conic-gradient(from var(--spec-ang, 210deg),
+  padding: 2px;
+  background: conic-gradient(from var(--spec-ang),
     transparent 0deg 40deg,
     var(--spec-color, #ffd98a) 58deg,
     rgba(255, 255, 255, 0.95) 68deg,
@@ -1083,51 +1101,75 @@ body.home-framed.nav-detached .nav-fillet { opacity: 0; }
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  opacity: var(--spec-o, 0);
+  opacity: 0;
   transition: opacity 0.25s ease;
   pointer-events: none;
 }
 .btn-glass.specular { --spec-color: #ffffff; }
+@media (hover: hover) {
+  .btn.specular:hover::after,
+  .btn.specular:focus-visible::after { opacity: 1; animation: spec-sweep 2.6s linear infinite; }
+}
 @media (hover: none) {
   .specular::after { opacity: 0.45; }
+}
+@keyframes spec-sweep { to { --spec-ang: 570deg; } }
+
+/* --- FAB: the gold stroke itself becomes the specular track --- */
+.fab.specular-auto { border-color: transparent; }
+.fab.specular-auto::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background:
+    conic-gradient(from var(--spec-ang),
+      transparent 0deg 40deg,
+      #ffe3a1 58deg,
+      #fff6df 68deg,
+      #ffe3a1 78deg,
+      transparent 96deg 360deg),
+    linear-gradient(var(--gold-bright), var(--gold-bright));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 1;
+  animation: spec-sweep 6s linear infinite;
+  pointer-events: none;
+}
+
+/* --- Dock magnify: one item at a time, scales in place toward the
+       viewer (no lateral push, no scrollbars). Pointer devices only. --- */
+.fab-panel { overflow-x: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .fab-panel a, .lang-menu a {
+    transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: center;
+  }
+  .fab-panel a:hover, .lang-menu a:hover {
+    transform: scale(1.06);
+    position: relative;
+    z-index: 1;
+  }
 }
 
 /* --- Responsive collapse --- */
 @media (max-width: 560px) {
-  .hero-frame { padding: 8px 10px 0; }
-  .hero-canvas { border-radius: 18px; min-height: calc(100dvh - 8px); }
-  body.home-framed .nav { width: calc(100% - 16px); border-radius: 0 0 16px 16px; }
-  body.home-framed.nav-detached .nav { width: calc(100% - 16px); border-radius: 14px; }
+  .hero-frame { padding: 8px 10px 10px; margin-bottom: 28px; }
+  .hero-canvas { border-radius: 18px; min-height: calc(100dvh - 18px); }
+  body.home-framed:not(.nav-detached) .nav { width: calc(100% - 16px); border-radius: 0 0 16px 16px; }
+  .nav { border-radius: 14px; }
   .nav-fillet { display: none; }
   body.home-framed .hero { padding: 104px 0 56px; }
-  body.home-framed .hero h1 { font-size: clamp(2rem, 9.5vw, 2.6rem); }
-  body.home-framed .hero .badge { font-size: 0.66rem; letter-spacing: 0.1em; padding: 7px 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nav .cta.star-border::before,
   .nav .cta.star-border::after { animation: none; }
-  body.home-framed .nav { transition: none; }
-}
-
-/* --- Round C: FAB specular sweep + dock magnification --- */
-@property --spec-ang { syntax: "<angle>"; initial-value: 210deg; inherits: false; }
-.fab.specular-auto::after {
-  --spec-color: #ffd98a;
-  opacity: 0.55;
-  animation: spec-sweep 6s linear infinite;
-}
-@keyframes spec-sweep { to { --spec-ang: 570deg; } }
-
-/* Dock-style magnify (JS drives transform; pointer devices only) */
-.fab-panel a, .lang-menu a {
-  transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
-  transform-origin: left center;
-  will-change: transform;
-}
-.lang-menu a { transform-origin: right center; }
-
-@media (prefers-reduced-motion: reduce) {
-  .fab.specular-auto::after { animation: none; opacity: 0.45; }
+  .nav { transition: none; }
+  .btn.specular:hover::after { animation: none; }
+  .fab.specular-auto::after { animation: none; }
   .fab-panel a, .lang-menu a { transition: none; }
 }

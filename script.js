@@ -397,33 +397,9 @@ const navSentinel = document.querySelector(".nav-sentinel");
 if (navSentinel && "IntersectionObserver" in window) {
   const navObs = new IntersectionObserver(
     ([e]) => document.body.classList.toggle("nav-detached", !e.isIntersecting),
-    { rootMargin: "-48px 0px 0px 0px" }
+    { rootMargin: "0px" }
   );
   navObs.observe(navSentinel);
-}
-
-// Specular rim shine on hero buttons: highlight angle tracks the cursor,
-// fades with distance (adapted from the Specular Button reference).
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const specs = Array.from(document.querySelectorAll(".specular"));
-  const specZone = document.querySelector(".hero-canvas");
-  if (specs.length && specZone) {
-    specZone.addEventListener("pointermove", (e) => {
-      for (const b of specs) {
-        const r = b.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2);
-        const dy = e.clientY - (r.top + r.height / 2);
-        const dist = Math.hypot(dx, dy);
-        const o = Math.max(0, 1 - dist / 300);
-        b.style.setProperty("--spec-o", o.toFixed(3));
-        const ang = Math.atan2(dx, -dy) * 57.29578;
-        b.style.setProperty("--spec-ang", (ang - 68).toFixed(1) + "deg");
-      }
-    });
-    specZone.addEventListener("pointerleave", () => {
-      specs.forEach((b) => b.style.setProperty("--spec-o", "0"));
-    });
-  }
 }
 
 // Grainient background — WebGL2 port of the reference shader.
@@ -518,17 +494,17 @@ void main(){
   gl.uniform3fv(U("uColor1"), hex("#c9962e"));
   gl.uniform3fv(U("uColor2"), hex("#2a3a7d"));
   gl.uniform3fv(U("uColor3"), hex("#131b3f"));
-  gl.uniform1f(U("uTimeSpeed"), 0.18);
+  gl.uniform1f(U("uTimeSpeed"), 0.45);
   gl.uniform1f(U("uColorBalance"), 0);
   gl.uniform1f(U("uWarpStrength"), 1);
   gl.uniform1f(U("uWarpFrequency"), 5);
-  gl.uniform1f(U("uWarpSpeed"), 1.4);
+  gl.uniform1f(U("uWarpSpeed"), 2.2);
   gl.uniform1f(U("uWarpAmplitude"), 50);
   gl.uniform1f(U("uBlendAngle"), 0);
   gl.uniform1f(U("uBlendSoftness"), 0.05);
   gl.uniform1f(U("uRotationAmount"), 500);
   gl.uniform1f(U("uNoiseScale"), 2);
-  gl.uniform1f(U("uGrainAmount"), 0.08);
+  gl.uniform1f(U("uGrainAmount"), 0.0);
   gl.uniform1f(U("uGrainScale"), 2);
   gl.uniform1f(U("uGrainAnimated"), 0);
   gl.uniform1f(U("uContrast"), 1.15);
@@ -569,24 +545,3 @@ void main(){
   }).observe(cv);
   frame();
 })();
-
-// ---------------------------------------------------------------------
-// ROUND C — Dock-style magnification for FAB categories and language
-// menu (desktop pointers only; grows outward from the anchored edge).
-// ---------------------------------------------------------------------
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.querySelectorAll(".fab-panel, .lang-menu").forEach((list) => {
-    const rightAnchored = list.classList.contains("lang-menu") || list.classList.contains("fab-panel");
-    const links = () => Array.from(list.querySelectorAll("a"));
-    list.addEventListener("pointermove", (e) => {
-      for (const a of links()) {
-        const r = a.getBoundingClientRect();
-        const d = Math.abs(e.clientY - (r.top + r.height / 2));
-        const s = Math.max(0, 1 - d / 90);
-        const shift = (rightAnchored ? -5 : 5) * s;
-        a.style.transform = s > 0.01 ? `translateX(${shift.toFixed(1)}px) scale(${(1 + 0.12 * s).toFixed(3)})` : "";
-      }
-    });
-    list.addEventListener("pointerleave", () => links().forEach((a) => { a.style.transform = ""; }));
-  });
-}
