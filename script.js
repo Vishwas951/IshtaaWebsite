@@ -388,19 +388,8 @@ if (mapFrame) {
 }
 
 // ---------------------------------------------------------------------
-// ROUND B — Framed homepage hero
+// ROUND B — Grainient homepage hero
 // ---------------------------------------------------------------------
-
-// Navbar attach/detach: sentinel leaves viewport -> nav floats as glass
-// rectangle; returning to top seals it back into the white frame.
-const navSentinel = document.querySelector(".nav-sentinel");
-if (navSentinel && "IntersectionObserver" in window) {
-  const navObs = new IntersectionObserver(
-    ([e]) => document.body.classList.toggle("nav-detached", !e.isIntersecting),
-    { rootMargin: "0px" }
-  );
-  navObs.observe(navSentinel);
-}
 
 // Grainient background — WebGL2 port of the reference shader.
 (function grainient() {
@@ -491,7 +480,7 @@ void main(){
   const U = (n) => gl.getUniformLocation(prog, n);
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   // Brand palette: gold light, royal navy mid, deep navy base
-  gl.uniform3fv(U("uColor1"), hex("#c9962e"));
+  gl.uniform3fv(U("uColor1"), hex("#b69554"));
   gl.uniform3fv(U("uColor2"), hex("#2a3a7d"));
   gl.uniform3fv(U("uColor3"), hex("#131b3f"));
   gl.uniform1f(U("uTimeSpeed"), 0.45);
