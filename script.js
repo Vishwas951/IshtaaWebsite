@@ -411,7 +411,7 @@ uniform float uTimeSpeed,uColorBalance,uWarpStrength,uWarpFrequency,uWarpSpeed,u
 uniform float uBlendAngle,uBlendSoftness,uRotationAmount,uNoiseScale,uGrainAmount,uGrainScale;
 uniform float uGrainAnimated,uContrast,uGamma,uSaturation,uZoom;
 uniform vec2 uCenterOffset;
-uniform vec3 uColor1,uColor2,uColor3;
+uniform vec3 uColor1,uColor2,uColor3,uColor4;
 out vec4 fragColor;
 #define S(a,b,t) smoothstep(a,b,t)
 mat2 Rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
@@ -440,7 +440,7 @@ void main(){
   float edge0=-0.3-b-s;
   float edge1=0.2-b+s;
   vec3 layer1=mix(uColor3,uColor2,S(edge0,edge1,blendX));
-  vec3 layer2=mix(uColor2,uColor1,S(edge0,edge1,blendX));
+  vec3 layer2=mix(uColor4,uColor1,S(edge0,edge1,blendX));
   vec3 col=mix(layer1,layer2,S(0.5-b+s,-0.3-b-s,tuv.y));
   vec2 grainUv=uv*max(uGrainScale,0.001);
   if(uGrainAnimated>0.5){grainUv+=vec2(iTime*0.05);}
@@ -479,10 +479,12 @@ void main(){
 
   const U = (n) => gl.getUniformLocation(prog, n);
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  // Brand palette: gold light, royal navy mid, deep navy base
+  // Brand palette: gold + deep navy anchors, teal + clay woven between.
+  // Rollback to navy+gold only: uColor2 #2a3a7d, uColor4 #2a3a7d.
   gl.uniform3fv(U("uColor1"), hex("#b69554"));
-  gl.uniform3fv(U("uColor2"), hex("#2a3a7d"));
+  gl.uniform3fv(U("uColor2"), hex("#1c534d"));
   gl.uniform3fv(U("uColor3"), hex("#131b3f"));
+  gl.uniform3fv(U("uColor4"), hex("#5e3a60"));
   gl.uniform1f(U("uTimeSpeed"), 0.45);
   gl.uniform1f(U("uColorBalance"), 0);
   gl.uniform1f(U("uWarpStrength"), 1);

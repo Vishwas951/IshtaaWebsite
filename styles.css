@@ -972,7 +972,8 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   justify-content: center;
   background:
     radial-gradient(120% 90% at 82% 12%, rgba(182, 149, 84, 0.55), transparent 55%),
-    linear-gradient(152deg, #131b3f 8%, #212c62 52%, #3b4a96 78%, #8d723f 130%);
+    radial-gradient(100% 80% at 12% 88%, rgba(28, 83, 77, 0.5), transparent 52%),
+    linear-gradient(152deg, #131b3f 6%, #1c4a4a 34%, #3b4a96 66%, #5e3a60 108%, #8d723f 130%);
 }
 #grainient { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 body.home-framed .hero { padding: 120px 0 70px; position: relative; z-index: 1; width: 100%; }
