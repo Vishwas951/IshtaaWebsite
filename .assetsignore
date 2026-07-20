@@ -5,3 +5,15 @@ styles.css
 wrangler.jsonc
 .gitignore
 www.ishtaa.my-audit/
+
+# Never deploy VCS internals or secrets (Cloudflare-recommended)
+.git
+**/.git
+**/.git/**
+.env
+.env*
+.dev.vars
+.dev.vars*
+**/*.pem
+**/*.key
+docs/
