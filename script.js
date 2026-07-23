@@ -317,11 +317,11 @@ if (tray) {
 const recCards = document.querySelectorAll("#favourites .fav-card[data-rec]");
 if (recCards.length) {
   const REC_POOLS = {
-    morning: ["nasi-lemak", "masala-chai", "banana-leaf", "ghee-rice"],
-    lunch: ["banana-leaf", "ghee-rice", "nasi-lemak", "fish-head"],
-    tea: ["masala-chai", "chicken-65", "apricot", "ghee-rice"],
-    dinner: ["ghee-rice", "polichattu", "fish-head", "apricot"],
-    late: ["ghee-rice", "chicken-65", "apricot", "nasi-lemak"],
+    morning: ["nasi-lemak", "masala-chai", "banana-leaf", "green-chicken-masala"],
+    lunch: ["banana-leaf", "green-chicken-masala", "mutton-masala", "prawn-sambal"],
+    tea: ["masala-chai", "chicken-65", "apricot", "green-chicken-masala"],
+    dinner: ["banana-leaf", "green-chicken-masala", "mutton-masala", "prawn-sambal"],
+    late: ["chicken-65", "nasi-lemak", "apricot", "polichattu"],
   };
   function pickRecIds() {
     const h = new Date().getHours();

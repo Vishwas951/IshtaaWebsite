@@ -1241,3 +1241,8 @@ body.home-framed .btn-glass.liquid-lens {
   }
   .burger-langs a[aria-current] { background: var(--navy); color: #fff; }
 }
+
+/* --- Recommended marker (menu page): Ishtaa flower next to dish name --- */
+.rec-flower { width: 15px; height: 16px; display: inline-block; vertical-align: -2px; margin-left: 4px; }
+.rec-legend { display: flex; align-items: center; justify-content: center; gap: 6px; margin: -18px 0 30px; font-size: 0.85rem; color: var(--ink-faint); }
+.rec-legend img { width: 14px; height: 15px; }
