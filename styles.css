@@ -701,7 +701,9 @@ main { counter-reset: msec; }
   gap: 6px;
 }
 .dish .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-.dish-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 8px; display: block; }
+/* position+z-index lift photos above the cursor-spotlight (.glass-hover::after),
+   so the glow washes the card surface but passes under imagery */
+.dish-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 8px; display: block; position: relative; z-index: 1; }
 .dish h3 { font-family: var(--font-head); font-weight: 600; font-size: 1.06rem; color: var(--navy); line-height: 1.3; }
 .dish .price { font-family: var(--font-head); font-weight: 700; color: var(--gold-text); white-space: nowrap; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
 .dish p.desc { color: var(--ink-dim); font-size: 0.9rem; }
@@ -1243,6 +1245,6 @@ body.home-framed .btn-glass.liquid-lens {
 }
 
 /* --- Recommended marker (menu page): Ishtaa flower next to dish name --- */
-.rec-flower { width: 15px; height: 16px; display: inline-block; vertical-align: -2px; margin-left: 4px; }
+.rec-flower { width: 15px; height: 16px; display: inline-block; vertical-align: -2px; margin-right: 6px; }
 .rec-legend { display: flex; align-items: center; justify-content: flex-start; gap: 7px; margin: -18px 0 30px; font-size: 1.02rem; color: var(--ink-faint); }
 .rec-legend img { width: 17px; height: 18px; }
