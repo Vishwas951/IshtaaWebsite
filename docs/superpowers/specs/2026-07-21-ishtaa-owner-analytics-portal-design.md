@@ -1,111 +1,110 @@
-# Ishtaa Owner Analytics Portal — Design Doc
+# Ishtaa Owner Analytics — Design Doc
 
-**Status:** Draft for review — **v2** (revised after external review)
-**Date:** 2026-07-21
-**Author:** Vishwas + Claude (brainstorming session)
-**Scope of this doc:** North-star design for the platform, reframed around *trustworthy numbers first*. Early phases are detailed to build-ready depth; later capabilities are roadmap-level and each gets its own spec before being built.
+**Status:** Draft for review — **v3** (lean-start sequencing + expert review pass)
+**Date:** 2026-07-25
+**Author:** Vishwas + Claude
+**Companion doc:** `docs/superpowers/specs/2026-07-25-engineering-practices.md` (testing, deployment, monitoring, data quality, continuity)
 
-> **Guiding test for the whole project:** if the first version cannot reliably answer *"What were yesterday's net sales, and does that reconcile exactly with Warely?"*, no fancier feature is worth building — it would only make unreliable data look impressive. Every phase is ordered to protect this.
+> **Guiding test:** if the system cannot reliably answer *"What were yesterday's net sales, and does that reconcile exactly with Warely?"*, nothing fancier is worth building — it would only make unreliable data look impressive.
+
+> **Sequencing principle (v3):** the first months' real product is not a dashboard — it is **discovering how the POS data is actually dirty**, and accumulating history. Ship the smallest thing that creates that feedback loop, keep learning while the restaurant runs, and build the crafted portal once its requirements are proven rather than guessed.
 
 ---
 
 ## 1. Summary
 
-A private, authenticated web portal on the Ishtaa domain giving the owner(s) analytics over the restaurant's **own, independently-stored, reconciled** operational data — starting with POS sales and growing only as trustworthy data sources connect. It **assists**; it is not a licensed accountant or tax advisor, and it does not file anything.
+Ishtaa keeps its **own reconciled copy** of its operational data, and consumes it through progressively richer surfaces: a **daily briefing** first, a **spreadsheet/BI export** for exploration, and eventually a **custom mobile portal** with a natural-language layer.
 
-The design deliberately favours **trust over flexibility**: deterministic, reconciled metrics come first; a natural-language layer is added later and is constrained to a vetted metric catalogue, never free-form SQL.
+It **assists**. It is not a licensed accountant or tax advisor and files nothing.
 
 ## 2. Goals
 
-- Own and reconcile the raw POS data so analysis isn't capped by the POS's stock reports.
-- A small set of **trusted, reconciled KPIs** on a fast mobile dashboard, with export.
-- Later: a natural-language "ask" that produces charts from a **catalogue of approved metrics**, with rich citations.
-- Later: menu engineering (once item costs exist) and demand forecasting (once history exists and backtests pass).
-- Cheap MVP (~$0–5/month), open-weight models on free tiers, no self-hosted GPU.
-- Security and data handling appropriate to sensitive business/employee data.
+- Own and reconcile raw POS data so analysis isn't capped by the POS's stock reports.
+- Deliver value in weeks (daily briefing), not months.
+- Build a metric catalogue proven by real use before automating questions over it.
+- Later: menu engineering (once costs exist), forecasting (once history exists and backtests pass), custom portal + NL.
+- Cheap: ~$0–5/month. Open-weight models on free tiers, no GPU, no VPS.
+- Security and data handling appropriate to sensitive business data.
 
-## 3. Non-goals (explicitly out of scope now)
+## 3. Non-goals (now)
 
-- **No free-form / arbitrary text-to-SQL.** The NL layer emits validated query-plans over a catalogue (see §8).
-- **No payroll engine and no accounting engine.** Payroll (EPF/SOCSO/EIS/PCB) and financial statements (P&L/cash-flow/balance-sheet) are **set aside for now** — not built, not scoped, revisited later (most likely via integration with established Malaysian software, decision deferred).
-- **No nightly batch/Python system in the MVP** — added only when forecasting earns it.
-- No OCR/document ingestion or generative/draggable boards in the MVP (they arrive with later phases).
-- No Tableau-style drag-and-drop chart builder, ever.
-- No real-time streaming (periodic refresh suffices).
-- No multi-tenant SaaS. No multi-outlet UI yet (schema is outlet-aware so it's cheap to add later).
-- No sidebar section for a capability whose data we don't yet have.
+- **No free-form text-to-SQL.** NL emits validated query-plans over a catalogue (§9).
+- **No payroll or accounting engine.** Set aside; revisited later, most likely as integration.
+- **No custom portal in the first release** — earned later (§12).
+- No OCR/document ingestion, no drag-and-drop chart builder ever, no real-time streaming.
+- No multi-tenant SaaS. No multi-outlet UI yet (schema is outlet-aware so it's cheap to add).
+- No capability surfaced whose data we don't yet have.
 
 ## 4. Core principles
 
-### 4.1 Reliable, reconciled numbers before anything clever
-Trust is the product. A dashboard of six correct KPIs beats a hundred impressive-but-unverified charts.
+**4.1 Reliable, reconciled numbers before anything clever.** Trust is the product.
 
-### 4.2 Data-driven sidebar
-A capability earns a sidebar slot only once its (trustworthy) data exists. The nesting pattern and schema accommodate future sections, so *adding* one later is cheap; we don't *build* empty ones now.
+**4.2 Capture from day one.** History cannot be created retroactively. Ingestion goes live with the restaurant, even before anything consumes it.
 
-### 4.3 The system's "memory" is explicit stored state, never model self-training
-The model does not learn from chat or retrain itself. What the system "knows about how you work" lives in stored, versioned, auditable state (config, templates, metric catalogue) it re-reads every time. Edits happen through confirm-before-commit writes with effective dates and an audit trail.
+**4.3 Fail loud, never silent.** A stale or unreconciled dashboard looks perfectly healthy — that is the dangerous failure. Unverified data is visibly flagged, never quietly shown as fact.
 
-### 4.4 The LLM interprets; deterministic code and the database compute
-The model turns a request into a **validated query-plan** and writes captions. It never authors executable SQL and never computes numbers.
+**4.4 Explicit stored state, never model memory.** What the system knows about how you work lives in versioned, auditable config it re-reads every time. Edits are confirm-before-commit with effective dates and an audit trail.
 
-### 4.5 Reconciliation is the correctness guarantee
-"The database does the maths" prevents arithmetic mistakes but not *semantic* ones. Every ingestion period is reconciled against Warely totals (see §9). Un-reconciled data is flagged, not shown as trusted.
+**4.5 The LLM interprets; deterministic code and the database compute.** The model never authors SQL and never computes numbers.
 
-### 4.6 Records are append-only; retention is real
-Source transactions and any regulated records are append-only; corrections are reversals/superseding entries, never edits or deletes. Malaysian tax records require ~7-year retention. The 14-day restorable bin applies **only to UI artifacts** (tiles, presets), not records.
+**4.6 Reconciliation is the correctness guarantee.** "The database does the maths" prevents arithmetic errors, not semantic ones. Every period is reconciled against Warely before being trusted.
 
-### 4.7 Confirm-before-commit (global)
-Any write that changes stored data passes explicit confirmation. Destructive UI actions require a typed phrase + go to the 14-day bin. Consequential writes (config/template changes) show exactly what will change. Reads are never gated.
+**4.7 Records are append-only; retention is real.** Corrections are reversals/superseding entries. ~7-year retention (Malaysian tax). The 14-day restorable bin applies to **UI artifacts only**, never records.
 
-### 4.8 Assist, don't advise
-Any exported figure is a reviewable draft. The portal is not a licensed accountant or tax advisor.
+**4.8 Confirm-before-commit.** Destructive actions need a typed phrase; consequential writes show exactly what changes. Reads are never gated.
 
-## 5. Architecture (Cloudflare-native serverless)
+**4.9 Minimize what we hold.** Don't ingest customer PII we don't need — data never held cannot leak or create PDPA duties.
 
-Chosen over a VPS to avoid the owner inheriting patching, monitoring, backups, TLS, and DB administration.
+**4.10 Assist, don't advise.** Every exported figure is a reviewable draft.
+
+## 5. Architecture
 
 ```
-                   ┌──────────────────────────────────────────────┐
- Warely POS API ──▶│ Cron Worker (ingest) ─▶ raw event store (D1)  │
- (read-only)       │                              │               │
-                   │                    reconcile & build canonical│
-                   │                              ▼               │
-                   │   Worker API ◀── canonical + summary (D1)     │
-   Owner ─────────▶│   Pages portal (behind Access + JWT check)    │
- (mobile/desktop)  │        │                                     │
-                   │        └─▶ Workers AI (query-plan + captions) │  ← later phase
-                   │   R2: long-term D1 backups; uploads (later)   │
-                   └──────────────────────────────────────────────┘
-   (A nightly GitHub Actions Python job is added ONLY when forecasting
-    needs it — not part of the MVP.)
+ Warely POS API ──▶ Cron Worker (ingest, read-only)
+                         │
+                         ▼
+                  immutable event store (D1) ──▶ replay/rebuild ──┐
+                         │                                        │
+                    reconcile vs Warely                           │
+                         ▼                                        ▼
+                  canonical + summary tables (D1) ────▶ R2 (backups)
+                         │
+        ┌────────────────┼────────────────┬──────────────────────┐
+        ▼                ▼                ▼                      ▼
+  Daily briefing   Sheets export    Custom portal          Workers AI
+  (email/Telegram)  → Looker Studio  (later phase)       (query-plans, later)
+     PHASE 2          PHASE 3          PHASE 6               PHASE 7
 ```
 
-- **Ingest** — Cloudflare Cron → Worker calls Warely (read-only → no Warely fees) → writes **immutable source events** to D1.
-- **Reconcile & canonicalise** — build canonical tables from the event store; run per-period reconciliation (§9) before data is marked trusted.
-- **Warehouse (D1)** — free tier currently ≈ 500 MB/database, 5M row-reads/day, 100k row-writes/day — ample for an indexed single-outlet MVP. Long-term retention via scheduled **D1 → R2 export** (D1 Time Travel is only 7/30 days — not a backup).
-- **Portal (Pages)** — mobile-first SPA behind **Cloudflare Access**; the Worker API **validates the Access JWT** (signature, issuer, audience, expiry) on every request.
-- **Workers AI** — open-weight model for the query-plan + captions (later phase). Free tier ≈ 10k neurons/day, then paid.
+- **Ingest** — Cloudflare Cron → Worker → Warely (read-only → no Warely fees) → immutable source events in D1. Idempotent; safe to re-run.
+- **Reconcile & canonicalise** — build canonical tables from events; reconcile each period (§8) before marking trusted. **Rebuild is a single idempotent command** — the reason we keep raw events at all.
+- **Warehouse (D1)** — free tier ≈ 500 MB/db, 5M row-reads/day, 100k row-writes/day; ample for an indexed single outlet. Long-term retention via scheduled **D1 → R2 export** (Time Travel is 7/30 days — not a backup).
+- **Consumption surfaces** — added in phase order, each reusing the same canonical tables.
+- **Portal (later)** — Cloudflare Pages behind **Cloudflare Access**; the Worker API **validates the Access JWT on every request**.
 
 ## 6. Data model
 
-Every fact carries `outlet_id` (single value now; multi-outlet later, no repaint). **Money stored as integer sen, never floating point.** Time is explicit `Asia/Kuala_Lumpur` with a defined **business-day cutoff**; overnight-order handling is specified.
+Every fact carries `outlet_id`. **Money as integer sen, never floating point.** Time is explicit `Asia/Kuala_Lumpur` with a defined **business-day cutoff**; overnight-order handling specified.
 
-- **Source event store (append-only, immutable):** every order/line/payment as received, with `source_id`, `version`/content hash, `status` (open/closed/void/refunded/corrected), `outlet_id`, source timestamp, ingest timestamp. Orders can be reopened, voided, partially refunded, or moved across business dates — so we keep the history, not just a deduped latest row.
-- **Canonical tables (derived):** clean, indexed sales/line-item/payment tables built from the event store, for querying.
-- **Summary tables:** period aggregates and (later) menu-engineering/forecast outputs.
-- **Metric catalogue (config):** the 15–25 approved metrics with definitions + versions (see §8).
-- **Config (effective-dated, versioned):** item costs, saved templates/presets, catalogue versions — with audit links.
+- **Source event store (append-only, immutable):** every order/line/payment as received — `source_id`, `version`/content hash, `status` (open/closed/void/refunded/corrected), `outlet_id`, source + ingest timestamps. Orders get reopened, voided, partially refunded, moved across business dates: we keep the history, not a deduped latest row.
+- **Canonical tables (derived, rebuildable):** clean indexed sales/line-item/payment tables.
+- **Summary tables:** period aggregates; later menu-engineering and forecast outputs.
+- **Metric catalogue (config):** approved metrics with definitions; every definition change is logged and dated.
+- **Config (effective-dated, versioned):** **item costs**, templates/presets, catalogue entries — with audit links.
 - **Audit log (immutable / separately protected):** who changed what, when, old→new.
-- **UI-artifact bin:** soft-deleted tiles/presets, 14-day restorable, then purged. (Records never go here.)
+- **UI-artifact bin:** soft-deleted tiles/presets, 14-day restore. Records never go here.
 
-## 7. Reconciliation (§4.5 in practice)
+## 7. Restatement policy (decide before ingestion ships)
 
-Each ingestion period is checked against Warely's own totals before being trusted, at minimum: order count, gross sales, discounts, voids, refunds, taxes, service charge, payment totals, net sales. Mismatches are surfaced with a status (`reconciled` / `discrepancy`) shown in every citation. Metric definitions state exactly how refunds, voids, taxes, and service charge are treated (gross vs. net).
+Late corrections change past numbers. Without a stated policy the same question asked twice returns two answers and trust collapses. **Policy: canonical tables always reflect latest known truth (restating), and every delivered artifact — briefing, export, chart — carries an explicit `as of <timestamp>` stamp.** A restated period is flagged in the next briefing so a changed number is never silent.
 
-## 8. Natural-language layer — query-plans, not SQL (later phase)
+## 8. Reconciliation
 
-The model does **not** write SQL. It emits a constrained JSON **query-plan**:
+Each period is checked against Warely's own totals before being trusted: order count, gross sales, discounts, voids, refunds, taxes, service charge, payment totals, net sales. Status (`reconciled` / `discrepancy` / `unverified`) is attached to the data and **shown on every surface that displays it**. Metric definitions state exactly how refunds, voids, taxes and service charge are treated.
+
+## 9. Natural-language layer — query-plans, not SQL (Phase 7)
+
+The model emits a constrained JSON **query-plan**:
 
 ```json
 { "metric": "net_sales", "group_by": "day",
@@ -113,82 +112,82 @@ The model does **not** write SQL. It emits a constrained JSON **query-plan**:
   "chart": "line" }
 ```
 
-The server validates the plan against the **semantic catalogue** (15–25 approved metrics with defined joins/relationships) and compiles the SQL itself. This makes answers *trustworthy*, not merely syntactically valid. Constraints:
+The server validates it against the semantic catalogue and compiles the SQL itself — so answers are *trustworthy*, not merely syntactically valid.
 
-- NL access is limited to **sales analytics only** — never payroll, employee PII, uploaded receipts, or raw financial records.
-- **Citations** show: metric definition + version, filters + date range, data freshness, refund/tax treatment, source system, and reconciliation status — not raw SQL.
-- The catalogue grows over time; the honest UX promise is *"ask anything within a growing library of trusted metrics,"* not "ask anything."
+- NL is limited to **sales analytics only** — never payroll, employee PII, uploaded documents, or raw financial records.
+- **Always show the interpretation** ("Interpreted as: net_sales · daily · 1–31 Aug · dine-in") with a correct-me affordance — the UX guard against confidently-wrong.
+- **Citations** show metric definition + version, filters, freshness, refund/tax treatment, source, and reconciliation status.
+- Unanswerable questions are logged as **catalogue-expansion requests**, not errors.
+- By Phase 7 the catalogue is derived from questions actually asked during the learning period (§12, Phase 4).
 
-The generative-tile board, tile-zoom modal, and "Ask-this-tile" context hand-off (WhatsApp-reply style) live here, built from catalogue metrics.
+## 10. Security & auth
 
-## 9. Security & auth
+- **Cloudflare Access**, individual **Google accounts + enforced MFA**. Worker **validates the Access JWT** (signature, issuer, audience, expiry) **on every request** — Access in front of a Worker does not remove this.
+- **Partner access:** the portal is a website; the partner logs in with their own Google account. They never touch Claude Code (that is development-only). Free to 50 users. **Two accounts also fixes the bus factor** — the business isn't locked out if one account is lost.
+- **RBAC** even for a handful of users; short sessions, prompt revocation. Destructive actions attributable and audited.
+- **CSRF** on writes; strict **CORS**/**CSP**; **rate limiting**.
+- **Narrow machine credentials** for ingestion; no broad API keys.
+- Secrets never in git; **portal lives in its own private repo**, not the public website repo.
+- **PDPA** obligations apply to any personal data; minimize what is ingested (§4.9).
 
-- **Cloudflare Access** with individual **Google accounts + enforced MFA** (not email OTP alone). The Worker **validates the Access JWT on every request** — Access in front of a Worker does not remove this.
-- **Role-based authorization** even for a handful of users; short sessions with prompt revocation.
-- **CSRF** protection on writes; strict **CORS** and **CSP**; **rate limiting**.
-- **Narrow machine credentials** for the ingestion job (no broad Cloudflare API keys); ingestion writes via a narrow authenticated endpoint.
-- **Immutable / separately-protected audit** records.
-- **R2** upload size/type limits and safe download handling (later, when uploads exist).
-- **No payroll or sensitive drafts in `localStorage`** — draft persistence applies only to the non-sensitive NL sales box.
-- Secrets never in git; repo private; `.gitignore`/`.assetsignore` enforced (note: the public site must never serve `.git` or secret files).
-- **Malaysian PDPA** obligations apply to any employee data (security, retention, accuracy, access, disclosure) — designed for before such data is introduced.
+## 11. Models & algorithms
 
-## 10. Models & algorithms
-
-- **Sales KPIs / analytics** — SQL over canonical tables via the catalogue. No ML.
-- **Menu engineering** — popularity × margin quadrants. Needs item costs → **after** cost entry (Phase 3), not before.
-- **Demand forecasting** — only after enough history and **backtesting against simple weekday/daypart baselines**. Two–three months supports weekday baselines, *not* trustworthy seasonal forecasting through opening effects, holidays, Ramadan, promos, or menu changes. **Supply** forecasting additionally needs recipes, inventory, waste, lead times, stockouts — out of scope until that data exists.
-- **NL** — query-plan generation only (§8).
-- **Router** — trivial rules (analytics vs. forecast vs. standing view). No AI picking AI.
-
-## 11. UI / UX
-
-- **Mobile-first**, fully responsive; owners are often away from a laptop.
-- **Collapsible left nav** (Claude-style toggle); collapsed → tiles reflow responsively and stay interactive.
-- **Nested, data-driven sidebar** (department → feature); clicking a leaf loads that dashboard into the main area.
-- **MVP dashboard:** 6–10 trusted, reconciled KPIs; CSV export; `i` tooltips (definition, freshness, refund/tax treatment).
-- **Later (NL phase):** generative tiles on a shared board, tile-zoom modal (blurred backdrop), **Ask-this-tile** context chip, richer exports (PDF/XLSX).
-- **NL box:** text summary + citation in-box, chart lands on the board; **draft persistence** (non-sensitive box only).
-- **Presets + slash commands:** save named views (e.g. `/morning`), editable/deletable.
-- **Typography:** body = **Inter** (letter-spacing −2%); H1/H2 = **Inter Tight** (letter-spacing −4%).
+- **Sales KPIs** — SQL over canonical tables. No ML.
+- **Menu engineering** — popularity × margin quadrants; requires **effective-dated** item costs (computing margins with today's cost against last quarter's sales is confidently wrong).
+- **Demand forecasting** — only after sufficient history and **backtesting against weekday/daypart baselines**. Use **quantile forecasts, not means**: running out and over-prepping are not equally costly, so prep targets need a coverage level, not an average. Supply forecasting additionally needs recipes, inventory, waste, lead times — out of scope until that data exists.
+- **NL** — query-plan generation only.
+- **Router** — trivial rules. No AI picking AI.
 
 ## 12. Phasing roadmap
 
 | Phase | Build | Gate |
 |---|---|---|
-| **0 — Foundations & definitions** | Obtain Warely API docs + representative payloads; define 15–25 canonical metrics, retention policy, threat model, reconciliation rules, timezone/business-day; portal shell + auth (Access + Google/MFA + JWT validation + RBAC) + security baseline. | Warely docs + sample payloads (normal, modifiers, discounts, refunds, voids, partial payments, pagination). |
-| **1 — Ingestion & trust** | Idempotent ingestion, immutable source events, canonical tables (integer sen, KL timezone), monitoring, D1→R2 backups, per-period reconciliation against Warely. | Phase 0 done. |
-| **2 — Trusted sales dashboard** | Mobile dashboard with 6–10 reconciled KPIs, CSV export, tooltips, saved presets/slash views. | Reconciliation green. |
-| **3 — Item costs + menu engineering** | Manual item-cost entry / spreadsheet import → menu engineering. | Phase 2 stable. |
-| **4 — Constrained NL query-plans** | JSON query-plans over approved sales metrics; generative tiles/board + Ask-this-tile; batch infra only if needed. | Catalogue mature + trusted. |
-| **5 — Forecasting** | Demand forecasting after sufficient history + successful backtests vs baselines. | Enough history. |
-| **Later (separate projects)** | Document/OCR ingestion; accounting **exports/integration**; **payroll via integration** — each its own spec. Multi-outlet compare UI; WhatsApp interface. | Decisions deferred. |
+| **0 — Foundations & definitions** | Warely docs + payloads; metric definitions; **restatement policy**; retention + threat model; timezone/business-day; private repo + secrets hygiene | Warely docs & sample payloads |
+| **1 — Capture & trust** | Idempotent ingestion, immutable events, canonical tables (integer sen, KL time), reconciliation, **contract tests**, **fixture-day test**, **freshness monitor**, D1→R2 backups, **replay command** | Phase 0 |
+| **2 — Daily briefing** | Scheduled digest: ~6 KPIs **each with a comparison baseline**, top/slow movers, reconciliation status, `as of` stamp. Email or Telegram (WhatsApp needs Meta verification + per-conversation pricing) | Reconciliation green |
+| **3 — Export & explore** | Nightly summary export **D1 → Google Sheets**; optional **Looker Studio** dashboards; partner access via Google. Export stays useful permanently (accountant, ad-hoc analysis) | Phase 2 |
+| **4 — Learning period** *(no new build)* | Read the briefing daily against reality; triage discrepancies; **write the POS hygiene SOP**; log real questions → grow catalogue; accumulate history | ongoing, ~2–3 months |
+| **5 — Item costs + menu engineering** | Effective-dated cost entry/import → popularity × margin quadrants | Phase 4 learnings |
+| **6 — Custom portal** | Branded mobile-first portal: KPI dashboard, presets + slash commands, `i` tooltips, **cold-start states**, **practical accessibility** (§13) | Requirements proven by Phase 4 |
+| **7 — NL query-plans** | Catalogue-backed NL, generated tiles, tile-zoom, Ask-this-tile, interpretation display, cost monitor | Catalogue mature |
+| **8 — Forecasting** | Quantile demand forecasts after successful backtests vs baselines | Enough history |
+| **Later (separate specs)** | Document/OCR ingestion; accounting & **payroll via integration**; multi-outlet compare (needs normalization — per-seat/per-labour-hour, not raw totals); WhatsApp interface | Deferred |
 
-**Payroll and accounting are set aside** — not in the active roadmap; revisited later, most likely as integrations, with their own specs.
+## 13. UI / UX / Accessibility (Phase 6+)
 
-## 13. Dependencies, risks & open questions
+- **Mobile-first**; owners are often away from a laptop.
+- **Every KPI carries a comparison baseline.** "RM 4,230" is noise; "RM 4,230, +12% vs last Thursday" is a decision. Applies to the briefing from Phase 2.
+- **Cold-start states designed deliberately** — weeks 1–3 have almost no data and must look intentional, not broken.
+- **Never show precision we don't have** — forecasts get ranges.
+- Collapsible left nav; nested, data-driven sections; tiles reflow responsively and stay interactive.
+- **Practical accessibility** (scoped to a small known audience, not a WCAG programme): readable in **direct sunlight on a phone**, usable one-handed, colour-blind-safe palettes, **never colour alone** to encode meaning, keyboard navigation, visible focus, reduced-motion, and **a data table behind every chart** (which doubles as the export).
+- Typography: body **Inter** (−2% letter-spacing); H1/H2 **Inter Tight** (−4%).
 
-- **Warely API (blocks Phase 0):** confirm read endpoints expose line items, timestamps, modifiers, discounts, voids/refunds, partial payments, payment types, table ids, pagination; confirm external pulls allowed; get "read free / create billed" in writing. Exact Phase-2 KPIs and catalogue are **provisional** until docs + sample payloads arrive.
-- **Cost data:** margins/menu-engineering need item costs (manual entry/import in Phase 3); revenue/net sales come first.
-- **The real cost is time,** not Cloudflare: debugging data discrepancies, reconciliation, accountant review, statutory updates (when/if payroll returns), incident response, maintenance.
-- **Payroll/accounting parked:** deliberately deferred; when revisited, default to integrating established Malaysian software rather than building engines.
-- **PDPA & retention:** designed for before employee/financial data is introduced.
+## 14. Dependencies, risks & open questions
 
-## 14. Cost estimate
+- **Warely API (blocks Phase 0):** confirm read endpoints expose line items, timestamps, modifiers, discounts, voids/refunds, partial payments, payment types, table ids, pagination; confirm external pulls permitted; get **"read free / create billed" in writing**; confirm **data ownership and export rights** — the independent warehouse protects the data, the contract should protect the right to it.
+- **POS hygiene is the largest accuracy lever, and it is operational, not technical.** If staff don't ring voids, discounts and channels correctly, no reconciliation logic saves the numbers. Phase 4 exists largely to find and fix this.
+- **Cost data** arrives in Phase 5; margins and menu engineering wait for it.
+- **The dominant cost is owner time** — discrepancy triage, SOP writing, maintenance — not infrastructure.
+- **Deferred by decision:** payroll/accounting engines (integration preferred), metric version-*pinning* (start by logging dated definition changes; upgrade at Phase 7), full staging environment (test migrations against a copy instead), property-based tests (fixture day + golden files cover most value).
 
-- **MVP (Phases 0–2): ~$0–5/month** — Cloudflare free tiers (Workers/Pages/D1/R2/Access/Cron), possibly Workers Paid ($5/mo) for headroom/reliability.
-- **Later phases:** Workers AI beyond 10k neurons/day → paid; larger data → possible D1/R2 overage. Still low, but **not** covered by the MVP figure.
-- No GPU, no VPS, no per-seat SaaS. Dominant cost is owner/maintenance time.
+## 15. Cost estimate
 
-## 15. Success criteria
+- **Phases 0–4: ~$0–5/month** — Cloudflare free tiers (Workers/Pages/D1/R2/Access/Cron), optionally Workers Paid ($5) for headroom. Google Sheets + Looker Studio **$0**. Partner access **$0**. Email digest on a transactional free tier (verify current terms at build time); Telegram **$0**; WhatsApp priced per conversation and needs Meta business verification.
+- **Later phases:** Workers AI beyond the daily free allowance → paid; larger data → possible D1/R2 overage. Still low, but not covered by the MVP figure.
+- No GPU, no VPS, no per-seat SaaS.
 
-- On a phone, the owner sees trusted, reconciled KPIs within seconds.
-- **"Yesterday's net sales" reconciles exactly with Warely** — the gating test before any advanced feature.
-- Source records are append-only and retained; only UI artifacts are binnable (14-day restore).
-- (Later) a plain-English request returns a correct, richly-cited chart from the approved catalogue.
-- The system's stored behaviour is auditable and does not degrade over time.
+## 16. Success criteria
 
-## 16. Revision history
+- Ingestion is live **from opening day**, capturing history before anything consumes it.
+- **"Yesterday's net sales" reconciles exactly with Warely** — the gate before any advanced feature.
+- A daily briefing arrives every morning, with comparisons, reconciliation status and an `as of` stamp — and is *read*.
+- Discrepancies surface loudly; unverified data is never displayed as fact.
+- Canonical tables can be rebuilt from raw events with one command.
+- By Phase 6, the portal is built against requirements **proven by real use**, not guessed.
 
-- **v2 (2026-07-21):** Reframed around trustworthy/reconciled numbers first, after external review. NL layer changed from text-to-SQL to validated query-plans over a metric catalogue. Added reconciliation, immutable source events, integer-sen money, KL timezone/business-day, append-only records + 7-year retention + D1→R2 backups. Hardened auth (JWT validation, RBAC, CSRF/CORS/CSP, rate limiting, PDPA, no sensitive localStorage). Removed batch/OCR/generative-board from MVP. Fixed phasing (menu engineering after cost entry; forecasting after backtesting; supply forecasting needs more than POS). **Payroll and accounting set aside.**
+## 17. Revision history
+
+- **v3 (2026-07-25):** Re-sequenced to a lean start — daily briefing and Sheets/Looker export precede the custom portal, with an explicit learning period; capture-from-day-one principle. Added: restatement policy, replayability, fail-loud, contract tests, fixture-day test, freshness monitoring, PII minimization, effective-dated costs, comparison baselines, cold-start states, practical accessibility, quantile forecasting, NL interpretation display, partner-access model + bus factor, data-ownership risk, POS-hygiene-as-primary-lever. Deferred by decision: metric version-pinning, staging environment, property tests. Operational material split into the engineering-practices companion doc.
+- **v2 (2026-07-21):** Reframed around trustworthy/reconciled numbers after external review; query-plans replaced text-to-SQL; reconciliation, immutable events, integer sen, retention/backups, hardened auth; payroll and accounting set aside.
 - **v1 (2026-07-21):** Initial brainstormed design.
