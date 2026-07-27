@@ -1,6 +1,6 @@
 # Ishtaa Owner Analytics — Design Doc
 
-**Status:** Draft for review — **v4** (informed by Warely API reconnaissance)
+**Status:** Draft for review — **v5** (Codex review incorporated)
 **Date:** 2026-07-27
 **Author:** Vishwas + Claude
 **Companion doc:** `docs/superpowers/specs/2026-07-25-engineering-practices.md` (testing, deployment, monitoring, data quality, continuity)
@@ -34,6 +34,7 @@ It **assists**. It is not a licensed accountant or tax advisor and files nothing
 - No OCR/document ingestion, no drag-and-drop chart builder ever, no real-time streaming.
 - No multi-tenant SaaS. No multi-outlet UI yet (schema is outlet-aware so it's cheap to add).
 - No capability surfaced whose data we don't yet have.
+- **Never connect directly to Touch'n'Go or any payment provider.** Warely owns the payment integration; we read the resulting payment attributes *from Warely*. Direct provider integration would pull us into regulated payment territory for zero analytical gain. (Stronger than the reviewer's "initially" — this is permanent.)
 
 ## 4. Core principles
 
@@ -57,6 +58,13 @@ It **assists**. It is not a licensed accountant or tax advisor and files nothing
 
 **4.10 Assist, don't advise.** Every exported figure is a reviewable draft.
 
+**4.11 Three levels of truth — never conflate them.**
+1. **Source fidelity** — our copy matches Warely. *This is all reconciliation proves.*
+2. **Operational truth** — Warely reflects what actually happened in the restaurant. Broken by mis-keying at the till; addressed by the POS hygiene SOP. **The daily briefing is the instrument** — the owner comparing numbers against lived reality.
+3. **Settlement truth** — the money actually arrived (TnG / card / delivery / cash). Needs payment-provider and bank data; **out of scope until a later phase**.
+
+The MVP targets **Level 1 only**, and wording must not overclaim: the badge reads **"Matches Warely,"** never "Verified" or "Correct." Levels 2 and 3 together are also what would surface leakage or fraud — a reason to keep them on the roadmap, and a reason never to imply we have them yet.
+
 ## 5. Architecture
 
 ```
@@ -78,7 +86,7 @@ It **assists**. It is not a licensed accountant or tax advisor and files nothing
 
 - **Ingest** — Cloudflare Cron → Worker → Warely (read-only → no Warely fees) → immutable source events in D1. Idempotent; safe to re-run. **Window-based, with a trailing re-pull:** Warely exposes no "changed since" marker (§5.1), so each run pulls a recent date window *and* re-pulls a trailing window (initially 14 days) to catch late voids, refunds and reopened orders.
 - **Reconcile & canonicalise** — build canonical tables from events; reconcile each period (§8) before marking trusted. **Rebuild is a single idempotent command** — the reason we keep raw events at all.
-- **Warehouse (D1)** — free tier ≈ 500 MB/db, 5M row-reads/day, 100k row-writes/day; ample for an indexed single outlet. Long-term retention via scheduled **D1 → R2 export** (Time Travel is 7/30 days — not a backup).
+- **Warehouse (D1)** — free plan ≈ 5 GB total storage (an earlier 500 MB/db figure in v3 was stale), plus daily row-read/write allowances; ample for an indexed single outlet either way. **Re-verify all platform limits at implementation time.** Long-term retention via scheduled **D1 → R2 export** (Time Travel is 7/30 days — not a backup).
 - **Consumption surfaces** — added in phase order, each reusing the same canonical tables.
 - **Portal (later)** — Cloudflare Pages behind **Cloudflare Access**; the Worker API **validates the Access JWT on every request**.
 
@@ -110,12 +118,42 @@ Derived from the Postman collection shared for the Touch'n'Go integration review
 
 **Our differentiation, stated honestly:** Warely already provides z-reports, hourly reports and product-sales reports. Those are point-in-time views inside their UI. Our value is what they do *not* do: our own permanent history, trend and period-over-period comparison, a pushed daily briefing, margin/menu engineering once costs exist, forecasting, and later a natural-language layer. We must not rebuild reports Warely already gives you.
 
+## 5.2 Capability matrix, Warely adapter, and client safety
+
+**Capability matrix.** Every Warely capability is tracked in one of three evidence states, each linked to its evidence:
+- `confirmed` — demonstrated in an **Ishtaa-specific response payload**
+- `indicated` — suggested by the general collection (§5.1)
+- `unknown` — requires confirmation or testing
+
+The reconnaissance moved many items from `unknown` to `indicated` and **almost nothing to `confirmed`**. No design decision may rest on an `indicated` item.
+
+**Adapter.** A narrow translation layer isolates Warely's shape from ours:
+
+```
+Warely API → [raw store: response exactly as received] → adapter (validate + translate) → canonical tables
+```
+
+**The ordering is deliberate and corrects the reviewer's proposal.** Placing the adapter *before* the raw store would mean an adapter bug silently destroys data we can never recover, and replay (§4.2/§5) could not repair it. Raw is captured **verbatim, always**; the adapter is a pure, versioned, deterministic function applied *after* that write, so a corrected adapter can be re-run across all history.
+
+Adapter rules:
+- **Translation and validation only** — no business logic, no aggregation, no derived metrics.
+- **Deterministic and versioned**: replaying version *N* over the same raw store must reproduce byte-identical canonical rows.
+- Preserves source identifiers (`business_id`, `location_id`, `terminal_id`, `transaction_id`).
+- Schema violations **quarantine and alert — never discard.** The raw payload is already stored; the offending record is flagged and held out of canonical until the adapter is fixed.
+- A Warely rename or version bump should require changes **in the adapter and nowhere else**.
+
+**Client safety — "read-only" cannot mean "GET-only."** The collection exposes destructive operations over GET, including `/void_order`, `/auth/delete_account`, `/void_reservation` and `/delete_pos_device` (**13 such endpoints found**). Therefore:
+- The ingestion client enforces a **hardcoded allowlist of permitted endpoints**; anything else throws before a request is issued.
+- The client contains **no code path capable of mutating** — no POST/PUT/DELETE helper exists in it at all.
+- The Warely-side credential must be scoped by **endpoint permission, not HTTP verb**, and that scoping must be **demonstrated, not promised** (§14).
+
 ## 6. Data model
 
 Every fact carries `outlet_id`. **Money as integer sen, never floating point.** Time is explicit `Asia/Kuala_Lumpur` with a defined **business-day cutoff**; overnight-order handling specified.
 
 - **Source event store (append-only, immutable):** every order/line/payment as received — `source_id`, `version`/content hash, `status` (open/closed/void/refunded/corrected), `outlet_id`, source + ingest timestamps. Orders get reopened, voided, partially refunded, moved across business dates: we keep the history, not a deduped latest row.
 - **Canonical tables (derived, rebuildable):** clean indexed sales/line-item/payment tables.
+- **Payments (child table, never order fields):** one order may be split across several tenders, so payments are one-to-many. Provider-neutral shape: method code/name, provider, provider reference, amount in sen, currency, status, paid timestamp, refunded amount. **The Touch'n'Go mapping is unknown** until Warely completes that integration.
 - **Summary tables:** period aggregates; later menu-engineering and forecast outputs.
 - **Metric catalogue (config):** approved metrics with definitions; every definition change is logged and dated.
 - **Config (effective-dated, versioned):** **item costs**, templates/presets, catalogue entries — with audit links.
@@ -129,6 +167,10 @@ Late corrections change past numbers, and because Warely offers no "changed sinc
 ## 8. Reconciliation
 
 Each period is checked against Warely's own totals before being trusted: order count, gross sales, discounts, voids, refunds, taxes, service charge, payment totals, net sales. **The counterpart is concrete:** Warely's `generate_z_report/v1` (plus `generate_hourly_report/v1` and the by-terminal/by-user variants) is the authority we reconcile our computed figures against. Status (`reconciled` / `discrepancy` / `unverified`) is attached to the data and **shown on every surface that displays it**. Metric definitions state exactly how refunds, voids, taxes and service charge are treated.
+
+Two consequences of the trailing re-pull (§5):
+- **Reconciliation status is re-evaluated on every re-pull, and can regress.** A day that was green can turn amber when a late refund changes Warely's own Z-report. Status is a *current fact*, never a permanent stamp — and a regression is surfaced in the next briefing.
+- **Guard against double counting** across the `all_terminals` / `is_combined_report` / by-terminal / by-user report variants: ingest one canonical shape, never both a combined and a per-terminal view of the same period.
 
 ## 9. Natural-language layer — query-plans, not SQL (Phase 7)
 
@@ -170,7 +212,7 @@ The server validates it against the semantic catalogue and compiles the SQL itse
 
 | Phase | Build | Gate |
 |---|---|---|
-| **0 — Foundations & definitions** | Warely docs + payloads; metric definitions; **restatement policy**; retention + threat model; timezone/business-day; private repo + secrets hygiene | Warely docs & sample payloads |
+| **0 — Foundations & definitions** | Capability matrix; metric definitions; **restatement policy**; retention + threat model; timezone/business-day; private repo + secrets hygiene. **Exit criteria (all required):** sanitised Ishtaa-specific documentation · representative response payloads · a dedicated read-only credential · **demonstrated proof it cannot create/modify/refund/void** · pagination and rate-limit rules · historical/backfill limits · token expiry and rotation · production/sandbox details · data ownership + external-retention permission · written pricing confirmation · API change/deprecation notification process · TnG payment-method mapping | All exit criteria met |
 | **1 — Capture & trust** | Idempotent ingestion, immutable events, canonical tables (integer sen, KL time), reconciliation, **contract tests**, **fixture-day test**, **freshness monitor**, D1→R2 backups, **replay command** | Phase 0 |
 | **2 — Daily briefing** | Scheduled digest: ~6 KPIs **each with a comparison baseline**, top/slow movers, reconciliation status, `as of` stamp. Email or Telegram (WhatsApp needs Meta verification + per-conversation pricing) | Reconciliation green |
 | **3 — Export & explore** | Nightly summary export **D1 → Google Sheets**; optional **Looker Studio** dashboards; partner access via Google. Export stays useful permanently (accountant, ad-hoc analysis) | Phase 2 |
@@ -205,6 +247,11 @@ The server validates it against the semantic catalogue and compiles the SQL itse
   9. Written confirmation: **read-only use is free**, plus **data ownership and export rights**.
   10. Heads-up that the shared PDF embeds live-looking tokens and demo credentials.
 - **Payment mix becomes a first-class metric** once Touch'n'Go is integrated: `payment_method` breakdown (TnG / cash / card) belongs in the catalogue.
+- **The 14-day trailing window is an assumption, not a fact.** Measure the observed distribution of correction lateness and tune from data; a correction arriving older than the window is an **alert**, and widens it.
+- **Backfill gap risk.** If Warely's API exposes only a limited history, our "permanent history" begins the day capture starts — anything earlier is unrecoverable. This is the concrete cost of any delay to Phase 1.
+- **The briefing is a data-exposure surface** (owner decision, §16): it carries business financials over email or Telegram, neither of which is confidential. Options: full numbers in the message (convenient) vs. a "briefing ready" nudge linking to an authenticated view (safer).
+- **Response timestamp semantics** must be confirmed — server-local, UTC, or offset-carrying. Ambiguity here silently shifts sales between business days.
+- **Open with reviewer:** adapter placement relative to the raw store (§5.2). Our position — raw first, always — is written as plan of record pending Codex's response.
 - **POS hygiene is the largest accuracy lever, and it is operational, not technical.** If staff don't ring voids, discounts and channels correctly, no reconciliation logic saves the numbers. Phase 4 exists largely to find and fix this.
 - **Cost data** arrives in Phase 5; margins and menu engineering wait for it.
 - **The dominant cost is owner time** — discrepancy triage, SOP writing, maintenance — not infrastructure.
@@ -227,6 +274,7 @@ The server validates it against the semantic catalogue and compiles the SQL itse
 
 ## 17. Revision history
 
+- **v5 (2026-07-27):** Codex review incorporated. Added capability matrix (confirmed/indicated/unknown), the Warely adapter (**with raw-store-first ordering, correcting the reviewer's proposal**), client safety rules after finding 13 state-changing GET endpoints, the three-level trust ladder, provider-neutral payments as a child table, expanded Phase 0 exit criteria, reconciliation-status regression and double-count guards, and the permanent non-goal of connecting directly to any payment provider. Corrected the stale D1 storage figure. New risks: measured trailing window, backfill gap, briefing exposure, timestamp semantics.
 - **v4 (2026-07-27):** Informed by reconnaissance of the Warely Postman collection (shared for the Touch'n'Go review). Added §5.1 (platform shape, confirmed gaps, handling note, honest differentiation). Ingestion changed to **window-based pulls with a trailing re-pull** because no incremental-sync marker exists; restatement policy upgraded from prudent to mandatory; reconciliation counterpart named (`generate_z_report/v1`); multi-outlet downgraded from expensive to cheap; staff-hours source identified for the parked HR phase; payment-mix added as a metric once TnG is live; Warely question list rewritten to target Ishtaa's configured instance.
 - **v3 (2026-07-25):** Re-sequenced to a lean start — daily briefing and Sheets/Looker export precede the custom portal, with an explicit learning period; capture-from-day-one principle. Added: restatement policy, replayability, fail-loud, contract tests, fixture-day test, freshness monitoring, PII minimization, effective-dated costs, comparison baselines, cold-start states, practical accessibility, quantile forecasting, NL interpretation display, partner-access model + bus factor, data-ownership risk, POS-hygiene-as-primary-lever. Deferred by decision: metric version-pinning, staging environment, property tests. Operational material split into the engineering-practices companion doc.
 - **v2 (2026-07-21):** Reframed around trustworthy/reconciled numbers after external review; query-plans replaced text-to-SQL; reconciliation, immutable events, integer sen, retention/backups, hardened auth; payroll and accounting set aside.

@@ -2,7 +2,7 @@
 
 **Status:** Draft for review
 **Date:** 2026-07-25
-**Companion to:** `2026-07-21-ishtaa-owner-analytics-portal-design.md` (v3)
+**Companion to:** `2026-07-21-ishtaa-owner-analytics-portal-design.md` (v5)
 
 How the system is built, tested, released, watched and recovered. The design doc says *what*; this says *how we keep it correct*.
 
@@ -36,7 +36,11 @@ Take one real trading day. Establish every metric's correct value **once** — b
 
 **2.5 Replay test.** Wipe canonical, rebuild from the event store, assert byte-identical results. Proves §4 replayability actually works *before* we need it in anger.
 
-**2.6 Post-deploy smoke test.** Hit the health endpoint, confirm freshness and last reconciliation status.
+**2.6 Adapter tests.** Contract tests target the **adapter**, not scattered call sites: golden raw payloads in, expected canonical rows out. Adapter versions are pinned, so re-running version *N* over stored raw must reproduce identical output.
+
+**2.7 Negative-permission verification.** Before Phase 1, prove the read-only credential **cannot** mutate — attempt a void/refund/delete with it and confirm rejection. Given 13 state-changing endpoints are reachable via GET, "we only send GETs" is **not** a safety argument. Run only in a sandbox, only with Warely's written authorisation, never against production.
+
+**2.8 Post-deploy smoke test.** Hit the health endpoint, confirm freshness and last reconciliation status.
 
 *Deliberately skipped for now:* property-based testing (fixture day + golden files cover most of the value at this scale).
 
@@ -58,6 +62,7 @@ No observability stack. Three things only:
 1. **Freshness monitor** — no successful ingest in 3h → alert. Catches the silent failure.
 2. **Reconciliation status** — any `discrepancy` period → surfaced in the daily briefing, which doubles as the health report.
 3. **Cost monitor** (from Phase 7) — alert on Workers AI usage spikes so ~$0–5/month stays that.
+4. **Reconciliation regression** — a previously-green day turning amber after a trailing re-pull is an event worth surfacing, not a silent overwrite.
 
 Plus a **daily health line inside the briefing itself**: last ingest time, reconciliation status, row counts. If the briefing arrives, monitoring ran; if it doesn't arrive, that absence *is* the alert.
 
@@ -85,6 +90,12 @@ Analytics is capped by what staff enter. No reconciliation logic recovers a disc
 - Audit log immutable/separately protected; destructive actions attributable.
 - Dependencies pinned; workflow permissions minimal; third-party GitHub Actions pinned to commit SHAs when batch infrastructure arrives.
 - **Minimize ingested personal data** — what we never hold cannot leak.
+
+**Document & credential hygiene (provider material).**
+- **Never place provider documents containing populated secrets in Git** — including PDFs, exports and extracted text. Keep them in ephemeral local scratch only.
+- **Never assume example credentials are fake.** Treat every populated token in vendor documentation as live until the vendor confirms otherwise, and ask them to rotate/revoke.
+- **Sanitise fixtures**: golden files and test payloads carry redacted tokens and no real customer data.
+- Never forward vendor documents containing secrets onward without flagging it to the vendor first.
 
 ## 8. Continuous improvement
 
