@@ -1,6 +1,6 @@
 # Ishtaa Owner Analytics — Design Doc
 
-**Status:** Draft for review — **v5** (Codex review incorporated)
+**Status:** Draft for review — **v6** (second Codex round incorporated)
 **Date:** 2026-07-27
 **Author:** Vishwas + Claude
 **Companion doc:** `docs/superpowers/specs/2026-07-25-engineering-practices.md` (testing, deployment, monitoring, data quality, continuity)
@@ -84,19 +84,19 @@ The MVP targets **Level 1 only**, and wording must not overclaim: the badge read
      PHASE 2          PHASE 3          PHASE 6               PHASE 7
 ```
 
-- **Ingest** — Cloudflare Cron → Worker → Warely (read-only → no Warely fees) → immutable source events in D1. Idempotent; safe to re-run. **Window-based, with a trailing re-pull:** Warely exposes no "changed since" marker (§5.1), so each run pulls a recent date window *and* re-pulls a trailing window (initially 14 days) to catch late voids, refunds and reopened orders.
+- **Ingest** — Cloudflare Cron → Worker → Warely (read-only → no Warely fees) → immutable source events in D1. Idempotent; safe to re-run. **Window-based, with a configurable tiered re-pull:** no "changed since" marker is documented (§5.1), so ingestion re-asks on a schedule. The shape is **configuration, not policy** — a provisional hypothesis to be replaced once Warely's correction/refund semantics are known: frequent pulls of the recent window, a nightly medium sweep (starting hypothesis: 14 days), a periodic longer sweep, and an operator-triggered historical resync. All windows are settings, tuned from measured correction lateness.
 - **Reconcile & canonicalise** — build canonical tables from events; reconcile each period (§8) before marking trusted. **Rebuild is a single idempotent command** — the reason we keep raw events at all.
-- **Warehouse (D1)** — free plan ≈ 5 GB total storage (an earlier 500 MB/db figure in v3 was stale), plus daily row-read/write allowances; ample for an indexed single outlet either way. **Re-verify all platform limits at implementation time.** Long-term retention via scheduled **D1 → R2 export** (Time Travel is 7/30 days — not a backup).
+- **Warehouse (D1)** — free plan ≈ 5 GB total storage (an earlier 500 MB/db figure in v3 was stale), plus daily row-read/write allowances; ample for an indexed single outlet either way. **Re-verify all platform limits at implementation time.** Long-term retention via scheduled **D1 → R2 export** (Time Travel is 7/30 days — not a backup). **D1 → R2 within one Cloudflare account is operational recovery, not independent disaster recovery** — it does not survive account loss or compromise. A periodic **encrypted off-account copy** is added from Phase 5.
 - **Consumption surfaces** — added in phase order, each reusing the same canonical tables.
 - **Portal (later)** — Cloudflare Pages behind **Cloudflare Access**; the Worker API **validates the Access JWT on every request**.
 
 ## 5.1 What we know about Warely (provisional — reconnaissance only)
 
-Derived from the Postman collection shared for the Touch'n'Go integration review (389 pages, ~314 endpoints). **This is a "get to know Warely" source, not Ishtaa's final contract:** it predates Ishtaa's configuration and payment-method integration, is dev-environment only, and documents *requests* far better than *responses*. Everything here is provisional until confirmed against Ishtaa's own configured instance.
+Derived from the Postman collection shared for the Touch'n'Go integration review (389 pages, **hundreds of documented requests** — a precise figure is not warranted, since counts vary with method: ~498 request lines, ~340 method+name pairs, ~314 unique names). **This is a "get to know Warely" source, not Ishtaa's final contract:** it predates Ishtaa's configuration and payment-method integration, is dev-environment only, and documents *requests* far better than *responses*. Everything here is provisional until confirmed against Ishtaa's own configured instance.
 
 **Platform shape (unlikely to change for Ishtaa):**
 - Laravel/PHP REST API; **Bearer token** auth (Sanctum-style), with `token` also repeated in the JSON body alongside `user_id`, `business_id`, `location_id`.
-- **Native multi-outlet and multi-terminal**: `business_id`, `location_id`, `business_location_id`, `terminal_id`, `all_terminals`. Our `outlet_id` maps directly — multi-outlet is much cheaper than assumed.
+- **Native multi-outlet and multi-terminal**: `business_id`, `location_id`, `business_location_id`, `terminal_id`, `all_terminals`. Our outlet-aware schema aligns with theirs, which **reduces future migration cost**. It does not make multi-outlet cheap outright: that still needs authorisation boundaries, menu mapping, pricing/timezone/business-rule normalisation, and comparison design.
 - **Date-range filtering** on report endpoints (`start_date`, `end_date`, `current_time`).
 - **Channel data exists**: `type` (e.g. Dinein), `platform` (pos/kiosk), `order_type` — channel analytics is possible early.
 - **Line-item and modifier sales endpoints** exist (`get_product_sales/v1`, `get_product_modifier_sales/v1`) — modifier-level analytics is unusually good coverage.
@@ -107,7 +107,7 @@ Derived from the Postman collection shared for the Touch'n'Go integration review
 - Broad surrounding surface we do not need: queue, reservations, KDS/ODS, loyalty/coupons, NFC cards/credit, delivery integrations.
 
 **Confirmed gaps that shape our design:**
-- **No incremental sync.** No `updated_at`, `modified`, `since`, `cursor` or `offset` anywhere → window-based pulls with a trailing re-pull are mandatory, and the restatement policy (§7) is required, not optional.
+- **Incremental sync is not documented** in this collection — no `updated_at`, `modified`, `since`, `cursor` or `offset` appears anywhere. **This is absence of evidence, not evidence of absence:** the final Ishtaa API may support it. We therefore *design for the worst case* — window-based pulls with a trailing re-pull — and treat "does a changed-since marker exist?" as a Phase 0 question. If one exists, the re-pull strategy simplifies; the restatement policy (§7) stays regardless.
 - **Response schemas barely documented** (one example response in 389 pages) → the canonical schema and metric catalogue **cannot be finalized** from this document.
 - **Pagination inconsistent/undocumented** (`page`/`per_page` seen on one endpoint only) → unknown result caps are a backfill risk.
 - **No documented rate limits** → default to polite (low frequency, backoff) until told otherwise.
@@ -125,7 +125,7 @@ Derived from the Postman collection shared for the Touch'n'Go integration review
 - `indicated` — suggested by the general collection (§5.1)
 - `unknown` — requires confirmation or testing
 
-The reconnaissance moved many items from `unknown` to `indicated` and **almost nothing to `confirmed`**. No design decision may rest on an `indicated` item.
+The reconnaissance moved many items from `unknown` to `indicated` and **almost nothing to `confirmed`**. No design decision may rest on an `indicated` item. **Request-derived fields stay `indicated` permanently** until they appear in an Ishtaa-specific *response* payload — a field accepted when creating an order is not proof that a sales-history response returns it.
 
 **Adapter.** A narrow translation layer isolates Warely's shape from ours:
 
@@ -166,7 +166,9 @@ Late corrections change past numbers, and because Warely offers no "changed sinc
 
 ## 8. Reconciliation
 
-Each period is checked against Warely's own totals before being trusted: order count, gross sales, discounts, voids, refunds, taxes, service charge, payment totals, net sales. **The counterpart is concrete:** Warely's `generate_z_report/v1` (plus `generate_hourly_report/v1` and the by-terminal/by-user variants) is the authority we reconcile our computed figures against. Status (`reconciled` / `discrepancy` / `unverified`) is attached to the data and **shown on every surface that displays it**. Metric definitions state exactly how refunds, voids, taxes and service charge are treated.
+Each period is checked against Warely's own totals before being trusted: order count, gross sales, discounts, voids, refunds, taxes, service charge, payment totals, net sales. **The counterpart is concrete but not automatically sole authority:** Warely's `generate_z_report/v1` (plus `generate_hourly_report/v1`, refund/credit-note reports and the by-terminal/by-user variants) are **reconciliation inputs**. Confirm at Phase 0: their **scope** (outlet / terminal / user / shift), their **close and finality behaviour**, and **how later refunds are treated**. Full reconciliation will likely require **Z-report + refund report + payment totals together**, not one figure.
+
+**Contradiction this surfaces — must be resolved at Phase 0.** If a Z-report is **frozen at close** while our canonical **restates** on late corrections (§7), the two legitimately diverge over time, and a naive comparison would report a permanent "mismatch" that is not an error. Resolution shape: reconcile **as-of-close figures** against the frozen Z-report — a fixed comparison that must always hold — and track post-close restatements as a **separate, explicitly reported delta**. Which behaviour Warely actually has is an open Phase 0 question, and the answer changes the reconciliation design. Status (`reconciled` / `discrepancy` / `unverified`) is attached to the data and **shown on every surface that displays it**. Metric definitions state exactly how refunds, voids, taxes and service charge are treated.
 
 Two consequences of the trailing re-pull (§5):
 - **Reconciliation status is re-evaluated on every re-pull, and can regress.** A day that was green can turn amber when a late refund changes Warely's own Z-report. Status is a *current fact*, never a permanent stamp — and a regression is surfaced in the next briefing.
@@ -215,7 +217,7 @@ The server validates it against the semantic catalogue and compiles the SQL itse
 | **0 — Foundations & definitions** | Capability matrix; metric definitions; **restatement policy**; retention + threat model; timezone/business-day; private repo + secrets hygiene. **Exit criteria (all required):** sanitised Ishtaa-specific documentation · representative response payloads · a dedicated read-only credential · **demonstrated proof it cannot create/modify/refund/void** · pagination and rate-limit rules · historical/backfill limits · token expiry and rotation · production/sandbox details · data ownership + external-retention permission · written pricing confirmation · API change/deprecation notification process · TnG payment-method mapping | All exit criteria met |
 | **1 — Capture & trust** | Idempotent ingestion, immutable events, canonical tables (integer sen, KL time), reconciliation, **contract tests**, **fixture-day test**, **freshness monitor**, D1→R2 backups, **replay command** | Phase 0 |
 | **2 — Daily briefing** | Scheduled digest: ~6 KPIs **each with a comparison baseline**, top/slow movers, reconciliation status, `as of` stamp. Email or Telegram (WhatsApp needs Meta verification + per-conversation pricing) | Reconciliation green |
-| **3 — Export & explore** | Nightly summary export **D1 → Google Sheets**; optional **Looker Studio** dashboards; partner access via Google. Export stays useful permanently (accountant, ad-hoc analysis) | Phase 2 |
+| **3 — Export & explore** | Nightly summary export **D1 → Google Sheets**; optional **Looker Studio** dashboards; partner access via Google. Export stays useful permanently (accountant, ad-hoc analysis). **Security: summaries only, no customer-level data, named individual access, no public-link sharing (re-check after any Looker share), periodic permission review** | Phase 2 |
 | **4 — Learning period** *(no new build)* | Read the briefing daily against reality; triage discrepancies; **write the POS hygiene SOP**; log real questions → grow catalogue; accumulate history | ongoing, ~2–3 months |
 | **5 — Item costs + menu engineering** | Effective-dated cost entry/import → popularity × margin quadrants | Phase 4 learnings |
 | **6 — Custom portal** | Branded mobile-first portal: KPI dashboard, presets + slash commands, `i` tooltips, **cold-start states**, **practical accessibility** (§13) | Requirements proven by Phase 4 |
@@ -248,7 +250,7 @@ The server validates it against the semantic catalogue and compiles the SQL itse
   10. Heads-up that the shared PDF embeds live-looking tokens and demo credentials.
 - **Payment mix becomes a first-class metric** once Touch'n'Go is integrated: `payment_method` breakdown (TnG / cash / card) belongs in the catalogue.
 - **The 14-day trailing window is an assumption, not a fact.** Measure the observed distribution of correction lateness and tune from data; a correction arriving older than the window is an **alert**, and widens it.
-- **Backfill gap risk.** If Warely's API exposes only a limited history, our "permanent history" begins the day capture starts — anything earlier is unrecoverable. This is the concrete cost of any delay to Phase 1.
+- **Backfill gap risk, and its contingency.** If Warely's API exposes only limited history, our "permanent history" begins the day capture starts — anything earlier is unrecoverable. **Contingency from opening day, requiring no engineering:** the owner preserves Warely's daily exports / Z-reports manually (saved and dated) until API backfill is confirmed. Cheap insurance against the one loss that cannot be undone.
 - **The briefing is a data-exposure surface** (owner decision, §16): it carries business financials over email or Telegram, neither of which is confidential. Options: full numbers in the message (convenient) vs. a "briefing ready" nudge linking to an authenticated view (safer).
 - **Response timestamp semantics** must be confirmed — server-local, UTC, or offset-carrying. Ambiguity here silently shifts sales between business days.
 - **Open with reviewer:** adapter placement relative to the raw store (§5.2). Our position — raw first, always — is written as plan of record pending Codex's response.
@@ -274,6 +276,7 @@ The server validates it against the semantic catalogue and compiles the SQL itse
 
 ## 17. Revision history
 
+- **v6 (2026-07-27):** Second Codex round. Corrected overclaiming: "no incremental sync" → "not documented" (design still assumes worst case); precise endpoint count → "hundreds"; "multi-outlet is cheap" → "reduces migration cost"; Z-report → reconciliation *input*, with **the frozen-Z-report vs restating-canonical contradiction** surfaced for Phase 0. Trailing re-pull is now a configurable tiered strategy. Added: request-derived fields stay `indicated`; manual Z-report preservation as capture contingency; Sheets security rules; D1→R2 is operational recovery only, with an off-account encrypted copy from Phase 5. Metric catalogue v0 split into its own document.
 - **v5 (2026-07-27):** Codex review incorporated. Added capability matrix (confirmed/indicated/unknown), the Warely adapter (**with raw-store-first ordering, correcting the reviewer's proposal**), client safety rules after finding 13 state-changing GET endpoints, the three-level trust ladder, provider-neutral payments as a child table, expanded Phase 0 exit criteria, reconciliation-status regression and double-count guards, and the permanent non-goal of connecting directly to any payment provider. Corrected the stale D1 storage figure. New risks: measured trailing window, backfill gap, briefing exposure, timestamp semantics.
 - **v4 (2026-07-27):** Informed by reconnaissance of the Warely Postman collection (shared for the Touch'n'Go review). Added §5.1 (platform shape, confirmed gaps, handling note, honest differentiation). Ingestion changed to **window-based pulls with a trailing re-pull** because no incremental-sync marker exists; restatement policy upgraded from prudent to mandatory; reconciliation counterpart named (`generate_z_report/v1`); multi-outlet downgraded from expensive to cheap; staff-hours source identified for the parked HR phase; payment-mix added as a metric once TnG is live; Warely question list rewritten to target Ishtaa's configured instance.
 - **v3 (2026-07-25):** Re-sequenced to a lean start — daily briefing and Sheets/Looker export precede the custom portal, with an explicit learning period; capture-from-day-one principle. Added: restatement policy, replayability, fail-loud, contract tests, fixture-day test, freshness monitoring, PII minimization, effective-dated costs, comparison baselines, cold-start states, practical accessibility, quantile forecasting, NL interpretation display, partner-access model + bus factor, data-ownership risk, POS-hygiene-as-primary-lever. Deferred by decision: metric version-pinning, staging environment, property tests. Operational material split into the engineering-practices companion doc.

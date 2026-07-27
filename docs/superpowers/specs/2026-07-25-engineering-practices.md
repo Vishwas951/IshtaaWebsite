@@ -2,7 +2,7 @@
 
 **Status:** Draft for review
 **Date:** 2026-07-25
-**Companion to:** `2026-07-21-ishtaa-owner-analytics-portal-design.md` (v5)
+**Companion to:** `2026-07-21-ishtaa-owner-analytics-portal-design.md` (v6)
 
 How the system is built, tested, released, watched and recovered. The design doc says *what*; this says *how we keep it correct*.
 
@@ -27,6 +27,8 @@ The governing rule is **§4.3 fail loud**: silence and stale-but-healthy-looking
 
 **2.1 The known-answer fixture day (highest value test in the project).**
 Take one real trading day. Establish every metric's correct value **once** — by hand, cross-checked against Warely's own reports. Freeze that day's raw payloads plus the expected numbers as a permanent fixture. Every change runs against it. This is what turns "reconciles exactly with Warely" from a promise into a mechanically enforced property.
+
+**2.1b Scenario fixture suite.** The known-answer day proves the *whole pipeline* on real data; it does not guarantee coverage of rare cases. Alongside it keep targeted fixtures: normal sales, modifiers, discounts, voids, full refunds, partial refunds, split payments, reopened/corrected orders, pagination boundaries, and the business-day boundary (including an order open across the cutoff). The two are complementary — **neither replaces the other**.
 
 **2.2 Golden-file metric tests.** Each catalogue metric has a small fixture input and an expected output. Changing a definition must fail the test until the expectation is deliberately updated — which is also how definition changes get noticed and dated.
 
@@ -59,12 +61,14 @@ Take one real trading day. Establish every metric's correct value **once** — b
 
 No observability stack. Three things only:
 
-1. **Freshness monitor** — no successful ingest in 3h → alert. Catches the silent failure.
+1. **Freshness monitor — operating-calendar aware.** No successful ingest in 3h → alert, but only within trading hours plus a defined post-close window; suppressed overnight and on planned closed days, so a firing alert always means something.
 2. **Reconciliation status** — any `discrepancy` period → surfaced in the daily briefing, which doubles as the health report.
 3. **Cost monitor** (from Phase 7) — alert on Workers AI usage spikes so ~$0–5/month stays that.
 4. **Reconciliation regression** — a previously-green day turning amber after a trailing re-pull is an event worth surfacing, not a silent overwrite.
 
-Plus a **daily health line inside the briefing itself**: last ingest time, reconciliation status, row counts. If the briefing arrives, monitoring ran; if it doesn't arrive, that absence *is* the alert.
+Plus a **daily health line inside the briefing itself**: last ingest time, reconciliation status, row counts.
+
+**Resolving the contradiction this creates:** "absence of the briefing is the alert" only holds if the briefing is unconditional. Calendar-aware suppression would otherwise let a genuine failure hide on a closed day. So **the briefing always sends — including on closed days**, stating "closed, no trading" with the health line. Silence always means failure; only the *ingest-staleness* alert is calendar-aware.
 
 ## 5. Data quality & POS hygiene (the biggest lever, and it isn't code)
 
@@ -78,6 +82,7 @@ Analytics is capped by what staff enter. No reconciliation logic recovers a disc
 
 - **Bus factor:** at least two owner accounts with full access. The business must not be locked out by one lost laptop, account or person.
 - **Restore drills:** a backup never tested is a backup you don't have. Restore a D1→R2 export into a scratch database and verify it periodically — at minimum before Phase 5.
+- **D1 → R2 is operational recovery, not disaster recovery.** Both live in one Cloudflare account, so neither survives account loss, billing failure or compromise. From Phase 5, add a **periodic encrypted copy held off-account**, included in restore drills.
 - **Vendor risk:** if Warely is ever replaced, our independent warehouse keeps the history. Confirm **data ownership and export rights in writing** (design doc §14).
 - **Runbook:** short written steps for the three likely incidents — ingest stopped, reconciliation red, portal down. Written while calm, not during.
 - **Access review:** revisit who has access whenever someone joins or leaves.
@@ -90,6 +95,11 @@ Analytics is capped by what staff enter. No reconciliation logic recovers a disc
 - Audit log immutable/separately protected; destructive actions attributable.
 - Dependencies pinned; workflow permissions minimal; third-party GitHub Actions pinned to commit SHAs when batch infrastructure arrives.
 - **Minimize ingested personal data** — what we never hold cannot leak.
+
+**Spreadsheet / BI export (Phase 3).**
+- **Summaries only** — no customer-level rows, no PII, nothing beyond what the view needs.
+- **Named individual access** for owner and partner; **no public or link-anyone sharing**, re-checked after any Looker Studio share (sharing there can silently widen access).
+- **Periodic permission review**, with removal on any change of personnel.
 
 **Document & credential hygiene (provider material).**
 - **Never place provider documents containing populated secrets in Git** — including PDFs, exports and extracted text. Keep them in ephemeral local scratch only.
