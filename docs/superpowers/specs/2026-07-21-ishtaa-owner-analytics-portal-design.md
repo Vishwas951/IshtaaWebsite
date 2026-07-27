@@ -1,6 +1,6 @@
 # Ishtaa Owner Analytics — Design Doc
 
-**Status:** Draft for review — **v6** (second Codex round incorporated)
+**Status:** Draft for review — **v7** (architecture review loop closed)
 **Date:** 2026-07-27
 **Author:** Vishwas + Claude
 **Companion doc:** `docs/superpowers/specs/2026-07-25-engineering-practices.md` (testing, deployment, monitoring, data quality, continuity)
@@ -34,7 +34,7 @@ It **assists**. It is not a licensed accountant or tax advisor and files nothing
 - No OCR/document ingestion, no drag-and-drop chart builder ever, no real-time streaming.
 - No multi-tenant SaaS. No multi-outlet UI yet (schema is outlet-aware so it's cheap to add).
 - No capability surfaced whose data we don't yet have.
-- **Never connect directly to Touch'n'Go or any payment provider.** Warely owns the payment integration; we read the resulting payment attributes *from Warely*. Direct provider integration would pull us into regulated payment territory for zero analytical gain. (Stronger than the reviewer's "initially" — this is permanent.)
+- **Never execute or control payments.** No initiation, capture, refund, or handling of payment credentials — permanently, for any provider. Warely owns the live Touch'n'Go integration; we read the resulting payment attributes *from Warely*. This prohibits payment **execution**, not payment **data**: a separately scoped, read-only settlement feed or export remains possible later for Level-3 reconciliation (§4.11).
 
 ## 4. Core principles
 
@@ -106,7 +106,7 @@ Derived from the Postman collection shared for the Touch'n'Go integration review
 - **Staff attendance endpoints exist** (`clock-in`, `clock-out`, breaks) — a data source for the parked HR phase when it returns.
 - Broad surrounding surface we do not need: queue, reservations, KDS/ODS, loyalty/coupons, NFC cards/credit, delivery integrations.
 
-**Confirmed gaps that shape our design:**
+**Documentation gaps requiring confirmation:**
 - **Incremental sync is not documented** in this collection — no `updated_at`, `modified`, `since`, `cursor` or `offset` appears anywhere. **This is absence of evidence, not evidence of absence:** the final Ishtaa API may support it. We therefore *design for the worst case* — window-based pulls with a trailing re-pull — and treat "does a changed-since marker exist?" as a Phase 0 question. If one exists, the re-pull strategy simplifies; the restatement policy (§7) stays regardless.
 - **Response schemas barely documented** (one example response in 389 pages) → the canonical schema and metric catalogue **cannot be finalized** from this document.
 - **Pagination inconsistent/undocumented** (`page`/`per_page` seen on one endpoint only) → unknown result caps are a backfill risk.
@@ -130,8 +130,11 @@ The reconnaissance moved many items from `unknown` to `indicated` and **almost n
 **Adapter.** A narrow translation layer isolates Warely's shape from ours:
 
 ```
-Warely API → [raw store: response exactly as received] → adapter (validate + translate) → canonical tables
+Warely API → transport safety checks → restricted immutable raw landing store
+           → versioned adapter (validate + translate) → canonical tables
 ```
+
+**Transport safety checks run before persistence** and are explicitly *not* semantic transformation: exact endpoint/host allowlist, HTTPS enforcement, response-size limit, HTTP status and content-type validation, and correlation metadata. **Authorization headers, cookies and credentials are never stored with the raw response.**
 
 **The ordering is deliberate and corrects the reviewer's proposal.** Placing the adapter *before* the raw store would mean an adapter bug silently destroys data we can never recover, and replay (§4.2/§5) could not repair it. Raw is captured **verbatim, always**; the adapter is a pure, versioned, deterministic function applied *after* that write, so a corrected adapter can be re-run across all history.
 
@@ -143,8 +146,8 @@ Adapter rules:
 - A Warely rename or version bump should require changes **in the adapter and nowhere else**.
 
 **Client safety — "read-only" cannot mean "GET-only."** The collection exposes destructive operations over GET, including `/void_order`, `/auth/delete_account`, `/void_reservation` and `/delete_pos_device` (**13 such endpoints found**). Therefore:
-- The ingestion client enforces a **hardcoded allowlist of permitted endpoints**; anything else throws before a request is issued.
-- The client contains **no code path capable of mutating** — no POST/PUT/DELETE helper exists in it at all.
+- The client exposes only **named operations**, each bound to a fixed route + method + request schema. **No caller can supply an arbitrary URL or HTTP method.**
+- **Endpoint allowlisting is the protection — not verb removal.** Warely uses POST for many legitimate *read* endpoints (33 read-looking endpoints are POST-only, including `get_close_sale_details`), so a blanket "no POST" rule would break ingestion while providing no safety: `/void_order` is a **GET**.
 - The Warely-side credential must be scoped by **endpoint permission, not HTTP verb**, and that scoping must be **demonstrated, not promised** (§14).
 
 ## 6. Data model
@@ -152,6 +155,8 @@ Adapter rules:
 Every fact carries `outlet_id`. **Money as integer sen, never floating point.** Time is explicit `Asia/Kuala_Lumpur` with a defined **business-day cutoff**; overnight-order handling specified.
 
 - **Source event store (append-only, immutable):** every order/line/payment as received — `source_id`, `version`/content hash, `status` (open/closed/void/refunded/corrected), `outlet_id`, source + ingest timestamps. Orders get reopened, voided, partially refunded, moved across business dates: we keep the history, not a deduped latest row.
+
+  **Unresolved tension — raw retention vs PII minimisation (§4.9), to be settled at Phase 0.** "Verbatim forever" conflicts with minimisation *if* Warely responses carry customer names, phone numbers, addresses or tokens. Phase 0 must establish: (a) whether Warely can omit customer PII from the endpoints we consume; (b) if not, what shorter restricted retention applies to full-fidelity raw; (c) which privacy-minimised fields are retained long-term. **Proposed resolution shape:** a versioned, documented **redaction list** applied at landing, covering only fields the adapter never reads — preserving replay fidelity for everything we actually compute while limiting PII exposure; full-fidelity raw, if ever needed, kept for a short debugging window only. Canonical tables exclude unnecessary PII regardless.
 - **Canonical tables (derived, rebuildable):** clean indexed sales/line-item/payment tables.
 - **Payments (child table, never order fields):** one order may be split across several tenders, so payments are one-to-many. Provider-neutral shape: method code/name, provider, provider reference, amount in sen, currency, status, paid timestamp, refunded amount. **The Touch'n'Go mapping is unknown** until Warely completes that integration.
 - **Summary tables:** period aggregates; later menu-engineering and forecast outputs.
@@ -166,7 +171,7 @@ Late corrections change past numbers, and because Warely offers no "changed sinc
 
 ## 8. Reconciliation
 
-Each period is checked against Warely's own totals before being trusted: order count, gross sales, discounts, voids, refunds, taxes, service charge, payment totals, net sales. **The counterpart is concrete but not automatically sole authority:** Warely's `generate_z_report/v1` (plus `generate_hourly_report/v1`, refund/credit-note reports and the by-terminal/by-user variants) are **reconciliation inputs**. Confirm at Phase 0: their **scope** (outlet / terminal / user / shift), their **close and finality behaviour**, and **how later refunds are treated**. Full reconciliation will likely require **Z-report + refund report + payment totals together**, not one figure.
+Each period is checked against Warely's own totals before being trusted: order count, gross sales, discounts, voids, refunds, taxes, service charge, payment totals, net sales. **The counterpart is a candidate primary reconciliation input, not yet the authority:** Warely's `generate_z_report/v1` (plus `generate_hourly_report/v1`, refund/credit-note reports and the by-terminal/by-user variants) are **reconciliation inputs**. Confirm at Phase 0: their **scope** (outlet / terminal / user / shift), their **close and finality behaviour**, and **how later refunds are treated**. Full reconciliation will likely require **Z-report + refund report + payment totals together**, not one figure.
 
 **Contradiction this surfaces — must be resolved at Phase 0.** If a Z-report is **frozen at close** while our canonical **restates** on late corrections (§7), the two legitimately diverge over time, and a naive comparison would report a permanent "mismatch" that is not an error. Resolution shape: reconcile **as-of-close figures** against the frozen Z-report — a fixed comparison that must always hold — and track post-close restatements as a **separate, explicitly reported delta**. Which behaviour Warely actually has is an open Phase 0 question, and the answer changes the reconciliation design. Status (`reconciled` / `discrepancy` / `unverified`) is attached to the data and **shown on every surface that displays it**. Metric definitions state exactly how refunds, voids, taxes and service charge are treated.
 
@@ -276,6 +281,7 @@ The server validates it against the semantic catalogue and compiles the SQL itse
 
 ## 17. Revision history
 
+- **v7 (2026-07-27):** Architecture review loop closed. Codex accepted raw-store-first; final ordering adds **transport safety checks before persistence** (allowlist, HTTPS, size/status/content-type, correlation metadata; credentials never stored with the raw response). **Corrected our own error:** replaced "no mutating code path" with a **named-operation registry** — 33 read-looking Warely endpoints are POST-only, so verb removal would break ingestion while `/void_order` remains a GET; endpoint allowlisting is the real protection. Surfaced and scoped the **raw-retention vs PII-minimisation** tension with a redaction-list resolution shape for Phase 0. Refined the payment non-goal to prohibit payment *execution and control* while preserving a future read-only settlement feed for Level 3. Applied final wording corrections ("Documentation gaps requiring confirmation"; Z-report as candidate primary input).
 - **v6 (2026-07-27):** Second Codex round. Corrected overclaiming: "no incremental sync" → "not documented" (design still assumes worst case); precise endpoint count → "hundreds"; "multi-outlet is cheap" → "reduces migration cost"; Z-report → reconciliation *input*, with **the frozen-Z-report vs restating-canonical contradiction** surfaced for Phase 0. Trailing re-pull is now a configurable tiered strategy. Added: request-derived fields stay `indicated`; manual Z-report preservation as capture contingency; Sheets security rules; D1→R2 is operational recovery only, with an off-account encrypted copy from Phase 5. Metric catalogue v0 split into its own document.
 - **v5 (2026-07-27):** Codex review incorporated. Added capability matrix (confirmed/indicated/unknown), the Warely adapter (**with raw-store-first ordering, correcting the reviewer's proposal**), client safety rules after finding 13 state-changing GET endpoints, the three-level trust ladder, provider-neutral payments as a child table, expanded Phase 0 exit criteria, reconciliation-status regression and double-count guards, and the permanent non-goal of connecting directly to any payment provider. Corrected the stale D1 storage figure. New risks: measured trailing window, backfill gap, briefing exposure, timestamp semantics.
 - **v4 (2026-07-27):** Informed by reconnaissance of the Warely Postman collection (shared for the Touch'n'Go review). Added §5.1 (platform shape, confirmed gaps, handling note, honest differentiation). Ingestion changed to **window-based pulls with a trailing re-pull** because no incremental-sync marker exists; restatement policy upgraded from prudent to mandatory; reconciliation counterpart named (`generate_z_report/v1`); multi-outlet downgraded from expensive to cheap; staff-hours source identified for the parked HR phase; payment-mix added as a metric once TnG is live; Warely question list rewritten to target Ishtaa's configured instance.
