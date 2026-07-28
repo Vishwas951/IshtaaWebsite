@@ -594,7 +594,7 @@ vertical-align: 0.12em;
 }
 .menu-section .sec-head .line { flex: 1; height: 2px; background: linear-gradient(90deg, rgba(188, 142, 51, 0.5), transparent); }
 .menu-section .sec-desc { color: var(--ink-dim); font-size: 1rem; max-width: 68ch; margin-bottom: 28px; }
-.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 16px; align-items: start; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 16px; grid-auto-rows: 1fr; }
 .dish {
 padding: 22px 22px 20px;
 border-radius: var(--radius-md);
