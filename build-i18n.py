@@ -314,6 +314,8 @@ T = {
  "<td>Fresh Milk</td>": "<td>鲜牛奶</td>",
  "data-item=\"Chai (Hot)\"": "data-item=\"奶茶（热）\"",
  "<td>Water</td>": "<td>饮用水</td>",
+ "<td>Fresh Juices <span": "<td>鲜果汁 <span",
+ "(Watermelon &middot; Orange &middot; Carrot)</span>": "（西瓜 &middot; 橙 &middot; 胡萝卜）</span>",
  "data-item=\"Water (Hot)\"": "data-item=\"饮用水（热）\"",
  "data-item=\"Water (Cold)\"": "data-item=\"饮用水（冰）\"",
  "data-item=\"Chai (Cold)\"": "data-item=\"奶茶（冰）\"",
@@ -388,14 +390,14 @@ T = {
  "Nasi Lemak with Fried Chicken": "ナシレマ（フライドチキン）",
  "Nasi Lemak with Sambal Chicken": "ナシレマ（サンバルチキン）",
  "Nasi Lemak with Chicken Rendang": "ナシレマ（チキンルンダン）",
- "Nasi Lemak with Mutton Varuval": "ナシレマ（マトンワルワル）",
+ "Nasi Lemak with Mutton Varuval": "ナシレマ（マトンヴァルヴァル）",
  "Nasi Lemak with Mutton Masala": "ナシレマ（マトンマサラ）",
  "Nasi Lemak with Fried Prawns": "ナシレマ（エビフライ）",
  "Nasi Lemak with Prawn Sambal": "ナシレマ（エビサンバル）",
  "Fragrant coconut rice set with golden house-fried chicken.": "香り高いココナッツライスに自家製フライドチキンを添えて。",
  "Fragrant coconut rice with chicken in our slow-simmered signature sambal.": "香り高いココナッツライスに、じっくり煮込んだサンバルチキンを。",
  "Fragrant coconut rice with rich, slow-cooked chicken rendang.": "香り高いココナッツライスに、コク深いチキンルンダンを。",
- "Fragrant coconut rice with dry-roasted pepper-and-fennel mutton varuval.": "香り高いココナッツライスに、ペッパーとフェンネルのマトンワルワルを。",
+ "Fragrant coconut rice with dry-roasted pepper-and-fennel mutton varuval.": "香り高いココナッツライスに、ペッパーとフェンネルのマトンヴァルヴァルを。",
  "Fragrant coconut rice with slow-braised aromatic mutton masala.": "香り高いココナッツライスに、香り豊かなマトンマサラを。",
  "Fragrant coconut rice with crisp golden fried prawns.": "香り高いココナッツライスに、カリッと揚げたエビを。",
  "Fragrant coconut rice with plump prawns in signature sambal.": "香り高いココナッツライスに、サンバルで和えたぷりぷりエビを。",
@@ -662,6 +664,8 @@ T = {
  "\"name\": \"Mango Lassi\"": "\"name\": \"マンゴーラッシー\"",
  "data-item=\"Chai (Hot)\"": "data-item=\"チャイ（ホット）\"",
  "<td>Water</td>": "<td>お水</td>",
+ "<td>Fresh Juices <span": "<td>フレッシュジュース <span",
+ "(Watermelon &middot; Orange &middot; Carrot)</span>": "（スイカ &middot; オレンジ &middot; にんじん）</span>",
  "data-item=\"Water (Hot)\"": "data-item=\"お水（ホット）\"",
  "data-item=\"Water (Cold)\"": "data-item=\"お水（アイス）\"",
  "data-item=\"Chai (Cold)\"": "data-item=\"チャイ（アイス）\"",
@@ -1000,6 +1004,8 @@ T = {
  "\"description\": \"Watermelon, Orange or Carrot\"": "\"description\": \"수박, 오렌지 또는 당근\"",
  "data-item=\"Chai (Hot)\"": "data-item=\"차이 티 (핫)\"",
  "<td>Water</td>": "<td>물</td>",
+ "<td>Fresh Juices <span": "<td>생과일 주스 <span",
+ "(Watermelon &middot; Orange &middot; Carrot)</span>": "(수박 &middot; 오렌지 &middot; 당근)</span>",
  "data-item=\"Water (Hot)\"": "data-item=\"물 (핫)\"",
  "data-item=\"Water (Cold)\"": "data-item=\"물 (아이스)\"",
  "data-item=\"Chai (Cold)\"": "data-item=\"차이 티 (아이스)\"",
@@ -1085,8 +1091,19 @@ def localize(src_html, page, prefix, cfg, table):
                    lambda m: f'<tr data-en="{m.group(1).strip().lower()}"><td>{m.group(1)}', h)
 
     # -- text translation, longest strings first --
+    # Each substitution is parked behind a placeholder so already-translated
+    # text can never be re-matched by a shorter key. Without this, a value
+    # containing its own key (e.g. "Sothy" -> "\u7d22\u63d0\uff08Sothy\uff09") got
+    # translated twice, yielding nested duplicates.
+    parked = []
     for en, local in sorted(table.items(), key=lambda kv: -len(kv[0])):
-        h = h.replace(en, local)
+        if en not in h:
+            continue
+        token = "\x00%d\x00" % len(parked)
+        parked.append(local)
+        h = h.replace(en, token)
+    for i, local in enumerate(parked):
+        h = h.replace("\x00%d\x00" % i, local)
     return h
 
 
