@@ -356,8 +356,14 @@ h2 {
 .story-copy p strong { color: var(--navy); font-weight: 600; }
 
 /* Favourites */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+/* exactly 3 cards show at a time, so pin 3 columns rather than let auto-fit
+   drop to 2 and leave an orphan on the second row; one column on phones */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 820px) { .cards { grid-template-columns: 1fr; } }
 .fav-card { padding: 30px 28px; display: flex; flex-direction: column; gap: 10px; }
+/* this display:flex outranks the UA's [hidden]{display:none}, so the cards the
+   time-of-day picker hides must be hidden explicitly or all of them render */
+.fav-card[hidden] { display: none; }
 .fav-card .fav-price {
   font-family: var(--font-head);
   font-weight: 700;
