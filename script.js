@@ -310,7 +310,7 @@ if (tray) {
 }
 
 // ---------------------------------------------------------------------
-// Homepage "We recommend" cards: pick 3 of the 7 pre-rendered cards by
+// Homepage "We recommend" cards: pick 3 of the 8 pre-rendered cards by
 // time of day. To integrate the POS API later, replace pickRecIds() with
 // a fetch that returns an array of data-rec ids (same contract).
 // ---------------------------------------------------------------------
@@ -320,7 +320,7 @@ if (recCards.length) {
     morning: ["nasi-lemak", "banana-leaf", "green-chicken-masala"],
     lunch: ["banana-leaf", "green-chicken-masala", "prawn-sambal"],
     tea: ["chicken-65", "apricot", "green-chicken-masala"],
-    dinner: ["banana-leaf", "prawn-sambal", "polichattu"],
+    dinner: ["banana-leaf", "mutton-masala", "polichattu"],
     late: ["chicken-65", "nasi-lemak", "apricot"],
   };
   function pickRecIds() {
