@@ -1248,6 +1248,6 @@ body.home-framed .btn-glass.liquid-lens {
 }
 
 /* --- Recommended marker (menu page): Ishtaa flower next to dish name --- */
-.rec-flower { width: 15px; height: 16px; display: inline-block; vertical-align: -2px; margin-right: 6px; }
+.rec-flower { width: 15px; height: 16px; display: inline-block; vertical-align: -2px; margin-left: 6px; }
 .rec-legend { display: flex; align-items: center; justify-content: flex-start; gap: 7px; margin: -18px 0 30px; font-size: 1.02rem; color: var(--ink-faint); }
 .rec-legend img { width: 17px; height: 18px; }
