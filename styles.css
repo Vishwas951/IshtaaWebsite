@@ -707,6 +707,9 @@ main { counter-reset: msec; }
 /* position+z-index lift photos above the cursor-spotlight (.glass-hover::after),
    so the glow washes the card surface but passes under imagery */
 .dish-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 8px; display: block; position: relative; z-index: 1; }
+/* dishes still awaiting photography: holds the same box so card heights stay equal */
+.dish-photo--pending { display: grid; place-items: center; background: linear-gradient(155deg, rgba(182, 149, 84, 0.10), rgba(19, 27, 63, 0.05)); }
+.dish-photo--pending img { width: 40px; height: 43px; opacity: 0.22; }
 .dish h3 { font-family: var(--font-head); font-weight: 600; font-size: 1.06rem; color: var(--navy); line-height: 1.3; }
 .dish .price { font-family: var(--font-head); font-weight: 700; color: var(--gold-text); white-space: nowrap; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
 .dish p.desc { color: var(--ink-dim); font-size: 0.9rem; }
