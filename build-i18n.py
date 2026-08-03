@@ -68,7 +68,7 @@ T = {
  "<span>= Chef Recommended</span>": "<span>= 主厨推荐</span>",
  "alt=\"Recommended\"": "alt=\"推荐\"",
  "Classic South Indian meal — three daily vegetables, tomato pappu, spinach pappu, sothy, rasam, papadam and tangy mango pickle. Steamed white rice or signature ghee rice.": "经典南印度餐——三款每日时蔬、番茄豆糊、菠菜豆糊、索提（Sothy）、罗望子汤（Rasam）、脆饼与酸辣芒果泡菜。白米饭或招牌酥油饭任选。",
- "from RM 12.50": "RM 12.50 起",
+ "from RM 12.90": "RM 12.90 起",
  "nasi lemak, traditional banana leaf with ghee rice, ala carte curries and more. Open Tue–Sun, 11am–10pm.": "椰浆饭、香蕉叶酥油饭套餐、单点咖喱等。周二至周日 11am–10pm 营业。",
  "Nasi lemak, traditional banana leaf, house curries and chai.": "椰浆饭、传统香蕉叶餐、自制咖喱与香料奶茶。",
  "— nasi lemak, traditional banana leaf with steamed or ghee rice, ala carte curries and chai.": "——椰浆饭、香蕉叶白饭或酥油饭套餐、单点咖喱与香料奶茶。",
@@ -120,7 +120,6 @@ T = {
  "This is not South Indian food <em>or</em> Malaysian food. It's both, on one plate — that's the fusion.": "这不是南印度菜<em>或</em>马来西亚菜，而是两者同盘共舞——这才是融合的真谛。",
  "Ishtaa favourites": "招牌推荐", "We recommend": "我们的推荐",
  "Aromatic ghee bagara rice with our house specialty curries, two daily vegetables, raita, boiled egg and sweet semiya.": "香浓酥油 Bagara 饭，配招牌咖喱、两款每日时蔬、酸奶沙拉、水煮蛋与甜味 Semiya。",
- "from RM 12": "RM 12 起",
  "Classic South Indian white rice meal — three daily vegetables, sambar, rasam, sothy, papadam and tangy mango pickle. Add your protein.": "经典南印度白饭套餐——三款每日时蔬、Sambar、Rasam、Sothy、脆饼与开胃芒果泡菜。自选加配主菜。",
  "The shared centerpiece platter. Bring people you like — this one's for the table.": "餐桌上的主角，适合共享。呼朋唤友来分享——这道菜，属于整桌的欢聚。",
  "Our signature dessert — slow-simmered apricot compote, delicate sponge and chilled, cloud-like cream.": "招牌甜品——慢熬杏子果酱、松软蛋糕与冰凉绵密如云的奶油。",
@@ -411,7 +410,7 @@ T = {
  "<span>= Chef Recommended</span>": "<span>= シェフのおすすめ</span>",
  "alt=\"Recommended\"": "alt=\"おすすめ\"",
  "Classic South Indian meal — three daily vegetables, tomato pappu, spinach pappu, sothy, rasam, papadam and tangy mango pickle. Steamed white rice or signature ghee rice.": "三種の日替わり野菜、トマトパップ（トマトダル）、パラックパップ（ほうれん草ダル）、ソティ（ターメリックとミルクのやさしいグレービー）、ラッサム（酸味の効いたスパイススープ）、パパド（豆の薄焼きせんべい）、マンゴーピクルス（マンゴーの漬物）の南インド定食。白ごはんか名物ギーライスをお選びください。",
- "from RM 12.50": "RM 12.50〜",
+ "from RM 12.90": "RM 12.90〜",
  "nasi lemak, traditional banana leaf with ghee rice, ala carte curries and more. Open Tue–Sun, 11am–10pm.": "ナシレマ、バナナリーフのギーライス定食、アラカルトカレーなど。火〜日 11時〜22時営業。",
  "Nasi lemak, traditional banana leaf, house curries and chai.": "ナシレマ、伝統のバナナリーフ定食、自家製カレーとチャイ。",
  "— nasi lemak, traditional banana leaf with steamed or ghee rice, ala carte curries and chai.": "——ナシレマ、白ごはんまたはギーライスのバナナリーフ定食、アラカルトカレー、チャイ。",
@@ -459,7 +458,6 @@ T = {
  "This is not South Indian food <em>or</em> Malaysian food. It's both, on one plate — that's the fusion.": "南インド料理<em>か</em>、マレーシア料理か——そんな二分法はありません。一つの皿の上で美しく響き合う、二つの至高の世界。それがIshtaaのフュージョンの真髄です。",
  "Ishtaa favourites": "看板メニュー", "We recommend": "おすすめ",
  "Aromatic ghee bagara rice with our house specialty curries, two daily vegetables, raita, boiled egg and sweet semiya.": "香り高いギー・バガラライスに、自家製カレー、日替わり野菜2種、ライタ、ゆで卵、甘いセミヤを添えて。",
- "from RM 12": "RM 12〜",
  "Classic South Indian white rice meal — three daily vegetables, sambar, rasam, sothy, papadam and tangy mango pickle. Add your protein.": "定番の南インド白米ミールス——日替わり野菜3種、サンバル、ラッサム、ソティ、パパドと甘酸っぱいマンゴーピクルス。お好みのメインを追加で。",
  "The shared centerpiece platter. Bring people you like — this one's for the table.": "テーブルの主役、シェア必須の一皿。大切な人と囲んでください。",
  "Our signature dessert — slow-simmered apricot compote, delicate sponge and chilled, cloud-like cream.": "看板デザート——じっくり煮込んだアプリコットコンポート、ふんわりスポンジ、雲のような冷たいクリーム。",
@@ -751,7 +749,7 @@ T = {
  "<span>= Chef Recommended</span>": "<span>= 셰프 추천</span>",
  "alt=\"Recommended\"": "alt=\"추천\"",
  "Classic South Indian meal — three daily vegetables, tomato pappu, spinach pappu, sothy, rasam, papadam and tangy mango pickle. Steamed white rice or signature ghee rice.": "세 가지 데일리 채소, 토마토 파푸, 팔락 파푸, 소티, 라삼, 파파담, 새콤한 망고 피클의 남인도 클래식 정식. 흰쌀밥 또는 시그니처 기 라이스 선택.",
- "from RM 12.50": "RM 12.50부터",
+ "from RM 12.90": "RM 12.90부터",
  "nasi lemak, traditional banana leaf with ghee rice, ala carte curries and more. Open Tue–Sun, 11am–10pm.": "나시르막, 바나나잎 기 라이스 정식, 단품 커리 등. 화–일 11am–10pm 영업.",
  "Nasi lemak, traditional banana leaf, house curries and chai.": "나시르막, 전통 바나나잎 정식, 하우스 커리와 짜이.",
  "— nasi lemak, traditional banana leaf with steamed or ghee rice, ala carte curries and chai.": "— 나시르막, 흰쌀밥 또는 기 라이스 바나나잎 정식, 단품 커리와 짜이.",
@@ -799,7 +797,6 @@ T = {
  "This is not South Indian food <em>or</em> Malaysian food. It's both, on one plate — that's the fusion.": "남인도 요리<em>냐</em> 말레이시아 요리냐가 아닙니다. 한 접시에 둘 다 담았습니다 — 그것이 바로 퓨전입니다.",
  "Ishtaa favourites": "인기 메뉴", "We recommend": "추천 메뉴",
  "Aromatic ghee bagara rice with our house specialty curries, two daily vegetables, raita, boiled egg and sweet semiya.": "향긋한 기 바가라 라이스에 시그니처 커리, 매일 바뀌는 채소 2종, 라이타, 삶은 계란, 달콤한 세미야를 곁들였습니다.",
- "from RM 12": "RM 12부터",
  "Classic South Indian white rice meal — three daily vegetables, sambar, rasam, sothy, papadam and tangy mango pickle. Add your protein.": "클래식 남인도 백미 정식 — 매일 바뀌는 채소 3종, 삼바르, 라삼, 소티, 파파담과 새콤한 망고 피클. 원하는 메인을 추가하세요.",
  "The shared centerpiece platter. Bring people you like — this one's for the table.": "테이블의 주인공, 함께 나누는 대표 요리. 좋아하는 사람들과 함께 즐기세요.",
  "Our signature dessert — slow-simmered apricot compote, delicate sponge and chilled, cloud-like cream.": "시그니처 디저트 — 뭉근히 졸인 살구 콩포트, 부드러운 스펀지, 구름처럼 가벼운 차가운 크림.",
@@ -1120,7 +1117,87 @@ def minify_css():
     print(f"styles.min.css written ({len(css)} -> {len(out)} bytes)")
 
 
+# Homepage "We recommend" cards quote menu prices. data-rec -> the menu card(s)
+# it speaks for: a "from RM x" price must equal the cheapest listed dish, a plain
+# "RM x" must equal that one dish exactly.
+FAV_SOURCES = {
+    "banana-leaf": ["Banana Leaf with Steamed White Rice", "Banana Leaf with Ghee Rice"],
+    "green-chicken-masala": ["Green Chicken Masala"],
+    "mutton-masala": ["Mutton Masala"],
+    "prawn-sambal": ["Prawn Sambal"],
+    "apricot": ["Apricot Delight"],
+    "nasi-lemak": ["Classic Nasi Lemak"],
+    "chicken-65": ["Chicken 65"],
+    "polichattu": ["Polichattu Fish"],
+}
+
+
+def check_prices():
+    """Fail the build if a price disagrees with itself anywhere.
+
+    A price is written in up to four places — the visible card, the bill
+    estimator's data-price, the JSON-LD offer, and the homepage favourite that
+    quotes it. They drifted once (the homepage sat at RM 12.50 for a fortnight
+    after the banana leaf went to RM 12.90), so the build now checks them.
+    """
+    menu = open("menu.html", encoding="utf-8").read()
+    home = open("index.html", encoding="utf-8").read()
+    errors = []
+
+    schema = {}
+    for line in menu.splitlines():
+        m = re.search(r'"@type": "MenuItem", "name": "([^"]+)".*?"price": "([\d.]+)"', line)
+        if m:
+            schema[m.group(1)] = float(m.group(2))
+
+    dishes = {}
+    for m in re.finditer(r'<article class="dish[^"]*">(.*?)</article>', menu, re.S):
+        card = m.group(1)
+        name = re.search(r"<h3>(.*?)</h3>", card).group(1)
+        vis = re.search(r'<span class="price">RM ([\d.]+)</span>', card)
+        est = re.search(r'data-price="([\d.]+)"', card)
+        if not vis:
+            continue
+        dishes[name] = float(vis.group(1))
+        if est and abs(dishes[name] - float(est.group(1))) > 0.001:
+            errors.append(f"{name}: card shows RM {vis.group(1)} but estimator adds {est.group(1)}")
+        if name not in schema:
+            errors.append(f"{name}: no JSON-LD MenuItem")
+        elif abs(dishes[name] - schema[name]) > 0.001:
+            errors.append(f"{name}: card shows RM {vis.group(1)} but schema says {schema[name]:.2f}")
+
+    # beverage table: visible price vs the add button next to it
+    for row in re.findall(r"<tr><td>(.*?)</tr>", menu, re.S):
+        drink = re.sub(r"<[^>]+>", "", row.split("</td>")[0]).strip()
+        for vis, item, est in re.findall(
+                r'<span class="p">([\d.]+)</span>\s*<button class="mini-add" '
+                r'data-item="([^"]+)" data-price="([\d.]+)"', row):
+            if abs(float(vis) - float(est)) > 0.001:
+                errors.append(f"{item}: table shows {vis} but estimator adds {est}")
+
+    for m in re.finditer(r'data-rec="([^"]+)"[^>]*>.*?<span class="fav-price">([^<]+)</span>',
+                         home, re.S):
+        rec, label = m.group(1), m.group(2)
+        if rec not in FAV_SOURCES:
+            errors.append(f'homepage card "{rec}" is not in FAV_SOURCES — add it')
+            continue
+        missing = [d for d in FAV_SOURCES[rec] if d not in dishes]
+        if missing:
+            errors.append(f"homepage card {rec} points at missing dish(es) {missing}")
+            continue
+        shown = float(re.search(r"([\d.]+)", label).group(1))
+        truth = min(dishes[d] for d in FAV_SOURCES[rec])
+        if abs(shown - truth) > 0.001:
+            errors.append(f'homepage "{rec}" shows {label!r} but the menu says RM {truth:.2f}')
+
+    if errors:
+        raise SystemExit("price check failed:\n  " + "\n  ".join(errors))
+    print(f"prices consistent: {len(dishes)} dishes, {len(schema)} schema offers, "
+          f"{len(FAV_SOURCES)} homepage cards")
+
+
 def main():
+    check_prices()
     minify_css()
     for prefix, cfg in LANGS.items():
         os.makedirs(prefix, exist_ok=True)
