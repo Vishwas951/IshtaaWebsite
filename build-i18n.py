@@ -903,6 +903,8 @@ def check_prices():
         if not vis:
             continue
         dishes[name] = float(vis.group(1))
+        if not re.fullmatch(r"\d+\.\d\d", vis.group(1)):
+            errors.append(f"{name}: price RM {vis.group(1)} is not written to two decimals")
         if est and abs(dishes[name] - float(est.group(1))) > 0.001:
             errors.append(f"{name}: card shows RM {vis.group(1)} but estimator adds {est.group(1)}")
         if name not in schema:
@@ -929,7 +931,10 @@ def check_prices():
         if missing:
             errors.append(f"homepage card {rec} points at missing dish(es) {missing}")
             continue
-        shown = float(re.search(r"([\d.]+)", label).group(1))
+        raw = re.search(r"([\d.]+)", label).group(1)
+        if not re.fullmatch(r"\d+\.\d\d", raw):
+            errors.append(f'homepage "{rec}" shows {label!r}, not written to two decimals')
+        shown = float(raw)
         truth = min(dishes[d] for d in FAV_SOURCES[rec])
         if abs(shown - truth) > 0.001:
             errors.append(f'homepage "{rec}" shows {label!r} but the menu says RM {truth:.2f}')
