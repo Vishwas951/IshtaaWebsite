@@ -827,17 +827,23 @@ main { counter-reset: msec; }
   font-size: 1.15rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
   font-family: var(--font-body);
 }
 .stepper button:hover { background: rgba(33, 44, 98, 0.08); }
+/* ADD pill fills on hover, same affordance as the beverage table's mini-add */
+.stepper[data-qty="0"] .plus:hover { background: var(--navy); color: #fff; }
 .stepper .qty { min-width: 26px; text-align: center; font-weight: 700; font-size: 0.95rem; color: var(--navy); }
 .stepper[data-qty="0"] .qty, .stepper[data-qty="0"] .minus { display: none; }
 .stepper[data-qty="0"] .plus::before { content: "ADD  "; font-size: 0.72rem; letter-spacing: 0.06em; font-weight: 700; }
 html[lang="zh-CN"] .stepper[data-qty="0"] .plus::before { content: "加入 "; letter-spacing: 0; }
 html[lang="ja"] .stepper[data-qty="0"] .plus::before { content: "追加 "; letter-spacing: 0; }
 html[lang="ko"] .stepper[data-qty="0"] .plus::before { content: "담기 "; letter-spacing: 0; }
-.stepper[data-qty="0"] .plus { width: auto; padding: 0 16px; }
+/* "ADD +" is all-caps with no descenders, so the font's reserved descent sits
+   empty at the bottom of a geometrically centred line box and the visible ink
+   reads ~1.8px low. Trimming that unused descent off the content box lifts the
+   ink onto the true centre (measured: +1.84px off -> -0.02px). */
+.stepper[data-qty="0"] .plus { width: auto; padding: 0 16px 0.2em; }
 
 /* Beverage table rows */
 .bev-table { width: 100%; border-collapse: collapse; }
