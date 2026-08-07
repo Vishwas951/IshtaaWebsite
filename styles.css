@@ -796,7 +796,10 @@ main { counter-reset: msec; }
 /* stacking above the cursor-spotlight is handled for every card child by the
    .dish > * rule alongside .glass-hover::after */
 .dish-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 8px; display: block; }
-/* dishes still awaiting photography: holds the same box so card heights stay equal */
+/* Dishes still awaiting photography: holds the same box so card heights stay equal.
+   Unused as of 2026-08-07 — every dish now has a photo. Kept because a new dish
+   arrives without one often enough that this is the ready answer; apply
+   .dish-photo--pending in place of the <img> and the grid stays even. */
 .dish-photo--pending { display: grid; place-items: center; background: linear-gradient(155deg, rgba(182, 149, 84, 0.10), rgba(19, 27, 63, 0.05)); }
 .dish-photo--pending img { width: 40px; height: 43px; opacity: 0.22; }
 .dish h3 { font-family: var(--font-head); font-weight: 600; font-size: 1.06rem; color: var(--navy); line-height: 1.3; }
