@@ -126,8 +126,13 @@ if (vegToggle && nonvegToggle) {
     nonvegToggle.setAttribute("aria-pressed", mode === "nonveg");
   }
 
-  vegToggle.addEventListener("click", () => { mode = mode === "veg" ? null : "veg"; applyMenuFilters(); });
-  nonvegToggle.addEventListener("click", () => { mode = mode === "nonveg" ? null : "nonveg"; applyMenuFilters(); });
+  vegToggle.addEventListener("click", () => { mode = mode === "veg" ? null : "veg"; applyMenuFilters(); refreshSuggestions(); });
+  nonvegToggle.addEventListener("click", () => { mode = mode === "nonveg" ? null : "nonveg"; applyMenuFilters(); refreshSuggestions(); });
+
+  // Keep an open suggestion list honest when the dietary filter changes
+  function refreshSuggestions() {
+    if (suggestBox && !suggestBox.hidden) renderSuggestions();
+  }
 
   // Live suggestions (Spotlight-style) under the search field
   const suggestBox = document.getElementById("searchSuggest");
@@ -136,15 +141,24 @@ if (vegToggle && nonvegToggle) {
       name: d.querySelector("h3").textContent,
       search: d.querySelector("h3").textContent + " " + (d.dataset.en || ""),
       price: d.querySelector(".price")?.textContent || "",
+      veg: !!d.querySelector(".veg-ind"),
       el: d,
     })),
     ...[...document.querySelectorAll(".bev-table tbody tr")].map((tr) => ({
       name: tr.cells[0].textContent.trim().replace(/\s+/g, " "),
       search: tr.cells[0].textContent + " " + (tr.dataset.en || ""),
       price: "",
+      veg: true,
       el: tr,
     })),
   ];
+  // Suggestions must obey the same dietary filter as the cards, or we offer
+  // dishes that cannot be shown once selected.
+  function dietMatches(item) {
+    if (mode === "veg") return item.veg;
+    if (mode === "nonveg") return !item.veg;
+    return true;
+  }
   let activeIdx = -1;
 
   function pickSuggestion(item) {
@@ -165,7 +179,7 @@ if (vegToggle && nonvegToggle) {
   function renderSuggestions() {
     if (!suggestBox) return;
     if (!query) { hideSuggestions(); return; }
-    const matches = searchIndex.filter((it) => textMatches(it.search)).slice(0, 7);
+    const matches = searchIndex.filter((it) => dietMatches(it) && textMatches(it.search)).slice(0, 7);
     suggestBox.textContent = "";
     activeIdx = -1;
     if (!matches.length) { hideSuggestions(); return; }
@@ -270,7 +284,12 @@ if (tray) {
     els.total.textContent = fmt(subtotal + svc + sst);
     els.summary.textContent = `${count} ${count === 1 ? L10N.item : L10N.items} · ${fmt(subtotal + svc + sst)}`;
     tray.classList.toggle("visible", count > 0);
-    if (count === 0) tray.classList.remove("open");
+    if (count === 0) {
+      // Collapsing on empty must also reset the label and announced state
+      tray.classList.remove("open");
+      els.bar.setAttribute("aria-expanded", "false");
+      els.hint.textContent = L10N.view;
+    }
     // sync steppers
     document.querySelectorAll(".stepper").forEach((s) => {
       const q = cart.get(s.dataset.item)?.qty || 0;
@@ -647,3 +666,23 @@ if (burgerBtn && burgerPanel) {
     refresh();
   });
 })();
+
+// ---------------------------------------------------------------------
+// Escape closes any open dropdown and returns focus to its trigger
+// ---------------------------------------------------------------------
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const close = (panel, btn, how) => {
+    if (!panel || !btn) return false;
+    const isOpen = how === "hidden" ? !panel.hidden : panel.classList.contains("open");
+    if (!isOpen) return false;
+    if (how === "hidden") panel.hidden = true; else panel.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.focus();
+    return true;
+  };
+  const byId = (id) => document.getElementById(id);
+  close(byId("burgerPanel"), byId("navBurger"), "hidden") ||
+  close(byId("langMenu"), byId("langBtn"), "hidden") ||
+  close(byId("fabPanel"), byId("fabBtn"), "class");
+});

@@ -6,6 +6,10 @@ wrangler.jsonc
 .gitignore
 www.ishtaa.my-audit/
 
+__pycache__/
+**/__pycache__/**
+*.pyc
+
 # Never deploy VCS internals or secrets (Cloudflare-recommended)
 .git
 **/.git

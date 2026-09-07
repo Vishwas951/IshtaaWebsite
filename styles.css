@@ -964,6 +964,12 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   color: #fff;
   box-shadow: 0 22px 54px rgba(23, 28, 66, 0.5);
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Never grow past the screen: the bar stays reachable, the list scrolls */
+  display: flex;
+  flex-direction: column;
+  /* 88px clears the fixed nav (z-index 100) so the tray header stays visible */
+  max-height: calc(100vh - 108px);
+  max-height: calc(100dvh - 108px - env(safe-area-inset-bottom, 0px));
 }
 .tray.visible { transform: translateX(-50%) translateY(0); }
 .tray-bar {
@@ -985,8 +991,15 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
 .tray-bar span { white-space: nowrap; }
 .tray-bar .hint { color: var(--gold-bright); font-size: 0.85rem; }
 .tray-bar, .tray-panel { font-variant-numeric: tabular-nums; }
+.tray-bar { flex: 0 0 auto; }
 .tray-panel { display: none; padding: 4px 22px 20px; }
-.tray.open .tray-panel { display: block; }
+.tray.open .tray-panel {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
 .tray-panel .t-row { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; font-size: 0.92rem; color: rgba(255, 255, 255, 0.85); }
 .tray-panel .t-row .t-name { flex: 1; }
 .tray-panel .t-row .t-x { position: relative; color: var(--gold-bright); cursor: pointer; border: 0; background: none; font-size: 0.9rem; padding: 4px 6px; }
