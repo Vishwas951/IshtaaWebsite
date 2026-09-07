@@ -40,15 +40,36 @@ if (langBtn && langMenu) {
 // ---------------------------------------------------------------------
 // Scroll-reveal
 // ---------------------------------------------------------------------
-const io = new IntersectionObserver(
-  (entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }
-  },
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-);
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+// The head script hides .reveal content optimistically; we only keep it
+// hidden if the observer actually starts. Any failure here reveals
+// everything rather than leaving the page blank.
+try {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // Constructing an observer is not proof it fires — some environments
+  // accept one and never deliver entries. Probe with an element that is
+  // always intersecting; if nothing arrives, show everything.
+  let probeTimer;
+  const probe = new IntersectionObserver((entries, obs) => {
+    window.__revealReady = true;
+    clearTimeout(probeTimer);
+    obs.disconnect();
+  });
+  probe.observe(document.body);
+  probeTimer = setTimeout(() => {
+    probe.disconnect();
+    document.documentElement.classList.remove("js-reveal");
+  }, 1200);
+} catch (err) {
+  document.documentElement.classList.remove("js-reveal");
+}
 
 // ---------------------------------------------------------------------
 // Category FAB (menu page)

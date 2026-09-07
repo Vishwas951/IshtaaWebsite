@@ -1,29 +1,56 @@
 # Ishtaa — Launch & SEO Guide
 
-## 1. Deploy to Hostinger (www.ishtaa.my)
+## 1. Build and deploy (www.ishtaa.my)
 
-Your domain is already on Hostinger, so this takes about 10 minutes.
+The site is hosted on **Cloudflare Workers**, configured in `wrangler.jsonc`.
+It is a static site, but it is **not** a no-build site — the English pages are
+the source of truth and the other three languages are generated from them.
 
-1. Log in to Hostinger → **hPanel** → your hosting plan → **File Manager**.
-2. Open the `public_html` folder (delete any default placeholder files in it).
-3. Upload these files into `public_html`:
-   - `index.html`
-   - `menu.html`
-   - `styles.css`
-   - `script.js`
-   - `brand-mark.svg`
-   - `wordmark.svg`
-   - `wave.svg`
-   - `waze-icon.svg`, `google-maps-icon.svg`, `apple-maps-icon.svg`
-   - `robots.txt`
-   - `sitemap.xml`
-   - `llms.txt`
-   - `.htaccess` (security headers — upload this too; enable "show hidden files" in File Manager)
+### Every time you change content
 
-   **Upload ONLY these files** — never the `.git`, `.claude` or `.agents` folders
-   (they contain local history/tooling and must not be public).
-4. Visit https://www.ishtaa.my — the site should be live.
-5. In hPanel, enable **free SSL** (Security → SSL) if not already active, and turn on "Force HTTPS". Google will not rank an http-only site well.
+```
+python3 build-i18n.py
+```
+
+That one command:
+- runs `check_prices()` first, and **fails the build** if a price disagrees
+  with itself between the visible card, the estimator, the structured data
+  and the homepage recommendations
+- regenerates `styles.min.css` from `styles.css`
+- regenerates `zh/`, `ja/` and `ko/` from `index.html` and `menu.html`
+- validates every JSON-LD block
+
+**Never edit `styles.min.css` or anything under `zh/`, `ja/`, `ko/` by hand.**
+They are build outputs and your changes will be overwritten.
+
+### If you changed `styles.css` or `script.js`
+
+Bump the cache version in **`index.html` and `menu.html` only** (the build
+copies it to the other languages), then rebuild:
+
+```
+styles.min.css?v=YYYYMMDD
+script.js?v=YYYYMMDD
+```
+
+Browsers cache both aggressively. Skip this and visitors keep the old file.
+
+### Deploy
+
+```
+npx wrangler deploy
+```
+
+Cloudflare uploads everything in the repository root **except** what is listed
+in `.assetsignore`. That is a denylist, so **any new file you add is public by
+default** — check `.assetsignore` when you add anything that is not meant for
+visitors.
+
+### After deploying
+
+- Load https://www.ishtaa.my and hard-refresh (Cmd+Shift+R)
+- Check one translated page, e.g. https://www.ishtaa.my/zh/menu.html
+- Confirm the estimator adds an item and totals correctly
 
 ## 2. Google Business Profile — this is what actually ranks you
 
@@ -46,8 +73,9 @@ Your website supports the ranking; your Business Profile IS the ranking for
 ## 3. Google Search Console (10 minutes, do once)
 
 1. Go to https://search.google.com/search-console → add property `ishtaa.my`.
-2. Verify via Hostinger DNS (Search Console gives you a TXT record; paste it
-   in Hostinger → Domains → DNS).
+2. Verify via DNS. Search Console gives you a TXT record; add it in
+   **Cloudflare → your domain → DNS** (the domain's nameservers are
+   `alfred.ns.cloudflare.com` / `mallory.ns.cloudflare.com`).
 3. Submit the sitemap: `https://www.ishtaa.my/sitemap.xml`.
 4. Request indexing for both pages.
 

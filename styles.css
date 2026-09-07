@@ -1024,15 +1024,19 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
 /* --------------------------------------------------------------------------
    Reveal animations
    -------------------------------------------------------------------------- */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.reveal.in { opacity: 1; transform: none; }
+/* Content is visible by default. The hidden-before-animation state applies
+   only once the reveal script has confirmed it is running, so a missing or
+   broken script.js can never leave the page blank. */
+.reveal { transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js-reveal .reveal { opacity: 0; transform: translateY(26px); }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
 .reveal.d1 { transition-delay: 0.08s; }
 .reveal.d2 { transition-delay: 0.16s; }
 .reveal.d3 { transition-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js-reveal .reveal { opacity: 1; transform: none; }
 }
 
 /* --------------------------------------------------------------------------

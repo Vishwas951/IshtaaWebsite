@@ -2,7 +2,9 @@
 
 Website for Ishtaa, Bandar Mahkota Cheras, Selangor, Malaysia — https://www.ishtaa.my
 
-Static site: plain HTML, CSS and vanilla JavaScript. No build step — upload (or deploy) the files as-is.
+Static site: plain HTML, CSS and vanilla JavaScript, deployed to Cloudflare Workers.
+
+**There is a build step.** `index.html` and `menu.html` are the source of truth; `styles.min.css` and the `zh/`, `ja/` and `ko/` directories are generated. Run `python3 build-i18n.py` after any content change — it also fails the build if a price disagrees with itself anywhere on the site. Never hand-edit the generated files. See `LAUNCH-GUIDE.md` for the full build, cache-version and deploy steps.
 
 | File | Purpose |
 |---|---|
