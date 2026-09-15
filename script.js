@@ -356,12 +356,15 @@ if (tray) {
 // ---------------------------------------------------------------------
 const recCards = document.querySelectorAll("#favourites .fav-card[data-rec]");
 if (recCards.length) {
+  // Only dishes actually being served belong here. Apricot Delight was
+  // retired; nasi lemak and polichattu are "available soon" on the menu,
+  // so recommending them would send people to a dish they cannot order.
   const REC_POOLS = {
-    morning: ["nasi-lemak", "banana-leaf", "green-chicken-masala"],
+    morning: ["banana-leaf", "green-chicken-masala", "chicken-65"],
     lunch: ["banana-leaf", "green-chicken-masala", "prawn-sambal"],
-    tea: ["chicken-65", "apricot", "green-chicken-masala"],
-    dinner: ["banana-leaf", "mutton-masala", "polichattu"],
-    late: ["chicken-65", "nasi-lemak", "apricot"],
+    tea: ["chicken-65", "butter-cake", "green-chicken-masala"],
+    dinner: ["banana-leaf", "mutton-masala", "prawn-sambal"],
+    late: ["chicken-65", "mutton-masala", "butter-cake"],
   };
   function pickRecIds() {
     const h = new Date().getHours();

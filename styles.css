@@ -1389,6 +1389,50 @@ body.home-framed .btn-glass.liquid-lens {
   box-shadow: 0 2px 10px rgba(33, 44, 98, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 .rec-flower img { width: 22px; height: auto; display: block; }
+
+/* --------------------------------------------------------------------------
+   Available soon: on the menu, not yet being served. Framed as a promise
+   rather than a refusal. The stepper is removed so an unavailable dish can
+   never enter the bill estimate.
+   -------------------------------------------------------------------------- */
+.dish--soon .dish-photo { filter: grayscale(0.6) contrast(0.96); opacity: 0.6; }
+.dish--soon h3, .dish--soon .price { opacity: 0.66; }
+.dish--soon p.desc, .dish--soon .variants { opacity: 0.6; }
+.dish--soon .veg-ind, .dish--soon .nonveg-ind { opacity: 0.55; }
+.dish--soon .stepper { display: none; }
+.soon-badge {
+  position: absolute;
+  top: 32px; left: 32px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
+  box-shadow: 0 2px 10px rgba(33, 44, 98, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  white-space: nowrap;
+}
+/* A whole section not yet serving: one tag by the heading, not eight badges */
+.sec-head .soon-tag {
+  align-self: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(182, 149, 84, 0.45);
+  background: rgba(182, 149, 84, 0.08);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  white-space: nowrap;
+}
 .rec-legend {
   display: inline-flex;
   align-items: center;
