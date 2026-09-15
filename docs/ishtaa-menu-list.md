@@ -1,11 +1,17 @@
 # Ishtaa Menu — Structured List
 
-*Generated from menu.html. Prices in RM.*
+*Generated from menu.html by build-i18n.py. Prices in RM.*
 
 ## Traditional Banana Leaf
 
-- **Banana Leaf with Steamed White Rice** — RM 12.90 · Veg
-- **Banana Leaf with Ghee Rice** ⭐ — RM 18.90 · Veg
+- **Banana Leaf with Herbal Ponni White Rice** — RM 12.90 · Veg
+- **Banana Leaf with Basmati Ghee Rice** ⭐ — RM 18.90 · Veg
+
+## Ala Carte Rice
+
+- **Herbal Ponni White Rice** — RM 5.00 · Veg
+- **Basmati Ghee Rice** — RM 10.00 · Veg
+
 ## Non-Vegetarian Ala Carte
 
 - **Fried Chicken** — RM 8.90 · Non-Veg
@@ -22,16 +28,18 @@
 - **Prawn Sothy** ⭐ — RM 21.90 · Non-Veg
 - **Tawa Fried Sotong** — RM 21.90 · Non-Veg
 - **Sotong Sambal** — RM 21.90 · Non-Veg
-- **Fried Fish** — RM 18.90 · Non-Veg
+- **Fried Fish** — RM 21.90 · Non-Veg
 - **Fish Sambal** — RM 19.90 · Non-Veg
 - **Fish Curry** ⭐ — RM 21.90 · Non-Veg
-- **Polichattu Fish** — RM 39.90 · Non-Veg
-- **Fish Head Curry** — RM 48.00 · Non-Veg
+- **Polichattu Fish** — RM 39.90 · Non-Veg · Available soon
+- **Fish Head Curry** — RM 48.00 · Non-Veg · Available soon
+
 ## Eggs
 
 - **Egg Bhurji** — RM 10.00 · Non-Veg
 - **Masala Omelette** — RM 5.00 · Non-Veg
 - **Plain Omelette** — RM 4.00 · Non-Veg
+
 ## Vegetarian Ala Carte
 
 - **Palak Pappu (Spinach Dhal)** — RM 10.00 · Veg
@@ -41,22 +49,24 @@
 - **Rasam** — RM 4.00 · Veg
 - **Tofu Sambal** — RM 6.00 · Veg
 - **Deep Fried Snake Gourd** — RM 6.00 · Veg
-- **Potato Sambal** — RM 4.00 · Veg
+
 ## Nasi Lemak
 
-- **Classic Nasi Lemak** — RM 9.90 · Non-Veg
-- **Nasi Lemak with Fried Chicken** — RM 18.90 · Non-Veg
-- **Nasi Lemak with Chicken Sambal** — RM 20.90 · Non-Veg
-- **Nasi Lemak with Chicken Rendang** — RM 22.90 · Non-Veg
-- **Nasi Lemak with Mutton Varuval** — RM 31.90 · Non-Veg
-- **Nasi Lemak with Mutton Masala** — RM 31.90 · Non-Veg
-- **Nasi Lemak with Fried Prawns** — RM 31.90 · Non-Veg
-- **Nasi Lemak with Prawn Sambal** — RM 31.90 · Non-Veg
+- **Classic Nasi Lemak** — RM 9.90 · Non-Veg · Available soon
+- **Nasi Lemak with Fried Chicken** — RM 18.90 · Non-Veg · Available soon
+- **Nasi Lemak with Chicken Sambal** — RM 20.90 · Non-Veg · Available soon
+- **Nasi Lemak with Chicken Rendang** — RM 22.90 · Non-Veg · Available soon
+- **Nasi Lemak with Mutton Varuval** — RM 31.90 · Non-Veg · Available soon
+- **Nasi Lemak with Mutton Masala** — RM 31.90 · Non-Veg · Available soon
+- **Nasi Lemak with Fried Prawns** — RM 31.90 · Non-Veg · Available soon
+- **Nasi Lemak with Prawn Sambal** — RM 31.90 · Non-Veg · Available soon
+
 ## Desserts
 
-- **Apricot Delight** ⭐ — RM 12.00 · Veg
 - **Payasam** — RM 7.00 · Veg
 - **Kesari** — RM 7.00 · Veg
+- **Plain Butter Cake** ⭐ — RM 8.00 · Veg
+
 ## Beverages
 
 - **Chai (Hot)** — RM 4.00 · Veg
@@ -91,18 +101,21 @@
 - **Fresh Milk (Iced)** — RM 8.00 · Veg
 - **Salt / Sweet Lassi (Iced)** — RM 10.00 · Veg
 - **Mango Lassi (Iced)** — RM 12.00 · Veg
-- **Fresh Juices (Watermelon · Orange · Carrot) (Iced)** — RM 12.00 · Veg
+- **Fresh Juices (Orange · Carrot) (Iced)** — RM 12.00 · Veg
 - **Pink Guava Soda (Iced)** — RM 12.00 · Veg
 - **Blackcurrant Soda (Iced)** — RM 12.00 · Veg
 - **Mixed Berries Soda (Iced)** — RM 12.00 · Veg
 - **Orange Soda (Iced)** — RM 12.00 · Veg
+- **Mango Soda (Iced)** — RM 12.00 · Veg
 
 ## Copy-paste for Google Sheets (4 languages)
 
 ```csv
 "Category","Item (EN)","Item (中文)","Item (日本語)","Item (한국어)","Serve","Price (RM)","Type","Chef Rec","Food Cost (RM)","Units Sold","Notes"
-"Traditional Banana Leaf","Banana Leaf with Steamed White Rice","香蕉叶白米饭套餐","バナナリーフ（白ごはん）","바나나잎 흰쌀밥 세트","","12.90","Veg","","","",""
-"Traditional Banana Leaf","Banana Leaf with Ghee Rice","香蕉叶酥油饭套餐","バナナリーフ（ギーライス）","바나나잎 기 라이스 세트","","18.90","Veg","Yes","","",""
+"Traditional Banana Leaf","Banana Leaf with Herbal Ponni White Rice","香蕉叶草本粳米白饭套餐","バナナリーフ（ハーブポンニ白ごはん）","바나나잎 허브 폰니 백미밥 세트","","12.90","Veg","","","",""
+"Traditional Banana Leaf","Banana Leaf with Basmati Ghee Rice","香蕉叶巴斯马蒂酥油饭套餐","バナナリーフ（バスマティ・ギーライス）","바나나잎 바스마티 기 라이스 세트","","18.90","Veg","Yes","","",""
+"Ala Carte Rice","Herbal Ponni White Rice","草本粳米白饭","ハーブポンニ白ごはん","허브 폰니 백미밥","","5.00","Veg","","","",""
+"Ala Carte Rice","Basmati Ghee Rice","巴斯马蒂酥油饭","バスマティ・ギーライス","바스마티 기 라이스","","10.00","Veg","","","",""
 "Non-Vegetarian Ala Carte","Fried Chicken","香炸鸡","フライドチキン","프라이드 치킨","","8.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Chicken Sambal","叁巴鸡","チキンサンバル","닭고기 삼발 볶음","","10.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Chicken Varuval","鸡肉瓦鲁瓦尔","チキンヴァルヴァル","닭고기 바루발","","10.90","Non-Veg","","","",""
@@ -117,11 +130,11 @@
 "Non-Vegetarian Ala Carte","Prawn Sothy","索提奶汁虾","エビのソティ","새우 소디","","21.90","Non-Veg","Yes","","",""
 "Non-Vegetarian Ala Carte","Tawa Fried Sotong","铁板香煎鱿鱼","イカのタワフライ","오징어 타와 프라이","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Sotong Sambal","叁巴鱿鱼","イカのサンバル","오징어 삼발","","21.90","Non-Veg","","","",""
-"Non-Vegetarian Ala Carte","Fried Fish","酥炸马鲛鱼","フライドフィッシュ","생선 튀김","","18.90","Non-Veg","","","",""
+"Non-Vegetarian Ala Carte","Fried Fish","酥炸马鲛鱼","フライドフィッシュ","생선 튀김","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fish Sambal","叁巴马鲛鱼","魚のサンバル","생선 삼발","","19.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fish Curry","咖喱马鲛鱼","フィッシュカレー","생선 커리","","21.90","Non-Veg","Yes","","",""
-"Non-Vegetarian Ala Carte","Polichattu Fish","喀拉拉香蕉叶烤鱼","ポリチャットゥフィッシュ","폴리차투 피시","","39.90","Non-Veg","","","",""
-"Non-Vegetarian Ala Carte","Fish Head Curry","咖喱鱼头","フィッシュヘッドカレー（高級魚の頭のカレー大皿）","피쉬 헤드 커리 (생선 머리 커리)","","48.00","Non-Veg","","","",""
+"Non-Vegetarian Ala Carte","Polichattu Fish","喀拉拉香蕉叶烤鱼","ポリチャットゥフィッシュ","폴리차투 피시","","39.90","Non-Veg","","","","Available soon"
+"Non-Vegetarian Ala Carte","Fish Head Curry","咖喱鱼头","フィッシュヘッドカレー（高級魚の頭のカレー大皿）","피쉬 헤드 커리 (생선 머리 커리)","","48.00","Non-Veg","","","","Available soon"
 "Eggs","Egg Bhurji","印度炒蛋","エッグブルジ","에그 부르지","","10.00","Non-Veg","","","",""
 "Eggs","Masala Omelette","香料煎蛋卷","マサラオムレツ","마살라 오믈렛","","5.00","Non-Veg","","","",""
 "Eggs","Plain Omelette","原味煎蛋卷","プレーンオムレツ","플레인 오믈렛","","4.00","Non-Veg","","","",""
@@ -132,53 +145,53 @@
 "Vegetarian Ala Carte","Rasam","罗望子汤（Rasam）","ラッサム","라삼","","4.00","Veg","","","",""
 "Vegetarian Ala Carte","Tofu Sambal","叁巴豆腐","厚揚げ豆腐のサンバル炒め","두부 삼발 볶음","","6.00","Veg","","","",""
 "Vegetarian Ala Carte","Deep Fried Snake Gourd","酥炸蛇瓜","ヘビウリのフリッター（スネークゴードのスパイス天ぷら）","사각수리 튀김 (스네이크 고드 튀김)","","6.00","Veg","","","",""
-"Vegetarian Ala Carte","Potato Sambal","叁巴马铃薯","ポテトサンバル","알루 삼발 (감자 삼발 볶음)","","4.00","Veg","","","",""
-"Nasi Lemak","Classic Nasi Lemak","经典椰浆饭","クラシック・ナシレマク","클래식 나시레막","","9.90","Non-Veg","","","",""
-"Nasi Lemak","Nasi Lemak with Fried Chicken","椰浆饭配香炸鸡","ナシレマ（フライドチキン）","나시르막 프라이드 치킨","","18.90","Non-Veg","","","",""
-"Nasi Lemak","Nasi Lemak with Chicken Sambal","椰浆饭配叁巴鸡","ナシレマ（サンバルチキン）","나시르막 삼발 치킨","","20.90","Non-Veg","","","",""
-"Nasi Lemak","Nasi Lemak with Chicken Rendang","椰浆饭配仁当鸡","ナシレマ（チキンルンダン）","나시르막 치킨 른당","","22.90","Non-Veg","","","",""
-"Nasi Lemak","Nasi Lemak with Mutton Varuval","椰浆饭配瓦鲁瓦尔羊肉","ナシレマ（マトンヴァルヴァル）","나시르막 머튼 와루왈","","31.90","Non-Veg","","","",""
-"Nasi Lemak","Nasi Lemak with Mutton Masala","椰浆饭配玛萨拉羊肉","ナシレマ（マトンマサラ）","나시르막 머튼 마살라","","31.90","Non-Veg","","","",""
-"Nasi Lemak","Nasi Lemak with Fried Prawns","椰浆饭配香炸虾","ナシレマ（エビフライ）","나시르막 새우 튀김","","31.90","Non-Veg","","","",""
-"Nasi Lemak","Nasi Lemak with Prawn Sambal","椰浆饭配叁巴虾","ナシレマ（エビサンバル）","나시르막 새우 삼발","","31.90","Non-Veg","","","",""
-"Desserts","Apricot Delight","杏子甜心","アプリコット・ディライト","살구 딜라이트 (에이프리콧 딜라이트)","","12.00","Veg","Yes","","",""
+"Nasi Lemak","Classic Nasi Lemak","经典椰浆饭","クラシック・ナシレマク","클래식 나시레막","","9.90","Non-Veg","","","","Available soon"
+"Nasi Lemak","Nasi Lemak with Fried Chicken","椰浆饭配香炸鸡","ナシレマ（フライドチキン）","나시르막 프라이드 치킨","","18.90","Non-Veg","","","","Available soon"
+"Nasi Lemak","Nasi Lemak with Chicken Sambal","椰浆饭配叁巴鸡","ナシレマ（サンバルチキン）","나시르막 삼발 치킨","","20.90","Non-Veg","","","","Available soon"
+"Nasi Lemak","Nasi Lemak with Chicken Rendang","椰浆饭配仁当鸡","ナシレマ（チキンルンダン）","나시르막 치킨 른당","","22.90","Non-Veg","","","","Available soon"
+"Nasi Lemak","Nasi Lemak with Mutton Varuval","椰浆饭配瓦鲁瓦尔羊肉","ナシレマ（マトンヴァルヴァル）","나시르막 머튼 와루왈","","31.90","Non-Veg","","","","Available soon"
+"Nasi Lemak","Nasi Lemak with Mutton Masala","椰浆饭配玛萨拉羊肉","ナシレマ（マトンマサラ）","나시르막 머튼 마살라","","31.90","Non-Veg","","","","Available soon"
+"Nasi Lemak","Nasi Lemak with Fried Prawns","椰浆饭配香炸虾","ナシレマ（エビフライ）","나시르막 새우 튀김","","31.90","Non-Veg","","","","Available soon"
+"Nasi Lemak","Nasi Lemak with Prawn Sambal","椰浆饭配叁巴虾","ナシレマ（エビサンバル）","나시르막 새우 삼발","","31.90","Non-Veg","","","","Available soon"
 "Desserts","Payasam","传统奶布丁（Payasam）","パヤサム","파야삼","","7.00","Veg","","","",""
 "Desserts","Kesari","粗麦甜点（Kesari）","ケサリ","케사리","","7.00","Veg","","","",""
-"Beverages","Chai","奶茶","チャイ","차이 티","Hot","4.00","Veg","","","",""
-"Beverages","Chai","奶茶","チャイ","차이 티","Iced","6.00","Veg","","","",""
-"Beverages","Masala Chai","香料奶茶","マサラチャイ","마살라 차이","Hot","5.00","Veg","","","",""
-"Beverages","Masala Chai","香料奶茶","マサラチャイ","마살라 차이","Iced","7.00","Veg","","","",""
-"Beverages","Ginger Chai","姜奶茶","ジンジャーチャイ（生姜チャイ）","진저 차이 (생강 차이)","Hot","5.00","Veg","","","",""
-"Beverages","Ginger Chai","姜奶茶","ジンジャーチャイ（生姜チャイ）","진저 차이 (생강 차이)","Iced","7.00","Veg","","","",""
-"Beverages","Cardamom Chai","豆蔻奶茶","カルダモンチャイ","카다멈 차이","Hot","5.00","Veg","","","",""
-"Beverages","Cardamom Chai","豆蔻奶茶","カルダモンチャイ","카다멈 차이","Iced","7.00","Veg","","","",""
-"Beverages","Black Chai","纯奶茶","ブラックチャイ（ミルクなし・ストレート）","블랙 차이 (스트레이트 티)","Hot","3.00","Veg","","","",""
-"Beverages","Black Chai","纯奶茶","ブラックチャイ（ミルクなし・ストレート）","블랙 차이 (스트레이트 티)","Iced","5.00","Veg","","","",""
-"Beverages","Sulaiman Black Chai","苏莱曼黑茶","スライマニ・ブラックチャイ","술라이마니 블랙 차이","Hot","4.00","Veg","","","",""
-"Beverages","Sulaiman Black Chai","苏莱曼黑茶","スライマニ・ブラックチャイ","술라이마니 블랙 차이","Iced","6.00","Veg","","","",""
-"Beverages","Water","饮用水","お水","물","Hot","1.00","Veg","","","",""
-"Beverages","Water","饮用水","お水","물","Iced","1.00","Veg","","","",""
-"Beverages","Lemon Chai","柠檬奶茶","レモンチャイ","레몬 차이","Hot","5.00","Veg","","","",""
-"Beverages","Lemon Chai","柠檬奶茶","レモンチャイ","레몬 차이","Iced","7.00","Veg","","","",""
-"Beverages","Honey Lemon Black Chai","蜂蜜柠檬纯奶茶","ハニーレモン・ブラックチャイ","허니 레몬 블랙 차이","Hot","7.00","Veg","","","",""
-"Beverages","Honey Lemon Black Chai","蜂蜜柠檬纯奶茶","ハニーレモン・ブラックチャイ","허니 레몬 블랙 차이","Iced","9.00","Veg","","","",""
-"Beverages","Bru Coffee","Bru 咖啡","ブル・コーヒー（インド最高級プレミアムコーヒー）","브루 커피 (인도 프리미엄 커피)","Hot","5.00","Veg","","","",""
-"Beverages","Bru Coffee","Bru 咖啡","ブル・コーヒー（インド最高級プレミアムコーヒー）","브루 커피 (인도 프리미엄 커피)","Iced","7.00","Veg","","","",""
-"Beverages","Black Coffee","黑咖啡","ブラックコーヒー","블랙 커피","Hot","3.00","Veg","","","",""
-"Beverages","Black Coffee","黑咖啡","ブラックコーヒー","블랙 커피","Iced","5.00","Veg","","","",""
-"Beverages","Nescafe","雀巢咖啡 Nescafé","ネスカフェ","네스카페","Hot","5.00","Veg","","","",""
-"Beverages","Nescafe","雀巢咖啡 Nescafé","ネスカフェ","네스카페","Iced","7.00","Veg","","","",""
-"Beverages","Rose Milk","玫瑰奶（Bandung）","ローズミルク","로즈 밀크","Hot","5.00","Veg","","","",""
-"Beverages","Rose Milk","玫瑰奶（Bandung）","ローズミルク","로즈 밀크","Iced","10.00","Veg","","","",""
-"Beverages","Milo","美禄 Milo","ミロ","마일로","Hot","5.00","Veg","","","",""
-"Beverages","Milo","美禄 Milo","ミロ","마일로","Iced","7.00","Veg","","","",""
-"Beverages","Fresh Milk","鲜牛奶","新鮮な生乳（プレーンミルク）","신선한 생우유","Hot","4.00","Veg","","","",""
-"Beverages","Fresh Milk","鲜牛奶","新鮮な生乳（プレーンミルク）","신선한 생우유","Iced","8.00","Veg","","","",""
-"Beverages","Salt / Sweet Lassi","咸拉西 / 甜拉西","プレーンラッシー（塩味 / 甘味 選択可能）","플레인 라씨 (솔트 / 스위트 선택)","Iced","10.00","Veg","","","",""
-"Beverages","Mango Lassi","芒果拉西","マンゴーラッシー","망고 라씨","Iced","12.00","Veg","","","",""
-"Beverages","Fresh Juices (Watermelon · Orange · Carrot)","鲜果汁 （西瓜 · 橙 · 胡萝卜）","フレッシュジュース （スイカ · オレンジ · にんじん）","생과일 주스 (수박 · 오렌지 · 당근)","Iced","12.00","Veg","","","",""
-"Beverages","Pink Guava Soda","粉红番石榴苏打","ピンクグアバソーダ","핑크 구아바 소다","Iced","12.00","Veg","","","",""
-"Beverages","Blackcurrant Soda","黑加仑苏打","カシスソーダ","블랙커런트 소다","Iced","12.00","Veg","","","",""
-"Beverages","Mixed Berries Soda","混合莓果苏打","ミックスベリーソーダ","믹스베리 소다","Iced","12.00","Veg","","","",""
-"Beverages","Orange Soda","香橙苏打","オレンジソーダ","오렌지 소다","Iced","12.00","Veg","","","",""
+"Desserts","Plain Butter Cake","原味牛油蛋糕","プレーンバターケーキ","플레인 버터 케이크","","8.00","Veg","Yes","","",""
+"Beverages","Chai (Hot)","奶茶","チャイ","차이 티","Hot","4.00","Veg","","","",""
+"Beverages","Chai (Iced)","奶茶","チャイ","차이 티","Iced","6.00","Veg","","","",""
+"Beverages","Masala Chai (Hot)","香料奶茶","マサラチャイ","마살라 차이","Hot","5.00","Veg","","","",""
+"Beverages","Masala Chai (Iced)","香料奶茶","マサラチャイ","마살라 차이","Iced","7.00","Veg","","","",""
+"Beverages","Ginger Chai (Hot)","姜奶茶","ジンジャーチャイ（生姜チャイ）","진저 차이 (생강 차이)","Hot","5.00","Veg","","","",""
+"Beverages","Ginger Chai (Iced)","姜奶茶","ジンジャーチャイ（生姜チャイ）","진저 차이 (생강 차이)","Iced","7.00","Veg","","","",""
+"Beverages","Cardamom Chai (Hot)","豆蔻奶茶","カルダモンチャイ","카다멈 차이","Hot","5.00","Veg","","","",""
+"Beverages","Cardamom Chai (Iced)","豆蔻奶茶","カルダモンチャイ","카다멈 차이","Iced","7.00","Veg","","","",""
+"Beverages","Black Chai (Hot)","纯奶茶","ブラックチャイ（ミルクなし・ストレート）","블랙 차이 (스트레이트 티)","Hot","3.00","Veg","","","",""
+"Beverages","Black Chai (Iced)","纯奶茶","ブラックチャイ（ミルクなし・ストレート）","블랙 차이 (스트레이트 티)","Iced","5.00","Veg","","","",""
+"Beverages","Sulaiman Black Chai (Hot)","苏莱曼黑茶","スライマニ・ブラックチャイ","술라이마니 블랙 차이","Hot","4.00","Veg","","","",""
+"Beverages","Sulaiman Black Chai (Iced)","苏莱曼黑茶","スライマニ・ブラックチャイ","술라이마니 블랙 차이","Iced","6.00","Veg","","","",""
+"Beverages","Water (Hot)","饮用水","お水","물","Hot","1.00","Veg","","","",""
+"Beverages","Water (Iced)","饮用水","お水","물","Iced","1.00","Veg","","","",""
+"Beverages","Lemon Chai (Hot)","柠檬奶茶","レモンチャイ","레몬 차이","Hot","5.00","Veg","","","",""
+"Beverages","Lemon Chai (Iced)","柠檬奶茶","レモンチャイ","레몬 차이","Iced","7.00","Veg","","","",""
+"Beverages","Honey Lemon Black Chai (Hot)","蜂蜜柠檬纯奶茶","ハニーレモン・ブラックチャイ","허니 레몬 블랙 차이","Hot","7.00","Veg","","","",""
+"Beverages","Honey Lemon Black Chai (Iced)","蜂蜜柠檬纯奶茶","ハニーレモン・ブラックチャイ","허니 레몬 블랙 차이","Iced","9.00","Veg","","","",""
+"Beverages","Bru Coffee (Hot)","Bru 咖啡","ブル・コーヒー（インド最高級プレミアムコーヒー）","브루 커피 (인도 프리미엄 커피)","Hot","5.00","Veg","","","",""
+"Beverages","Bru Coffee (Iced)","Bru 咖啡","ブル・コーヒー（インド最高級プレミアムコーヒー）","브루 커피 (인도 프리미엄 커피)","Iced","7.00","Veg","","","",""
+"Beverages","Black Coffee (Hot)","黑咖啡","ブラックコーヒー","블랙 커피","Hot","3.00","Veg","","","",""
+"Beverages","Black Coffee (Iced)","黑咖啡","ブラックコーヒー","블랙 커피","Iced","5.00","Veg","","","",""
+"Beverages","Nescafe (Hot)","雀巢咖啡 Nescafé","ネスカフェ","네스카페","Hot","5.00","Veg","","","",""
+"Beverages","Nescafe (Iced)","雀巢咖啡 Nescafé","ネスカフェ","네스카페","Iced","7.00","Veg","","","",""
+"Beverages","Rose Milk (Hot)","玫瑰奶（Bandung）","ローズミルク","로즈 밀크","Hot","5.00","Veg","","","",""
+"Beverages","Rose Milk (Iced)","玫瑰奶（Bandung）","ローズミルク","로즈 밀크","Iced","10.00","Veg","","","",""
+"Beverages","Milo (Hot)","美禄 Milo","ミロ","마일로","Hot","5.00","Veg","","","",""
+"Beverages","Milo (Iced)","美禄 Milo","ミロ","마일로","Iced","7.00","Veg","","","",""
+"Beverages","Fresh Milk (Hot)","鲜牛奶","新鮮な生乳（プレーンミルク）","신선한 생우유","Hot","4.00","Veg","","","",""
+"Beverages","Fresh Milk (Iced)","鲜牛奶","新鮮な生乳（プレーンミルク）","신선한 생우유","Iced","8.00","Veg","","","",""
+"Beverages","Salt / Sweet Lassi (Iced)","咸拉西 / 甜拉西","プレーンラッシー（塩味 / 甘味 選択可能）","플레인 라씨 (솔트 / 스위트 선택)","Iced","10.00","Veg","","","",""
+"Beverages","Mango Lassi (Iced)","芒果拉西","マンゴーラッシー","망고 라씨","Iced","12.00","Veg","","","",""
+"Beverages","Fresh Juices (Orange · Carrot) (Iced)","鲜果汁","フレッシュ生搾りジュース","생과일 주스","Iced","12.00","Veg","","","",""
+"Beverages","Pink Guava Soda (Iced)","粉红番石榴苏打","ピンクグアバソーダ","핑크 구아바 소다","Iced","12.00","Veg","","","",""
+"Beverages","Blackcurrant Soda (Iced)","黑加仑苏打","カシスソーダ","블랙커런트 소다","Iced","12.00","Veg","","","",""
+"Beverages","Mixed Berries Soda (Iced)","混合莓果苏打","ミックスベリーソーダ","믹스베리 소다","Iced","12.00","Veg","","","",""
+"Beverages","Orange Soda (Iced)","香橙苏打","オレンジソーダ","오렌지 소다","Iced","12.00","Veg","","","",""
+"Beverages","Mango Soda (Iced)","芒果苏打","マンゴーソーダ","망고 소다","Iced","12.00","Veg","","","",""
 ```

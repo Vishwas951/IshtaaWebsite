@@ -7,7 +7,8 @@ Never edit the generated files by hand.
 
 Translations are drafts — have a native speaker review before launch.
 """
-import os, re, json
+import html, json, os, re, subprocess
+from datetime import date
 
 LANGS = {
     "zh": {"code": "zh-CN", "og": "zh_CN", "font": "Noto+Sans+SC", "label": "中文"},
@@ -18,8 +19,8 @@ LANGS = {
 T = {
 "zh": {
  # ---- Round G: menu restructure ----
- "Banana Leaf with Herbal Ponni White Rice": "香蕉叶白米饭套餐",
- "Banana Leaf with Basmati Ghee Rice": "香蕉叶酥油饭套餐",
+ "Banana Leaf with Herbal Ponni White Rice": "香蕉叶草本粳米白饭套餐",
+ "Banana Leaf with Basmati Ghee Rice": "香蕉叶巴斯马蒂酥油饭套餐",
  "Banana Leaf — Herbal Ponni White Rice": "香蕉叶 — 白米饭",
  "Banana Leaf — Basmati Ghee Rice": "香蕉叶 — 酥油饭",
  "The same beloved set, elevated with our signature ghee bagara rice tempered in pure ghee and whole spices.": "同样丰盛的套餐，升级为以纯酥油与整粒香料炒香的招牌酥油饭。",
@@ -67,13 +68,11 @@ T = {
  "Every drink in one place, hot or iced.": "所有饮品一览——热饮或冰饮。",
  "<span>= Chef Recommended</span>": "<span>= 主厨推荐</span>",
  "Chef Recommended": "主厨推荐",
- "Classic South Indian meal with three daily vegetables, tomato pappu, spinach pappu, sothy, rasam, papadam and tangy mango pickle. Steamed white rice or signature ghee rice.": "经典南印度餐——三款每日时蔬、番茄豆糊、菠菜豆糊、索提（Sothy）、罗望子汤（Rasam）、脆饼与酸辣芒果泡菜。白米饭或招牌酥油饭任选。",
  "from RM 12.90": "RM 12.90 起",
  "nasi lemak, traditional banana leaf with ghee rice, ala carte curries and more. Open Tue–Sun, 11am–10pm.": "椰浆饭、香蕉叶酥油饭套餐、单点咖喱等。周二至周日 11am–10pm 营业。",
  "Nasi lemak, traditional banana leaf, house curries and chai.": "椰浆饭、传统香蕉叶餐、自制咖喱与香料奶茶。",
  "— nasi lemak, traditional banana leaf with steamed or ghee rice, ala carte curries and chai.": "——椰浆饭、香蕉叶白饭或酥油饭套餐、单点咖喱与香料奶茶。",
  "nasi lemak with fried chicken, rendang and more, traditional banana leaf with steamed white rice or signature ghee rice, ala carte vegetarian and non-vegetarian dishes, chai and lassi.": "椰浆饭配炸鸡、仁当等，香蕉叶套餐配白米饭或招牌酥油饭，单点素食与荤食菜肴，香料奶茶与 Lassi。",
- "Fragrant coconut rice with house sambal, crisp anchovies, roasted peanuts and your egg your way.": "香浓椰浆饭，配自制叁巴、香脆江鱼仔、烤花生，鸡蛋做法任选。",
  "Premium boneless chicken, crisp outside and juicy inside.": "精选无骨鸡肉，外酥里嫩。",
  "Sodas": "气泡苏打",
  "Polichattu Fish": "喀拉拉香蕉叶烤鱼",
@@ -120,13 +119,10 @@ T = {
  "South Indian fusion: South Indian tradition meets Malaysian flavours. Nasi lemak with fried chicken and rendang, traditional banana leaf with steamed or ghee rice, ala carte dishes, chai and lassi.": "南印度融合料理——南印度传统遇上马来西亚风味。椰浆饭配炸鸡与仁当，香蕉叶套餐配白饭或酥油饭，单点菜肴，香料奶茶与拉西。",
  "When is Ishtaa open?": "Ishtaa 的营业时间是？",
  "We're open Tuesday to Sunday, 11 AM to 10 PM, and closed on Mondays.": "我们的营业时间为周二至周日上午 11 时至晚上 10 时，周一休息。",
- "We are putting the finishing touches on our space in Bandar Mahkota Cheras. The opening date will be announced on this website and our Google profile first.": "我们正在为 Bandar Mahkota Cheras 的店面做最后准备。开业日期将第一时间在本网站和 Google 商家档案公布。",
  "Can I book a table?": "可以订位吗？", "Can I book a table at Ishtaa?": "可以在 Ishtaa 订位吗？",
  "Yes. Call us on <a href=\"tel:+60326020408\">+60 3-2602 0408</a> to reserve a table. Walk-ins are always welcome.": "可以。请致电 <a href=\"tel:+60326020408\">+60 3-2602 0408</a> 订位。无需预约直接光临，同样欢迎。",
- "Yes. Phone and WhatsApp table booking go live the day Ishtaa opens. Walk-ins will always be welcome.": "可以——开业当天即开通电话与 WhatsApp 订位，也随时欢迎直接光临。",
  "Do you offer takeaway or delivery?": "提供外带或外送吗？", "Does Ishtaa offer takeaway or delivery?": "Ishtaa 提供外带或外送吗？",
  "Takeaway is available. Delivery through the major apps is planned, and this page will be updated the moment it's live.": "提供外带服务。主流外送平台正在筹备中，上线后本页将第一时间更新。",
- "Takeaway will be available from day one. Delivery through the major apps is planned soon after opening, and this page will be updated once it is live.": "开业首日即可外带。主流外送平台正在筹备中，上线后本页将第一时间更新。",
  # ---- menu head/meta ----
  "Menu — Ishtaa | South Indian Fusion Kitchen, Bandar Mahkota Cheras": "菜单 — Ishtaa | 南印度融合餐厅 · Bandar Mahkota Cheras",
  "The full Ishtaa menu: nasi lemak with varuval and rendang, signature ghee rice, traditional banana leaf, vegetarian and non-vegetarian ala carte, desserts, chai and lassi. Prices in RM. Bandar Mahkota Cheras, Selangor.": "Ishtaa 完整菜单：椰浆饭配 Varuval 与仁当、招牌酥油饭、传统香蕉叶饭、素食与荤食单点、甜品、香料奶茶与 Lassi。价格以马币计。Bandar Mahkota Cheras, Selangor。",
@@ -170,7 +166,6 @@ T = {
  "Soft cottage cheese cubes in a spiced, silky masala.": "嫩滑芝士块裹上香浓丝滑玛萨拉。",
  "Crisp golden tofu glazed in smoky house sambal.": "金黄酥豆腐，翻炒入烟熏叁巴酱。",
  "Crackling spiced fritters, dangerously snackable.": "金黄酥炸蛇瓜——一口接一口停不下来。",
- "Potatoes tossed in smoky sambal with fresh curry leaves.": "马铃薯以烟熏叁巴与新鲜咖喱叶干炒。",
  "Shared centerpiece platter.": "镇店大盘——肥美咖喱鱼头，汤汁浓郁辛香，最适合三五好友围桌共享。",
  "Premium boneless preparation": "精选去骨嫩鸡",
  "Traditional pudding of gently simmering milk, infused with green cardamom, saffron threads and golden-roasted cashews.": "文火慢炖的传统奶布丁，融入绿豆蔻、藏红花与金黄烤腰果。",
@@ -278,8 +273,8 @@ T = {
 },
 "ja": {
  # ---- Round G: menu restructure ----
- "Banana Leaf with Herbal Ponni White Rice": "バナナリーフ（白ごはん）",
- "Banana Leaf with Basmati Ghee Rice": "バナナリーフ（ギーライス）",
+ "Banana Leaf with Herbal Ponni White Rice": "バナナリーフ（ハーブポンニ白ごはん）",
+ "Banana Leaf with Basmati Ghee Rice": "バナナリーフ（バスマティ・ギーライス）",
  "Banana Leaf — Herbal Ponni White Rice": "バナナリーフ — 白ごはん",
  "Banana Leaf — Basmati Ghee Rice": "バナナリーフ — ギーライス",
  "The same beloved set, elevated with our signature ghee bagara rice tempered in pure ghee and whole spices.": "おなじみのセットを、ピュアギーとホールスパイスで香り高く仕上げた名物ギーライスで。",
@@ -327,13 +322,11 @@ T = {
  "Every drink in one place, hot or iced.": "すべてのドリンクをひとつに——ホットでもアイスでも。",
  "<span>= Chef Recommended</span>": "<span>= シェフのおすすめ</span>",
  "Chef Recommended": "シェフのおすすめ",
- "Classic South Indian meal with three daily vegetables, tomato pappu, spinach pappu, sothy, rasam, papadam and tangy mango pickle. Steamed white rice or signature ghee rice.": "三種の日替わり野菜、トマトパップ（トマトダル）、パラックパップ（ほうれん草ダル）、ソティ（ターメリックとミルクのやさしいグレービー）、ラッサム（酸味の効いたスパイススープ）、パパド（豆の薄焼きせんべい）、マンゴーピクルス（マンゴーの漬物）の南インド定食。白ごはんか名物ギーライスをお選びください。",
  "from RM 12.90": "RM 12.90〜",
  "nasi lemak, traditional banana leaf with ghee rice, ala carte curries and more. Open Tue–Sun, 11am–10pm.": "ナシレマ、バナナリーフのギーライス定食、アラカルトカレーなど。火〜日 11時〜22時営業。",
  "Nasi lemak, traditional banana leaf, house curries and chai.": "ナシレマ、伝統のバナナリーフ定食、自家製カレーとチャイ。",
  "— nasi lemak, traditional banana leaf with steamed or ghee rice, ala carte curries and chai.": "——ナシレマ、白ごはんまたはギーライスのバナナリーフ定食、アラカルトカレー、チャイ。",
  "nasi lemak with fried chicken, rendang and more, traditional banana leaf with steamed white rice or signature ghee rice, ala carte vegetarian and non-vegetarian dishes, chai and lassi.": "フライドチキンやルンダンのナシレマ、白ごはんまたは名物ギーライスのバナナリーフ定食、ベジ・ノンベジのアラカルト、チャイとラッシー。",
- "Fragrant coconut rice with house sambal, crisp anchovies, roasted peanuts and your egg your way.": "ココナッツの香り豊かなご飯に自家製サンバル、カリカリの煮干し、ローストピーナッツ、お好みの卵料理を添えて。",
  "Premium boneless chicken, crisp outside and juicy inside.": "上質な骨なしチキンを外はカリッと、中はジューシーに。",
  "Sodas": "ソーダ",
  "Polichattu Fish": "ポリチャットゥフィッシュ",
@@ -376,13 +369,10 @@ T = {
  "South Indian fusion: South Indian tradition meets Malaysian flavours. Nasi lemak with fried chicken and rendang, traditional banana leaf with steamed or ghee rice, ala carte dishes, chai and lassi.": "南インドフュージョン料理をご提供しています。南インドの伝統とマレーシアの味覚の融合をテーマに、フライドチキンやルンダンを添えたナシレマク、白ご飯またはギーライスを選べる本格バナナリーフ・ミールス、多彩な単品料理、チャイやラッシーにいたるまで取り揃えております。",
  "When is Ishtaa open?": "営業時間を教えてください。",
  "We're open Tuesday to Sunday, 11 AM to 10 PM, and closed on Mondays.": "営業時間は火曜日から日曜日の午前11時から午後10時まで、月曜日は定休日です。",
- "We are putting the finishing touches on our space in Bandar Mahkota Cheras. The opening date will be announced on this website and our Google profile first.": "Bandar Mahkota Cherasの店舗は最後の仕上げ中です。オープン日はこのサイトとGoogleプロフィールで最初に発表します。",
  "Can I book a table?": "テーブルの予約はできますか？", "Can I book a table at Ishtaa?": "Ishtaaでテーブルの予約はできますか？",
  "Yes. Call us on <a href=\"tel:+60326020408\">+60 3-2602 0408</a> to reserve a table. Walk-ins are always welcome.": "はい。ご予約は <a href=\"tel:+60326020408\">+60 3-2602 0408</a> までお電話ください。ご予約なしでのご来店も大歓迎です。",
- "Yes. Phone and WhatsApp table booking go live the day Ishtaa opens. Walk-ins will always be welcome.": "はい。オープン当日から電話とWhatsAppでのご予約を承ります。ご予約なしのご来店も歓迎です。",
  "Do you offer takeaway or delivery?": "テイクアウトやデリバリーはありますか？", "Does Ishtaa offer takeaway or delivery?": "Ishtaaにテイクアウトやデリバリーはありますか？",
  "Takeaway is available. Delivery through the major apps is planned, and this page will be updated the moment it's live.": "お持ち帰り（テイクアウト）をご利用いただけます。デリバリーアプリによる配送も準備中で、開始次第このページでお知らせいたします。",
- "Takeaway will be available from day one. Delivery through the major apps is planned soon after opening, and this page will be updated once it is live.": "テイクアウトは初日からご利用いただけます。主要デリバリーアプリにも順次対応予定で、開始次第このページでお知らせします。",
  "Menu — Ishtaa | South Indian Fusion Kitchen, Bandar Mahkota Cheras": "メニュー — Ishtaa | 南インドフュージョンキッチン",
  "The full Ishtaa menu: nasi lemak with varuval and rendang, signature ghee rice, traditional banana leaf, vegetarian and non-vegetarian ala carte, desserts, chai and lassi. Prices in RM. Bandar Mahkota Cheras, Selangor.": "Ishtaaのフルメニュー：ヴァルヴァルやルンダンのナシレマク、特製ギーライス、伝統のバナナリーフ、ベジ・ノンベジ単品、デザート、チャイとラッシー。価格はRM表記。Bandar Mahkota Cheras, Selangor。",
  "Ishtaa Menu — South Indian × Malaysian": "Ishtaaメニュー — 南インド × マレーシア",
@@ -424,7 +414,6 @@ T = {
  "Soft cottage cheese cubes in a spiced, silky masala.": "柔らかな自家製コテージチーズ（パニール）のキューブを、シルクのようになめらかでスパイシーな特製マサラソースで煮込んだ一品。",
  "Crisp golden tofu glazed in smoky house sambal.": "表面をカリッと香ばしく、中はふんわりと仕上げた厚揚げ豆腐に、スモーキーな特製サンバルソースをしっかりと絡めて旨味を引き立てた料理。",
  "Crackling spiced fritters, dangerously snackable.": "スパイスを効かせた衣を纏わせ、サクサクのクランチ食感に揚げた伝統野菜。一度食べたら手が止まらなくなる、やみつき度MAXのイノベーティブな野菜スナック。",
- "Potatoes tossed in smoky sambal with fresh curry leaves.": "ホクホクのジャガイモを、新鮮なカレーリーフ、スモーキーな風味の特製サンバルソースと一緒に香ばしくドライに炒め合わせた一品。",
  "Shared centerpiece platter.": "テーブルを華やかに彩る主役（センターピース）にふさわしい逸品。新鮮な魚の頭を丸ごと豪快に煮込んだ、大勢でシェアして楽しむ究極の特製スパイス大皿料理。",
  "Premium boneless preparation": "厳選されたプレミアムな骨なし鶏肉に特製スパイスを揉み込み、ジューシーかつクリスピーに揚げた極上の鶏唐揚げ。",
  "Traditional pudding of gently simmering milk, infused with green cardamom, saffron threads and golden-roasted cashews.": "弱火でじっくり温めた濃厚でコクのあるミルクに、高貴な香りのグリーンカルダモン、気品溢れるサフラン、そして黄金色に香ばしくローストしたカシューナッツを加えて丁寧に仕上げた南インドの伝統的な高級プディング。",
@@ -535,8 +524,8 @@ T = {
 },
 "ko": {
  # ---- Round G: menu restructure ----
- "Banana Leaf with Herbal Ponni White Rice": "바나나잎 흰쌀밥 세트",
- "Banana Leaf with Basmati Ghee Rice": "바나나잎 기 라이스 세트",
+ "Banana Leaf with Herbal Ponni White Rice": "바나나잎 허브 폰니 백미밥 세트",
+ "Banana Leaf with Basmati Ghee Rice": "바나나잎 바스마티 기 라이스 세트",
  "Banana Leaf — Herbal Ponni White Rice": "바나나잎 — 흰쌀밥",
  "Banana Leaf — Basmati Ghee Rice": "바나나잎 — 기 라이스",
  "The same beloved set, elevated with our signature ghee bagara rice tempered in pure ghee and whole spices.": "같은 구성 그대로, 퓨어 기와 통향신료로 향을 낸 시그니처 기 라이스로 업그레이드했습니다.",
@@ -584,13 +573,11 @@ T = {
  "Every drink in one place, hot or iced.": "모든 음료를 한곳에 — 핫 또는 아이스.",
  "<span>= Chef Recommended</span>": "<span>= 셰프 추천</span>",
  "Chef Recommended": "셰프 추천",
- "Classic South Indian meal with three daily vegetables, tomato pappu, spinach pappu, sothy, rasam, papadam and tangy mango pickle. Steamed white rice or signature ghee rice.": "세 가지 데일리 채소, 토마토 파푸, 팔락 파푸, 소티, 라삼, 파파담, 새콤한 망고 피클의 남인도 클래식 정식. 흰쌀밥 또는 시그니처 기 라이스 선택.",
  "from RM 12.90": "RM 12.90부터",
  "nasi lemak, traditional banana leaf with ghee rice, ala carte curries and more. Open Tue–Sun, 11am–10pm.": "나시르막, 바나나잎 기 라이스 정식, 단품 커리 등. 화–일 11am–10pm 영업.",
  "Nasi lemak, traditional banana leaf, house curries and chai.": "나시르막, 전통 바나나잎 정식, 하우스 커리와 짜이.",
  "— nasi lemak, traditional banana leaf with steamed or ghee rice, ala carte curries and chai.": "— 나시르막, 흰쌀밥 또는 기 라이스 바나나잎 정식, 단품 커리와 짜이.",
  "nasi lemak with fried chicken, rendang and more, traditional banana leaf with steamed white rice or signature ghee rice, ala carte vegetarian and non-vegetarian dishes, chai and lassi.": "프라이드 치킨·른당 나시르막, 흰쌀밥 또는 시그니처 기 라이스 바나나잎 정식, 채식·비채식 단품 요리, 짜이와 라씨.",
- "Fragrant coconut rice with house sambal, crisp anchovies, roasted peanuts and your egg your way.": "향긋한 코코넛 라이스에 하우스 삼발, 바삭한 멸치, 볶은 땅콩, 원하는 스타일의 달걀을 곁들입니다.",
  "Premium boneless chicken, crisp outside and juicy inside.": "뼈 없는 프리미엄 치킨을 겉은 바삭, 속은 촉촉하게.",
  "Sodas": "소다",
  "Polichattu Fish": "폴리차투 피시",
@@ -633,13 +620,10 @@ T = {
  "South Indian fusion: South Indian tradition meets Malaysian flavours. Nasi lemak with fried chicken and rendang, traditional banana leaf with steamed or ghee rice, ala carte dishes, chai and lassi.": "남인도 퓨전 — 남인도 전통과 말레이시아 풍미의 만남. 프라이드 치킨과 른당을 곁들인 나시르막, 흰쌀밥 또는 기 라이스를 고르는 전통 바나나 잎 정식, 다양한 단품 요리, 짜이와 라씨까지.",
  "When is Ishtaa open?": "영업시간이 어떻게 되나요?",
  "We're open Tuesday to Sunday, 11 AM to 10 PM, and closed on Mondays.": "화요일부터 일요일까지 오전 11시에서 오후 10시까지 영업하며, 월요일은 휴무입니다.",
- "We are putting the finishing touches on our space in Bandar Mahkota Cheras. The opening date will be announced on this website and our Google profile first.": "Bandar Mahkota Cheras 매장의 마무리 작업이 한창입니다. 오픈 날짜는 이 웹사이트와 구글 프로필에서 가장 먼저 공개됩니다.",
  "Can I book a table?": "테이블 예약이 가능한가요?", "Can I book a table at Ishtaa?": "Ishtaa에서 테이블 예약이 가능한가요?",
  "Yes. Call us on <a href=\"tel:+60326020408\">+60 3-2602 0408</a> to reserve a table. Walk-ins are always welcome.": "네. <a href=\"tel:+60326020408\">+60 3-2602 0408</a> 으로 전화 주시면 예약해 드립니다. 예약 없이 방문하셔도 언제나 환영입니다.",
- "Yes. Phone and WhatsApp table booking go live the day Ishtaa opens. Walk-ins will always be welcome.": "네 — 오픈 당일부터 전화와 WhatsApp 예약이 시작됩니다. 예약 없이 방문하셔도 환영입니다.",
  "Do you offer takeaway or delivery?": "포장이나 배달이 되나요?", "Does Ishtaa offer takeaway or delivery?": "Ishtaa는 포장이나 배달이 되나요?",
  "Takeaway is available. Delivery through the major apps is planned, and this page will be updated the moment it's live.": "포장이 가능합니다. 주요 배달 앱 입점도 준비 중이며, 시작되는 대로 이 페이지에 업데이트하겠습니다.",
- "Takeaway will be available from day one. Delivery through the major apps is planned soon after opening, and this page will be updated once it is live.": "포장은 오픈 첫날부터 가능합니다. 주요 배달 앱 입점도 준비 중이며, 시작되는 대로 이 페이지에 업데이트하겠습니다.",
  "Menu — Ishtaa | South Indian Fusion Kitchen, Bandar Mahkota Cheras": "메뉴 — Ishtaa | 남인도 퓨전 키친, Bandar Mahkota Cheras",
  "The full Ishtaa menu: nasi lemak with varuval and rendang, signature ghee rice, traditional banana leaf, vegetarian and non-vegetarian ala carte, desserts, chai and lassi. Prices in RM. Bandar Mahkota Cheras, Selangor.": "Ishtaa 전체 메뉴: 바루발·른당 나시르막, 시그니처 기 라이스, 전통 바나나 잎 정식, 채식·육류 단품, 디저트, 짜이와 라씨. 가격은 RM 기준. Bandar Mahkota Cheras, Selangor.",
  "Ishtaa Menu — South Indian × Malaysian": "Ishtaa 메뉴 — 남인도 × 말레이시아",
@@ -681,7 +665,6 @@ T = {
  "Soft cottage cheese cubes in a spiced, silky masala.": "부드러운 코티지 치즈 큐브를 매콤하면서도 실크처럼 부드러운 마살라 소스에 졸여낸 요리",
  "Crisp golden tofu glazed in smoky house sambal.": "겉은 바삭하고 속은 촉촉하게 구워낸 두부에 스모키한 특제 삼발 소스를 입혀 감칠맛을 살린 요리",
  "Crackling spiced fritters, dangerously snackable.": "향신료 반죽을 입혀 바삭하게 튀겨내어 한 번 맛보면 멈출 수 없는 중독성 강한 이색 야채 튀김",
- "Potatoes tossed in smoky sambal with fresh curry leaves.": "노릇하게 익힌 감자를 신선한 커리 잎, 스모키한 삼발 소스와 함께 바싹 볶아낸 요리",
  "Shared centerpiece platter.": "테이블의 메인 요리로 완벽하게 어우러지는 풍성한 구성의 생선 머리 커리 전골 플래터",
  "Premium boneless preparation": "엄선한 프리미엄 순살 닭고기를 향신료에 마리네이드하여 바삭하게 튀겨낸 요리",
  "Traditional pudding of gently simmering milk, infused with green cardamom, saffron threads and golden-roasted cashews.": "은근한 불에 푹 끓여낸 고소한 우유에 은은한 향의 그린 카다멈, 향긋한 사프란, 그리고 노릇하게 볶아낸 고소한 캐슈넛을 넣어 만든 전통 푸딩",
@@ -953,8 +936,112 @@ def check_prices():
           f"{len(FAV_SOURCES)} homepage cards")
 
 
+
+def source_date(path):
+    """The date a page's content last actually changed.
+
+    Uses the file's last commit date so a no-op rebuild does not bump it.
+    Falls back to today when the file has uncommitted edits, or when git is
+    unavailable (a fresh clone or a zip download).
+    """
+    try:
+        dirty = subprocess.run(["git", "diff", "--quiet", "--", path]).returncode != 0
+        if not dirty:
+            out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", out):
+                return out
+    except Exception:
+        pass
+    return date.today().isoformat()
+
+
+def stamp_dates():
+    """Keep sitemap lastmod and JSON-LD dateModified honest.
+
+    These sat at 2026-07-23 for eight weeks across three menu changes, which
+    tells crawlers nothing has moved. Now derived on every build.
+    """
+    home_d, menu_d = source_date("index.html"), source_date("menu.html")
+    for f, d in (("index.html", home_d), ("menu.html", menu_d)):
+        s = open(f, encoding="utf-8").read()
+        s2 = re.sub(r'("dateModified": ")\d{4}-\d{2}-\d{2}(")', r"\g<1>" + d + r"\g<2>", s)
+        if s2 != s:
+            open(f, "w", encoding="utf-8").write(s2)
+            print(f"  {f}: dateModified -> {d}")
+    sm = open("sitemap.xml", encoding="utf-8").read()
+    def one(m):
+        loc = m.group(1)
+        d = menu_d if loc.rstrip("/").endswith("menu") else home_d
+        return f"<loc>{loc}</loc><lastmod>{d}</lastmod>"
+    sm2 = re.sub(r"<loc>([^<]+)</loc><lastmod>\d{4}-\d{2}-\d{2}</lastmod>", one, sm)
+    if sm2 != sm:
+        open("sitemap.xml", "w", encoding="utf-8").write(sm2)
+        print(f"  sitemap.xml: lastmod -> home {home_d}, menu {menu_d}")
+
+
+def _tr(lang, name):
+    """Best-effort lookup of a dish or drink name in the translation table."""
+    d = T.get(lang) or {}
+    base = name.split(" (")[0].strip()
+    for key in (name, base, f"<td>{name}</td>", f"<td>{base}</td>",
+                f'"name": "{name}"', f'"name": "{base}"'):
+        if key in d:
+            return re.sub(r"<[^>]+>|^\"name\": \"|\"$", "", d[key]).strip()
+    return ""
+
+
+def write_menu_exports():
+    """docs/ menu exports are derived data, like zh/ja/ko.
+
+    They drifted two months out of date once. Regenerating them here means
+    they cannot silently disagree with the menu again.
+    """
+    s = open("menu.html", encoding="utf-8").read()
+    rows, md = [], ["# Ishtaa Menu — Structured List", "",
+                    "*Generated from menu.html by build-i18n.py. Prices in RM.*", ""]
+    for sid, body in re.findall(r'<section class="menu-section" id="([^"]+)">([\s\S]*?)</section>', s):
+        title = re.search(r"<h2>(.*?)</h2>", body).group(1)
+        soon_section = 'class="soon-tag"' in body
+        items = []
+        for cls, card in re.findall(r'<article class="dish([^"]*)">((?:(?!</article>)[\s\S])*)</article>', body):
+            name = html.unescape(re.search(r"<h3>(.*?)</h3>", card).group(1))
+            price = re.search(r'<span class="price">RM ([\d.]+)</span>', card).group(1)
+            veg = "Veg" if 'class="veg-ind' in card else "Non-Veg"
+            rec = "rec-flower" in card
+            soon = "dish--soon" in cls or soon_section
+            items.append((name, "", price, veg, rec, soon))
+        for row in re.findall(r"<tr><td>(.*?)</tr>", body, re.S):
+            drink = html.unescape(re.sub(r"<[^>]+>", "", row.split("</td>")[0]).strip())
+            prices = re.findall(r'<span class="p">([\d.]+)</span>\s*<button class="mini-add" data-item="([^"]+)"', row)
+            serves = ["Hot", "Iced"] if len(prices) == 2 else ["Iced"]
+            for (pr, item), serve in zip(prices, serves):
+                items.append((drink, serve, pr, "Veg", False, False))
+        if not items:
+            continue
+        md.append(f"## {title}")
+        md.append("")
+        for name, serve, price, veg, rec, soon in items:
+            label = f"{name} ({serve})" if serve else name
+            md.append(f"- **{label}**{' ⭐' if rec else ''} — RM {price} · {veg}"
+                      + (" · Available soon" if soon else ""))
+            rows.append([title, label, _tr("zh", name), _tr("ja", name), _tr("ko", name),
+                         serve, price, veg, "Yes" if rec else "", "", "",
+                         "Available soon" if soon else ""])
+        md.append("")
+    hdr = ['Category', 'Item (EN)', 'Item (中文)', 'Item (日本語)', 'Item (한국어)', 'Serve',
+           'Price (RM)', 'Type', 'Chef Rec', 'Food Cost (RM)', 'Units Sold', 'Notes']
+    q = lambda v: '"' + str(v).replace('"', '""') + '"'
+    csv = "\n".join(",".join(q(c) for c in r) for r in [hdr] + rows) + "\n"
+    open("docs/ishtaa-menu-4lang.csv", "w", encoding="utf-8").write(csv)
+    md += ["## Copy-paste for Google Sheets (4 languages)", "", "```csv", csv.rstrip(), "```", ""]
+    open("docs/ishtaa-menu-list.md", "w", encoding="utf-8").write("\n".join(md))
+    print(f"  docs/ menu exports regenerated: {len(rows)} rows")
+
+
 def main():
     check_prices()
+    stamp_dates()
     minify_css()
     for prefix, cfg in LANGS.items():
         os.makedirs(prefix, exist_ok=True)
@@ -967,6 +1054,8 @@ def main():
             for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', out, re.S):
                 json.loads(block)
             print(f"{prefix}/{page} written, schema valid")
+
+    write_menu_exports()
 
 
 if __name__ == "__main__":
