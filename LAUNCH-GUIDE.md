@@ -20,6 +20,13 @@ That one command:
 - regenerates `zh/`, `ja/` and `ko/` from `index.html` and `menu.html`
 - validates every JSON-LD block
 
+All English and translated schema, exports and other outputs are prepared before
+any file is replaced. Validation failures leave existing output untouched. Writes
+are staged and replaced atomically **per file**, not as a whole-repository
+transaction. If a build is interrupted during replacement, rerun it and require
+a successful exit plus the checks below before committing or publishing.
+The source-date check includes both staged and unstaged content edits.
+
 **Never edit `styles.min.css` or anything under `zh/`, `ja/`, `ko/` by hand.**
 They are build outputs and your changes will be overwritten.
 

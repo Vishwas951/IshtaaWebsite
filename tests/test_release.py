@@ -1,6 +1,7 @@
 """Dependency-free release safeguards. Run with unittest discover -s tests."""
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 import subprocess
 import tempfile
@@ -76,6 +77,44 @@ class PublicationTests(unittest.TestCase):
             "ja/.env", "ko/backup.html", "new-folder/index.html",
         }
         self.assertEqual(self.ignored(private), private)
+
+
+class ContentContractTests(unittest.TestCase):
+    def test_recommendation_pools_reference_existing_cards(self):
+        home = (ROOT / "index.html").read_text()
+        cards = re.findall(r'data-rec="([^"]+)"', home)
+        self.assertEqual(len(cards), len(set(cards)))
+        script = (ROOT / "script.js").read_text()
+        pools = re.search(r'const REC_POOLS = \{(.*?)\};', script, re.S).group(1)
+        groups = re.findall(r'\w+: (\[[^\]]+\])', pools)
+        self.assertEqual(len(groups), 5)
+        for group in groups:
+            ids = json.loads(group)
+            self.assertEqual(len(ids), 3)
+            self.assertEqual(len(set(ids)), 3)
+            self.assertTrue(set(ids) <= set(cards))
+
+    def test_category_counts_match_menu_sections(self):
+        menu = (ROOT / "menu.html").read_text()
+        sections = dict(re.findall(r'<section class="menu-section" id="([^"]+)">(.*?)</section>', menu, re.S))
+        counts = re.findall(r'<a href="#([^"]+)">[^<]*<span class="count">(\d+)</span>', menu)
+        self.assertEqual(len(counts), len(sections))
+        for name, count in counts:
+            body = sections[name]
+            actual = len(re.findall(r'<article class="dish\b', body))
+            if name == "beverages":
+                actual = len(re.findall(r'<tr><td>', body))
+            self.assertEqual(actual, int(count), name)
+
+    def test_script_and_css_versions_match_across_pages(self):
+        versions = {}
+        for page in PAGES:
+            text = (ROOT / page).read_text()
+            for asset in ("script.js", "styles.min.css"):
+                stamp = re.search(re.escape(asset) + r'\?v=([^"\s]+)', text).group(1)
+                if asset in versions:
+                    self.assertEqual(stamp, versions[asset], page)
+                versions[asset] = stamp
 
 
 if __name__ == "__main__":

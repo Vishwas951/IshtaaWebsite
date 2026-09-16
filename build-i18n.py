@@ -7,7 +7,8 @@ Never edit the generated files by hand.
 
 Translations are drafts — have a native speaker review before launch.
 """
-import html, json, os, re, subprocess
+import html, json, os, re, subprocess, tempfile
+from pathlib import Path
 from datetime import date
 
 LANGS = {
@@ -845,13 +846,12 @@ def minify_css():
     """Conservative minify: strip comments, indentation and blank lines only —
     never rewrites declarations, so it cannot break the CSS. Pages reference
     styles.min.css; styles.css stays the readable source of truth."""
-    css = open("styles.css", encoding="utf-8").read()
+    css = Path("styles.css").read_text(encoding="utf-8")
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     lines = [ln.strip() for ln in css.splitlines()]
     out = "\n".join(ln for ln in lines if ln)
-    with open("styles.min.css", "w", encoding="utf-8") as f:
-        f.write(out)
-    print(f"styles.min.css written ({len(css)} -> {len(out)} bytes)")
+    print(f"styles.min.css prepared ({len(css)} -> {len(out)} bytes)")
+    return out
 
 
 # Homepage "We recommend" cards quote menu prices. data-rec -> the menu card(s)
@@ -875,8 +875,8 @@ def check_prices():
     quotes it. They drifted once (the homepage sat at RM 12.50 for a fortnight
     after the banana leaf went to RM 12.90), so the build now checks them.
     """
-    menu = open("menu.html", encoding="utf-8").read()
-    home = open("index.html", encoding="utf-8").read()
+    menu = Path("menu.html").read_text(encoding="utf-8")
+    home = Path("index.html").read_text(encoding="utf-8")
     errors = []
 
     schema = {}
@@ -892,6 +892,7 @@ def check_prices():
         vis = re.search(r'<span class="price">RM ([\d.]+)</span>', card)
         est = re.search(r'data-price="([\d.]+)"', card)
         if not vis:
+            errors.append(f"{name}: missing visible price")
             continue
         dishes[name] = float(vis.group(1))
         if not re.fullmatch(r"\d+\.\d\d", vis.group(1)):
@@ -912,9 +913,20 @@ def check_prices():
             if abs(float(vis) - float(est)) > 0.001:
                 errors.append(f"{item}: table shows {vis} but estimator adds {est}")
 
-    for m in re.finditer(r'data-rec="([^"]+)"[^>]*>.*?<span class="fav-price">([^<]+)</span>',
-                         home, re.S):
-        rec, label = m.group(1), m.group(2)
+    seen_recs = set()
+    for attrs, card in re.findall(r'<div\b([^>]*\bclass="fav-card[^\"]*"[^>]*)>(.*?)</div>', home, re.S):
+        rec_match = re.search(r'\bdata-rec="([^"]+)"', attrs)
+        if not rec_match:
+            continue
+        rec = rec_match.group(1)
+        if rec in seen_recs:
+            errors.append(f'homepage card "{rec}" is duplicated')
+        seen_recs.add(rec)
+        price_match = re.search(r'<span class="fav-price">([^<]+)</span>', card)
+        if not price_match:
+            errors.append(f'homepage card "{rec}" has no visible price')
+            continue
+        label = price_match.group(1)
         if rec not in FAV_SOURCES:
             errors.append(f'homepage card "{rec}" is not in FAV_SOURCES — add it')
             continue
@@ -922,7 +934,11 @@ def check_prices():
         if missing:
             errors.append(f"homepage card {rec} points at missing dish(es) {missing}")
             continue
-        raw = re.search(r"([\d.]+)", label).group(1)
+        raw_match = re.search(r"([\d.]+)", label)
+        if not raw_match:
+            errors.append(f'homepage "{rec}" has no numeric price')
+            continue
+        raw = raw_match.group(1)
         if not re.fullmatch(r"\d+\.\d\d", raw):
             errors.append(f'homepage "{rec}" shows {label!r}, not written to two decimals')
         shown = float(raw)
@@ -930,10 +946,13 @@ def check_prices():
         if abs(shown - truth) > 0.001:
             errors.append(f'homepage "{rec}" shows {label!r} but the menu says RM {truth:.2f}')
 
+    for rec in sorted(FAV_SOURCES.keys() - seen_recs):
+        errors.append(f'homepage card "{rec}" is missing')
+
     if errors:
         raise SystemExit("price check failed:\n  " + "\n  ".join(errors))
     print(f"prices consistent: {len(dishes)} dishes, {len(schema)} schema offers, "
-          f"{len(FAV_SOURCES)} homepage cards")
+          f"{len(seen_recs)} homepage cards")
 
 
 
@@ -942,10 +961,12 @@ def source_date(path):
 
     Uses the file's last commit date so a no-op rebuild does not bump it.
     Falls back to today when the file has uncommitted edits, or when git is
-    unavailable (a fresh clone or a zip download).
+    unavailable (for example, a zip download without Git history).
     """
     try:
-        dirty = subprocess.run(["git", "diff", "--quiet", "--", path]).returncode != 0
+        # Compare with HEAD, not just the index: staged edits are changes too.
+        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", path],
+                               capture_output=True).returncode != 0
         if not dirty:
             out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path],
                                  capture_output=True, text=True, check=True).stdout.strip()
@@ -962,22 +983,24 @@ def stamp_dates():
     These sat at 2026-07-23 for eight weeks across three menu changes, which
     tells crawlers nothing has moved. Now derived on every build.
     """
+    outputs = {}
     home_d, menu_d = source_date("index.html"), source_date("menu.html")
     for f, d in (("index.html", home_d), ("menu.html", menu_d)):
-        s = open(f, encoding="utf-8").read()
+        s = Path(f).read_text(encoding="utf-8")
         s2 = re.sub(r'("dateModified": ")\d{4}-\d{2}-\d{2}(")', r"\g<1>" + d + r"\g<2>", s)
+        outputs[f] = s2
         if s2 != s:
-            open(f, "w", encoding="utf-8").write(s2)
             print(f"  {f}: dateModified -> {d}")
-    sm = open("sitemap.xml", encoding="utf-8").read()
+    sm = Path("sitemap.xml").read_text(encoding="utf-8")
     def one(m):
         loc = m.group(1)
         d = menu_d if loc.rstrip("/").endswith("menu") else home_d
         return f"<loc>{loc}</loc><lastmod>{d}</lastmod>"
     sm2 = re.sub(r"<loc>([^<]+)</loc><lastmod>\d{4}-\d{2}-\d{2}</lastmod>", one, sm)
+    outputs["sitemap.xml"] = sm2
     if sm2 != sm:
-        open("sitemap.xml", "w", encoding="utf-8").write(sm2)
         print(f"  sitemap.xml: lastmod -> home {home_d}, menu {menu_d}")
+    return outputs
 
 
 def _tr(lang, name):
@@ -991,13 +1014,13 @@ def _tr(lang, name):
     return ""
 
 
-def write_menu_exports():
+def menu_exports():
     """docs/ menu exports are derived data, like zh/ja/ko.
 
     They drifted two months out of date once. Regenerating them here means
     they cannot silently disagree with the menu again.
     """
-    s = open("menu.html", encoding="utf-8").read()
+    s = Path("menu.html").read_text(encoding="utf-8")
     rows, md = [], ["# Ishtaa Menu — Structured List", "",
                     "*Generated from menu.html by build-i18n.py. Prices in RM.*", ""]
     for sid, body in re.findall(r'<section class="menu-section" id="([^"]+)">([\s\S]*?)</section>', s):
@@ -1033,29 +1056,61 @@ def write_menu_exports():
            'Price (RM)', 'Type', 'Chef Rec', 'Food Cost (RM)', 'Units Sold', 'Notes']
     q = lambda v: '"' + str(v).replace('"', '""') + '"'
     csv = "\n".join(",".join(q(c) for c in r) for r in [hdr] + rows) + "\n"
-    open("docs/ishtaa-menu-4lang.csv", "w", encoding="utf-8").write(csv)
     md += ["## Copy-paste for Google Sheets (4 languages)", "", "```csv", csv.rstrip(), "```", ""]
-    open("docs/ishtaa-menu-list.md", "w", encoding="utf-8").write("\n".join(md))
-    print(f"  docs/ menu exports regenerated: {len(rows)} rows")
+    print(f"  docs/ menu exports prepared: {len(rows)} rows")
+    return {"docs/ishtaa-menu-4lang.csv": csv, "docs/ishtaa-menu-list.md": "\n".join(md)}
+
+
+def validate_schema(page, content):
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', content, re.S)
+    if not blocks:
+        raise ValueError(f"{page}: missing JSON-LD schema")
+    for block in blocks:
+        try:
+            json.loads(block)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"{page}: invalid JSON-LD: {exc}") from exc
+
+
+def write_outputs(outputs):
+    """Prepare all files before replacement; never truncate a live output.
+
+    Validation has already completed. Replacements are atomic per file, not a
+    multi-file transaction: publish only after the entire build exits cleanly.
+    """
+    pending = {name: text for name, text in outputs.items()
+               if not Path(name).exists() or Path(name).read_text(encoding="utf-8") != text}
+    # Same filesystem as the outputs, so os.replace is atomic for each file.
+    with tempfile.TemporaryDirectory(prefix=".ishtaa-build-", dir=".") as staging:
+        for name, text in pending.items():
+            staged = Path(staging) / name
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            staged.write_text(text, encoding="utf-8")
+            if Path(name).exists():
+                staged.chmod(Path(name).stat().st_mode & 0o777)
+        for name in pending:
+            Path(name).parent.mkdir(parents=True, exist_ok=True)
+            os.replace(Path(staging) / name, name)
 
 
 def main():
     check_prices()
-    stamp_dates()
-    minify_css()
+    outputs = stamp_dates()
+    for page in ("index.html", "menu.html"):
+        validate_schema(page, outputs[page])
+    outputs["styles.min.css"] = minify_css()
     for prefix, cfg in LANGS.items():
-        os.makedirs(prefix, exist_ok=True)
         for page in ("index.html", "menu.html"):
-            src = open(page, encoding="utf-8").read()
+            src = outputs[page]
             out = localize(src, page, prefix, cfg, T[prefix])
-            with open(os.path.join(prefix, page), "w", encoding="utf-8") as f:
-                f.write(out)
-            # sanity: every JSON-LD block must still be valid JSON
-            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', out, re.S):
-                json.loads(block)
-            print(f"{prefix}/{page} written, schema valid")
+            name = f"{prefix}/{page}"
+            validate_schema(name, out)
+            outputs[name] = out
+            print(f"{name} prepared, schema valid")
 
-    write_menu_exports()
+    outputs.update(menu_exports())
+    write_outputs(outputs)
+    print("Validated build outputs written successfully")
 
 
 if __name__ == "__main__":
