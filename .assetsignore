@@ -15,8 +15,8 @@
 !/ko/index.html
 !/ko/menu.html
 
-# Browser assets and edge configuration
-!/_headers
+# Browser assets. Keep _headers excluded from uploads: Wrangler reads the
+# file separately as edge configuration, even when it is not a public asset.
 !/styles.min.css
 !/script.js
 !/reveal-init.js

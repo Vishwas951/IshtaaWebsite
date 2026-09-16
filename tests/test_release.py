@@ -44,7 +44,9 @@ class PublicationTests(unittest.TestCase):
         return set(result.stdout.splitlines())
 
     def test_required_assets_exist_and_are_allowed(self):
-        required = set(PAGES) | {"_headers", "robots.txt", "llms.txt", "sitemap.xml", "wordmark.svg"}
+        # Edge configuration must exist locally but must not be a public asset.
+        self.assertTrue((ROOT / "_headers").is_file())
+        required = set(PAGES) | {"robots.txt", "llms.txt", "sitemap.xml", "wordmark.svg"}
         for page in PAGES:
             parser = References()
             parser.feed((ROOT / page).read_text())
@@ -68,7 +70,7 @@ class PublicationTests(unittest.TestCase):
     def test_private_and_unexpected_files_are_denied(self):
         private = {
             ".git/config", ".env", ".env.local", ".dev.vars", ".DS_Store",
-            "private.key", "private.pem", "build-i18n.py", "styles.css",
+            "private.key", "private.pem", "build-i18n.py", "styles.css", "_headers", "_redirects",
             "wrangler.jsonc", "README.md", "notes.txt", "backup.zip", "report.pdf",
             "index.html.bak", "debug.html", "debug.js", "__pycache__/build.pyc",
             "docs/report.pdf", "docs/ishtaa-menu-4lang.csv", "tests/test_release.py",

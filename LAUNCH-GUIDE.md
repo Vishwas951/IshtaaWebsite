@@ -52,10 +52,13 @@ npx wrangler deploy
 ```
 
 `.assetsignore` now **blocks every file by default** and explicitly permits
-only the site's pages, browser assets, crawler files and edge configuration.
+only the site's pages, browser assets and crawler files.
 New visitor-facing files, including photos, need an exact `!/<path>` entry.
 Private documents, source files and tests must never be added to that list.
-Keep `_headers` included: Cloudflare consumes it as configuration, not a page.
+Keep `_headers` present in the repository root but **excluded from public
+assets**. Wrangler reads it separately as edge configuration; do not add an
+allowlist entry for it. After deployment, its URL must return 404 while page
+responses must still carry the configured CSP and other security headers.
 
 Before publishing, run the dependency-free release checks as well as the build:
 
