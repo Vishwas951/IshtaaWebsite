@@ -1,0 +1,160 @@
+// Optional browser checks. Use an already-installed Playwright; no project dependency.
+// PLAYWRIGHT_MODULE=/path/to/playwright CHROME_BIN=/path/to/chrome node tests/browser-smoke.cjs
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const baseline = process.argv.includes('--baseline');
+const csp = fs.readFileSync(path.join(root, '_headers'), 'utf8').match(/Content-Security-Policy: (.*)/)[1];
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
+
+(async () => {
+  const browser = await chromium.launch({headless: true, executablePath: process.env.CHROME_BIN || undefined});
+  let cases = 0;
+  async function context(viewport, options = {}) {
+    const ctx = await browser.newContext({ viewport, reducedMotion: 'reduce', ...options });
+    await ctx.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      // No analytics, vendor requests or production writes during these tests.
+      if (url.hostname !== 'ishtaa.test') return route.fulfill({status: 200, body: '', contentType: 'text/plain'});
+      let name = decodeURIComponent(url.pathname).replace(/^\//, '');
+      if (!name || name.endsWith('/')) name += 'index.html';
+      else if (!path.extname(name)) name += '.html';
+      if (options.missingScript && name === 'script.js') return route.fulfill({status: 404, body: ''});
+      const file = path.resolve(root, name);
+      if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) return route.fulfill({status: 404, body: ''});
+      return route.fulfill({status: 200, body: fs.readFileSync(file), contentType: mime[path.extname(file)] || 'text/plain', headers: {'Content-Security-Policy': csp}});
+    });
+    return ctx;
+  }
+  try {
+    if (baseline) {
+      const ctx = await context({width: 390, height: 844}, {isMobile: true, hasTouch: true});
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('console', m => {if (m.type() === 'error') errors.push(m.text());});
+      await page.goto('https://ishtaa.test/');
+      console.log('BASELINE inline CSP rejection:', errors.some(x => x.includes('inline script')));
+      await page.goto('https://ishtaa.test/menu');
+      await page.locator('#menuSearch').fill('chicken');
+      await page.locator('#menuSearch').press('ArrowUp');
+      console.log('BASELINE ArrowUp active index:', await page.locator('#searchSuggest button').evaluateAll(bs => bs.findIndex(b => b.classList.contains('active'))), 'of', await page.locator('#searchSuggest button').count());
+      await page.locator('#searchSuggest button').first().focus();
+      await page.waitForTimeout(200);
+      console.log('BASELINE suggestions hidden after keyboard focus:', await page.locator('#searchSuggest').evaluate(e => e.hidden));
+      await page.locator('#searchClear').click();
+      await page.locator('.stepper .plus').first().click();
+      await page.locator('#trayBar').click();
+      await page.locator('#tClear').focus();
+      await page.locator('#tClear').press('Enter');
+      console.log('BASELINE focus stays in hidden tray after clear:', await page.evaluate(() => !!document.activeElement.closest('#tray')));
+      await ctx.close();
+      return;
+    }
+    for (const viewport of [{width: 390, height: 844}, {width: 1280, height: 820}]) {
+      const ctx = await context(viewport, {isMobile: viewport.width < 600, hasTouch: viewport.width < 600});
+      for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
+        for (const name of ['index.html', 'menu.html']) {
+          const page = await ctx.newPage();
+          const errors = [];
+          page.on('pageerror', e => errors.push(e.message));
+          page.on('console', m => {if (m.type() === 'error') errors.push(m.text());});
+          await page.goto('https://ishtaa.test/' + prefix + name);
+          await page.waitForTimeout(250);
+          assert(await page.locator('body').evaluate(e => e.scrollWidth <= innerWidth + 1), 'Horizontal overflow');
+          const navToggle = page.locator(viewport.width < 600 ? '#navBurger' : '#langBtn');
+          await navToggle.click();
+          await page.keyboard.press('Escape');
+          assert.equal(await navToggle.getAttribute('aria-expanded'), 'false');
+          if (name === 'index.html') {
+            assert.equal(await page.locator('#favourites .fav-card:not([hidden])').count(), 3);
+            await page.locator('#favourites').scrollIntoViewIfNeeded();
+            await page.waitForTimeout(100);
+            assert.equal(await page.locator('#favourites').evaluate(e => getComputedStyle(e).opacity), '1');
+          } else {
+            const search = page.locator('#menuSearch');
+            await search.fill('chicken');
+            const suggestions = page.locator('#searchSuggest button');
+            const count = await suggestions.count();
+            assert(count > 1);
+            await search.press('ArrowUp');
+            assert.equal(await suggestions.evaluateAll(bs => bs.findIndex(b => b.classList.contains('active'))), count - 1);
+            await search.press('Enter');
+            assert.equal(await page.locator('#searchSuggest').evaluate(e => e.hidden), true);
+            await search.fill('chicken');
+            const firstName = await suggestions.first().locator('span').first().textContent();
+            await suggestions.first().focus();
+            await page.waitForTimeout(200);
+            assert.equal(await page.locator('#searchSuggest').evaluate(e => e.hidden), false);
+            await page.keyboard.press('Enter');
+            assert.equal(await search.inputValue(), firstName);
+            assert.equal(await search.evaluate(e => e === document.activeElement), true);
+            await search.fill('chicken');
+            if (viewport.width < 600) await suggestions.first().tap(); else await suggestions.first().click();
+            assert.equal(await search.inputValue(), firstName);
+            await page.locator('#vegToggle').click();
+            assert.equal(await page.locator('.dish:visible .nonveg-ind').count(), 0);
+            await page.locator('#searchClear').click();
+            assert(await page.locator('.dish:visible').count() > 0);
+            await page.locator('#nonvegToggle').click();
+            assert.equal(await page.locator('.dish:visible .veg-ind').count(), 0);
+            assert.equal(await page.locator('.bev-wrap:visible').count(), 0);
+            await page.locator('#nonvegToggle').click();
+            await search.fill('zzzz-no-dish');
+            assert(await page.locator('#noResults').isVisible());
+            await page.locator('#searchClear').click();
+            assert.equal(await page.locator('.dish--soon .stepper:visible').count(), 0);
+            const plus = page.locator('.stepper .plus').first();
+            const second = page.locator('.stepper .plus').nth(1);
+            await plus.click();
+            await second.click();
+            await page.locator('#trayBar').click();
+            assert.equal(await page.locator('#trayBar').getAttribute('aria-expanded'), 'true');
+            const box = await page.locator('#tray').boundingBox();
+            assert(box.y >= 100, 'Tray overlaps navigation');
+            await page.locator('#tService').uncheck();
+            await page.locator('#tSst').uncheck();
+            assert.equal(await page.locator('#tTotal').textContent(), await page.locator('#tSubtotal').textContent());
+            await page.locator('[data-remove]').first().focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await page.locator('[data-remove]').count(), 1);
+            assert(await page.locator('[data-remove]').evaluate(e => e === document.activeElement));
+            await page.locator('#tClear').focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await page.locator('#trayBar').getAttribute('aria-expanded'), 'false');
+            assert.equal(await page.evaluate(() => !!document.activeElement.closest('#tray')), false);
+            await plus.click();
+            await page.locator('#trayBar').click();
+            await page.locator('[data-remove]').focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await page.locator('#trayBar').getAttribute('aria-expanded'), 'false');
+            assert.equal(await page.evaluate(() => !!document.activeElement.closest('#tray')), false);
+          }
+          assert.deepEqual(errors, [], prefix + name + ' console/page errors');
+          if (process.env.ARTIFACT_DIR && !prefix) {
+            fs.mkdirSync(process.env.ARTIFACT_DIR, {recursive: true});
+            await page.screenshot({path: path.join(process.env.ARTIFACT_DIR, `${viewport.width}-${name}.png`)});
+          }
+          console.log('PASS', viewport.width, prefix + name);
+          cases++;
+          await page.close();
+        }
+      }
+      await ctx.close();
+    }
+    for (const failure of ['noJS', 'missingScript', 'observerUnavailable', 'observerSilent']) {
+      const ctx = await context({width: 390, height: 844}, {javaScriptEnabled: failure !== 'noJS', missingScript: failure === 'missingScript'});
+      const page = await ctx.newPage();
+      if (failure === 'observerUnavailable') await page.addInitScript(() => {delete window.IntersectionObserver;});
+      if (failure === 'observerSilent') await page.addInitScript(() => {window.IntersectionObserver = class {observe() {} unobserve() {} disconnect() {}};});
+      await page.goto('https://ishtaa.test/');
+      await page.waitForTimeout(2200);
+      assert.equal(await page.locator('.reveal').first().evaluate(e => getComputedStyle(e).opacity), '1', failure);
+      console.log('PASS reveal fallback', failure);
+      cases++;
+      await ctx.close();
+    }
+    console.log(`${cases} browser scenarios passed`);
+  } finally { await browser.close(); }
+})().catch(error => {console.error(error); process.exitCode = 1;});

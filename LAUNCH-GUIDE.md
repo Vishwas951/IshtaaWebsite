@@ -34,6 +34,9 @@ script.js?v=YYYYMMDD
 ```
 
 Browsers cache both aggressively. Skip this and visitors keep the old file.
+For a second change on the same day, add a revision suffix (e.g. `20260916-1`).
+Only bump the assets that changed. The homepage's `reveal-init.js` is a separate
+head script with the same cache-version requirement when its content changes.
 
 ### Deploy
 
@@ -55,6 +58,14 @@ python3 -B -m unittest discover -s tests -v
 
 These checks use Git's ignore-pattern matcher to verify that required assets
 are permitted and private/unexpected files remain excluded. They do not deploy.
+
+Optional interaction checks are in `tests/browser-smoke.cjs`. With Playwright
+already available outside this project, set `PLAYWRIGHT_MODULE` to that module
+and `CHROME_BIN` to a Chrome executable, then run `node tests/browser-smoke.cjs`.
+No project dependency or install is needed. These tests serve local files through
+browser request interception with the real CSP, stub third-party requests, and
+exercise four languages at phone and desktop sizes plus reveal failure modes.
+They do not test real Google services or replace an iPhone/Safari check.
 
 ### After deploying
 

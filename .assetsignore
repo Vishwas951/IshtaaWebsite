@@ -19,6 +19,7 @@
 !/_headers
 !/styles.min.css
 !/script.js
+!/reveal-init.js
 !/ga.js
 !/brand-mark.svg
 !/wordmark.svg

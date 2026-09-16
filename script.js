@@ -187,6 +187,7 @@ if (vegToggle && nonvegToggle) {
     query = item.name.toLowerCase();
     applyMenuFilters();
     hideSuggestions();
+    menuSearch.focus({ preventScroll: true });
     item.el.scrollIntoView({ block: "center" });
   }
 
@@ -216,8 +217,10 @@ if (vegToggle && nonvegToggle) {
         p.textContent = it.price;
         b.appendChild(p);
       }
-      // mousedown fires before the input's blur, so the pick always lands
-      b.addEventListener("mousedown", (ev) => { ev.preventDefault(); pickSuggestion(it); });
+      // Retain input focus for a pointer pick, but activate through click so
+      // touch, Enter/Space and assistive-technology activation also work.
+      b.addEventListener("mousedown", (ev) => ev.preventDefault());
+      b.addEventListener("click", () => pickSuggestion(it));
       suggestBox.appendChild(b);
     });
     suggestBox.hidden = false;
@@ -235,14 +238,29 @@ if (vegToggle && nonvegToggle) {
     if (!btns.length || suggestBox.hidden) return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      activeIdx = (activeIdx + (e.key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length;
+      activeIdx = activeIdx < 0
+        ? (e.key === "ArrowDown" ? 0 : btns.length - 1)
+        : (activeIdx + (e.key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length;
       btns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
     } else if (e.key === "Enter" && activeIdx >= 0) {
       e.preventDefault();
-      btns[activeIdx].dispatchEvent(new MouseEvent("mousedown"));
+      btns[activeIdx].click();
     }
   });
-  menuSearch?.addEventListener("blur", () => setTimeout(hideSuggestions, 150));
+  const searchWrap = menuSearch?.closest(".menu-search-wrap");
+  searchWrap?.addEventListener("focusout", (e) => {
+    if (!searchWrap.contains(e.relatedTarget)) hideSuggestions();
+  });
+  searchWrap?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && suggestBox && !suggestBox.hidden) {
+      hideSuggestions();
+      menuSearch.focus();
+      e.stopPropagation();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (searchWrap && !searchWrap.contains(e.target)) hideSuggestions();
+  });
 
   document.getElementById("searchClear")?.addEventListener("click", () => {
     menuSearch.value = "";
@@ -259,6 +277,7 @@ if (vegToggle && nonvegToggle) {
 const tray = document.getElementById("tray");
 if (tray) {
   const cart = new Map(); // name -> { price, qty }
+  let lastAddTrigger = null;
 
   const fmt = (n) => "RM " + n.toFixed(2);
   const els = {
@@ -276,6 +295,8 @@ if (tray) {
   };
 
   function render() {
+    const focusWasInTray = tray.contains(document.activeElement);
+    const removeIndex = [...els.items.querySelectorAll("[data-remove]")].indexOf(document.activeElement);
     let count = 0, subtotal = 0;
     els.items.innerHTML = "";
     for (const [name, { price, qty }] of cart) {
@@ -317,6 +338,16 @@ if (tray) {
       s.dataset.qty = q;
       s.querySelector(".qty").textContent = q;
     });
+    // Rebuilding rows removes their focused buttons. Emptying the tray also
+    // hides every control in it, so return the keyboard to a visible control.
+    if (focusWasInTray && count === 0) {
+      const returnTo = lastAddTrigger?.isConnected && lastAddTrigger.getClientRects().length
+        ? lastAddTrigger : menuSearch;
+      returnTo?.focus();
+    } else if (removeIndex >= 0) {
+      const buttons = els.items.querySelectorAll("[data-remove]");
+      (buttons[Math.min(removeIndex, buttons.length - 1)] || els.bar).focus();
+    }
   }
 
   function add(name, price, delta) {
@@ -330,11 +361,12 @@ if (tray) {
     const stepBtn = e.target.closest(".stepper button");
     if (stepBtn) {
       const s = stepBtn.closest(".stepper");
+      if (stepBtn.classList.contains("plus")) lastAddTrigger = stepBtn;
       add(s.dataset.item, parseFloat(s.dataset.price), stepBtn.classList.contains("plus") ? 1 : -1);
       return;
     }
     const mini = e.target.closest(".mini-add");
-    if (mini) { add(mini.dataset.item, parseFloat(mini.dataset.price), 1); return; }
+    if (mini) { lastAddTrigger = mini; add(mini.dataset.item, parseFloat(mini.dataset.price), 1); return; }
     const rm = e.target.closest("[data-remove]");
     if (rm) { const n = rm.dataset.remove; const cur = cart.get(n); if (cur) { cart.delete(n); render(); } }
   });
@@ -350,7 +382,7 @@ if (tray) {
 }
 
 // ---------------------------------------------------------------------
-// Homepage "We recommend" cards: pick 3 of the 8 pre-rendered cards by
+// Homepage "We recommend" cards: pick 3 of the 6 pre-rendered cards by
 // time of day. To integrate the POS API later, replace pickRecIds() with
 // a fetch that returns an array of data-rec ids (same contract).
 // ---------------------------------------------------------------------
