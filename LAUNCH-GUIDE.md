@@ -69,10 +69,23 @@ python3 -B -m unittest discover -s tests -v
 These checks use Git's ignore-pattern matcher to verify that required assets
 are permitted and private/unexpected files remain excluded. They do not deploy.
 
-Optional interaction checks are in `tests/browser-smoke.cjs`. With Playwright
-already available outside this project, set `PLAYWRIGHT_MODULE` to that module
-and `CHROME_BIN` to a Chrome executable, then run `node tests/browser-smoke.cjs`.
-No project dependency or install is needed. These tests serve local files through
+Optional interaction checks are in `tests/browser-smoke.cjs`. Playwright is
+installed **globally, outside this project**, so the repository stays free of
+`package.json` and `node_modules`. One time per machine:
+
+```
+npm install -g playwright
+playwright install chromium
+```
+
+Then from the repository root:
+
+```
+PLAYWRIGHT_MODULE="$(npm root -g)/playwright" node tests/browser-smoke.cjs
+```
+
+Expect `20 browser scenarios passed`. `CHROME_BIN` is only needed to point at
+your own Chrome instead of Playwright's bundled Chromium. These tests serve local files through
 browser request interception with the real CSP, stub third-party requests, and
 exercise four languages at phone and desktop sizes plus reveal failure modes.
 They do not test real Google services or replace an iPhone/Safari check.
