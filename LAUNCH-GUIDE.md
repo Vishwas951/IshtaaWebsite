@@ -41,10 +41,20 @@ Browsers cache both aggressively. Skip this and visitors keep the old file.
 npx wrangler deploy
 ```
 
-Cloudflare uploads everything in the repository root **except** what is listed
-in `.assetsignore`. That is a denylist, so **any new file you add is public by
-default** — check `.assetsignore` when you add anything that is not meant for
-visitors.
+`.assetsignore` now **blocks every file by default** and explicitly permits
+only the site's pages, browser assets, crawler files and edge configuration.
+New visitor-facing files, including photos, need an exact `!/<path>` entry.
+Private documents, source files and tests must never be added to that list.
+Keep `_headers` included: Cloudflare consumes it as configuration, not a page.
+
+Before publishing, run the dependency-free release checks as well as the build:
+
+```
+python3 -B -m unittest discover -s tests -v
+```
+
+These checks use Git's ignore-pattern matcher to verify that required assets
+are permitted and private/unexpected files remain excluded. They do not deploy.
 
 ### After deploying
 

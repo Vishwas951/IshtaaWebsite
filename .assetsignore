@@ -1,23 +1,82 @@
-# Repo-only files — not uploaded as public site assets (wrangler deploy)
-build-i18n.py
-*.md
-styles.css
-wrangler.jsonc
-.gitignore
-www.ishtaa.my-audit/
+# Deny by default. New files require an explicit publication decision.
+# Cloudflare consumes this file using gitignore syntax.
+*
 
-__pycache__/
-**/__pycache__/**
-*.pyc
+# Pages
+!/index.html
+!/menu.html
+!/zh/
+!/zh/index.html
+!/zh/menu.html
+!/ja/
+!/ja/index.html
+!/ja/menu.html
+!/ko/
+!/ko/index.html
+!/ko/menu.html
 
-# Never deploy VCS internals or secrets (Cloudflare-recommended)
-.git
-**/.git
-**/.git/**
-.env
-.env*
-.dev.vars
-.dev.vars*
-**/*.pem
-**/*.key
-docs/
+# Browser assets and edge configuration
+!/_headers
+!/styles.min.css
+!/script.js
+!/ga.js
+!/brand-mark.svg
+!/wordmark.svg
+!/wave-gold.svg
+!/wave-navy.svg
+!/apple-maps-icon.svg
+!/google-maps-icon.svg
+!/waze-icon.svg
+!/facebook-icon.svg
+!/instagram-icon.svg
+!/og-image.png
+
+# Directly fetched by crawlers
+!/robots.txt
+!/llms.txt
+!/sitemap.xml
+
+# Approved menu photos (not arbitrary files under photos/)
+!/photos/
+!/photos/banana-leaf-ghee-rice.webp
+!/photos/banana-leaf-steamed-white-rice.webp
+!/photos/chicken-65.webp
+!/photos/chicken-curry.webp
+!/photos/chicken-sambal.webp
+!/photos/chicken-varuval.webp
+!/photos/classic-nasi-lemak.webp
+!/photos/deep-fried-snake-gourd.webp
+!/photos/egg-bhurji.webp
+!/photos/fish-curry.webp
+!/photos/fish-head-curry.webp
+!/photos/fish-sambal.webp
+!/photos/fried-chicken.webp
+!/photos/fried-fish.webp
+!/photos/green-chicken-masala.webp
+!/photos/kesari.webp
+!/photos/masala-omelette.webp
+!/photos/mutton-dhalca.webp
+!/photos/mutton-masala.webp
+!/photos/mutton-varuval.webp
+!/photos/nasi-lemak-chicken-rendang.webp
+!/photos/nasi-lemak-chicken-sambal.webp
+!/photos/nasi-lemak-fried-chicken.webp
+!/photos/nasi-lemak-fried-prawns.webp
+!/photos/nasi-lemak-mutton-masala.webp
+!/photos/nasi-lemak-mutton-varuval.webp
+!/photos/nasi-lemak-prawn-sambal.webp
+!/photos/palak-pappu.webp
+!/photos/paneer-masala.webp
+!/photos/payasam.webp
+!/photos/plain-butter-cake.webp
+!/photos/plain-omelette.webp
+!/photos/polichattu-fish.webp
+!/photos/prawn-sambal.webp
+!/photos/prawn-sothy.webp
+!/photos/rasam.webp
+!/photos/sothy.webp
+!/photos/sotong-sambal.webp
+!/photos/tawa-fried-prawns.webp
+!/photos/tawa-fried-sotong.webp
+!/photos/tofu-sambal.webp
+!/photos/tomato-pappu.webp

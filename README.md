@@ -13,7 +13,8 @@ Static site: plain HTML, CSS and vanilla JavaScript, deployed to Cloudflare Work
 | `styles.css` | Design system (brand navy `#212c62`, gold, liquid glass) |
 | `script.js` | Estimator, filters, search suggestions, a11y helpers |
 | `brand-mark.svg` / `wordmark.svg` | Official logo assets |
-| `.htaccess` / `_headers` | Security headers (Apache / Cloudflare Pages) |
+| `_headers` | Security headers (Cloudflare Workers static assets) |
+| `.assetsignore` | Default-deny publication rules; explicitly approved assets only |
 | `LAUNCH-GUIDE.md` | Deployment + SEO launch checklist |
 
 © Ishtaa Sdn. Bhd. All rights reserved. Not open source.
