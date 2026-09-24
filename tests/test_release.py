@@ -63,6 +63,10 @@ class PublicationTests(unittest.TestCase):
         for url in re.findall(r'url\([\'"]?([^\)\'"\s]+)', (ROOT / "styles.css").read_text()):
             if not url.startswith(("data:", "https:")):
                 required.add(url)
+        # script.js derives each photo's sharper zoom version, so the HTML never
+        # names it; require it here or a missing one would fail silently.
+        required |= {"photos/zoom/" + p.split("/", 1)[1] for p in list(required)
+                     if p.startswith("photos/") and not p.startswith("photos/zoom/")}
         for path in required:
             self.assertTrue((ROOT / path).is_file(), path)
         self.assertEqual(self.ignored(required), set())

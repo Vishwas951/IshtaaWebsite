@@ -768,10 +768,19 @@ document.addEventListener("keydown", (e) => {
   let opener = null;
   function open(img) {
     opener = img;
-    big.src = img.currentSrc || img.src;
+    const small = img.currentSrc || img.src;
+    big.src = small;                          // already cached, so it shows instantly
     big.alt = img.alt;
     dlg.setAttribute("aria-label", img.alt);
     dlg.showModal();
+    // Then swap in the sharper photos/zoom/ version. If it is missing the card
+    // photo simply stays; the guard stops a slow load replacing a later photo.
+    const sharp = small.replace("/photos/", "/photos/zoom/");
+    if (sharp !== small) {
+      const hi = new Image();
+      hi.onload = () => { if (dlg.open && opener === img) big.src = sharp; };
+      hi.src = sharp;
+    }
   }
   dlg.addEventListener("click", () => dlg.close());   // anywhere, photo included
   dlg.addEventListener("close", () => opener && opener.focus({ preventScroll: true }));
