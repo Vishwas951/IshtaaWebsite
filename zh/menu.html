@@ -59,8 +59,8 @@
         "@type": "MenuSection", "name": "单点米饭",
         "description": "单点米饭，可搭配菜单上任何咖喱。",
         "hasMenuItem": [
-          { "@type": "MenuItem", "name": "草本粳米白饭", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "巴斯马蒂酥油饭", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "MYR" } }
+          { "@type": "MenuItem", "name": "草本粳米白饭", "image": "https://www.ishtaa.my/photos/herbal-ponni-white-rice.webp", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "巴斯马蒂酥油饭", "image": "https://www.ishtaa.my/photos/basmati-ghee-rice.webp", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "MYR" } }
         ]
       },
       {
@@ -140,11 +140,11 @@
           { "@type": "MenuItem", "name": "Milo", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "芒果拉西", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "鲜果汁", "description": "Orange or Carrot", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "粉红番石榴苏打", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "粉红番石榴苏打", "image": "https://www.ishtaa.my/photos/pink-guava-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "黑加仑苏打", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "混合莓果苏打", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "香橙苏打", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "芒果苏打", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } }
+          { "@type": "MenuItem", "name": "芒果苏打", "image": "https://www.ishtaa.my/photos/mango-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } }
         ]
       }
     ]
@@ -249,13 +249,13 @@
         <p class="sec-desc">单点米饭，可搭配菜单上任何咖喱。</p>
         <div class="menu-grid">
           <article data-en="herbal ponni white rice rm 5.00 ponni rice steamed with gentle herbs. light and fragrant, made to soak up curry. − 0 +" class="dish glass glass-hover">
-            <div class="dish-photo dish-photo--pending"><img src="/brand-mark.svg" alt="" width="40" height="43"></div>
+            <img class="dish-photo" src="/photos/herbal-ponni-white-rice.webp" alt="草本粳米白饭" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>草本粳米白饭</h3><span class="price">RM 5.00</span></div>
             <p class="desc">以温和香草蒸制的粳米饭，清香松软，最适合吸收咖喱汤汁。</p>
             <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="草本粳米白饭" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
           <article data-en="basmati ghee rice rm 10.00 long-grain basmati tossed in ghee with whole spices and golden fried onion. − 0 +" class="dish glass glass-hover">
-            <div class="dish-photo dish-photo--pending"><img src="/brand-mark.svg" alt="" width="40" height="43"></div>
+            <img class="dish-photo" src="/photos/basmati-ghee-rice.webp" alt="巴斯马蒂酥油饭" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>巴斯马蒂酥油饭</h3><span class="price">RM 10.00</span></div>
             <p class="desc">长粒巴斯马蒂米以酥油翻炒，加入整粒香料与金黄炸洋葱。</p>
             <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="巴斯马蒂酥油饭" data-price="10"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
@@ -596,7 +596,7 @@
           <p class="sub-desc">冰镇供应。</p>
           <div class="menu-grid">
             <article data-en="pink guava soda rm 12.00 − 0 +" class="dish glass glass-hover">
-              <div class="dish-photo dish-photo--pending"><img src="/brand-mark.svg" alt="" width="40" height="43"></div>
+              <img class="dish-photo" src="/photos/pink-guava-soda.webp" alt="粉红番石榴苏打" width="640" height="480" loading="lazy" decoding="async">
               <div class="top"><h3>粉红番石榴苏打</h3><span class="price">RM 12.00</span></div>
               <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="粉红番石榴苏打" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
             </article>
@@ -616,7 +616,7 @@
               <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="香橙苏打" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
             </article>
             <article data-en="mango soda rm 12.00 − 0 +" class="dish glass glass-hover">
-              <div class="dish-photo dish-photo--pending"><img src="/brand-mark.svg" alt="" width="40" height="43"></div>
+              <img class="dish-photo" src="/photos/mango-soda.webp" alt="芒果苏打" width="640" height="480" loading="lazy" decoding="async">
               <div class="top"><h3>芒果苏打</h3><span class="price">RM 12.00</span></div>
               <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="芒果苏打" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
             </article>
