@@ -105,7 +105,8 @@ class ContentContractTests(unittest.TestCase):
             body = sections[name]
             actual = len(re.findall(r'<article class="dish\b', body))
             if name == "beverages":
-                actual = len(re.findall(r'<tr><td>', body))
+                # table rows plus the Sodas sub-group's cards
+                actual += len(re.findall(r'<tr><td>', body))
             self.assertEqual(actual, int(count), name)
 
     def test_script_and_css_versions_match_across_pages(self):

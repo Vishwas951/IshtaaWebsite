@@ -16,10 +16,10 @@ const TAX_CONFIG = {
 // UI strings per language (page language comes from <html lang>)
 // ---------------------------------------------------------------------
 const L10N = {
-  "zh-CN": { item: "项", items: "项", view: "查看账单 ▴", hide: "收起 ▾", add: "添加", remove: "移除" },
-  "ja":    { item: "品", items: "品", view: "会計を見る ▴", hide: "閉じる ▾", add: "追加", remove: "削除" },
-  "ko":    { item: "개", items: "개", view: "예상 금액 보기 ▴", hide: "접기 ▾", add: "추가", remove: "삭제" },
-}[document.documentElement.lang] || { item: "item", items: "items", view: "View estimate ▴", hide: "Hide ▾", add: "Add", remove: "Remove" };
+  "zh-CN": { item: "项", items: "项", view: "查看账单 ▴", hide: "收起 ▾", add: "添加", remove: "移除", zoom: "查看大图", close: "关闭图片" },
+  "ja":    { item: "品", items: "品", view: "会計を見る ▴", hide: "閉じる ▾", add: "追加", remove: "削除", zoom: "写真を拡大", close: "写真を閉じる" },
+  "ko":    { item: "개", items: "개", view: "예상 금액 보기 ▴", hide: "접기 ▾", add: "추가", remove: "삭제", zoom: "사진 크게 보기", close: "사진 닫기" },
+}[document.documentElement.lang] || { item: "item", items: "items", view: "View estimate ▴", hide: "Hide ▾", add: "Add", remove: "Remove", zoom: "View photo", close: "Close photo" };
 
 // ---------------------------------------------------------------------
 // Language switcher dropdown
@@ -125,6 +125,11 @@ if (vegToggle && nonvegToggle) {
     document.querySelectorAll(".bev-wrap").forEach((w) => {
       const any = [...w.querySelectorAll("tbody tr")].some((tr) => tr.style.display !== "none");
       w.style.display = any ? "" : "none";
+    });
+    // Hide sub-groups (Sodas) whose cards are all filtered out
+    document.querySelectorAll(".sub-group").forEach((g) => {
+      const any = [...g.querySelectorAll(".dish")].some((d) => d.style.display !== "none");
+      g.style.display = any ? "" : "none";
     });
     // Hide sections left with nothing visible
     document.querySelectorAll(".menu-section").forEach((sec) => {
@@ -742,3 +747,41 @@ document.addEventListener("keydown", (e) => {
   close(byId("langMenu"), byId("langBtn"), "hidden") ||
   close(byId("fabPanel"), byId("fabBtn"), "class");
 });
+
+// ---------------------------------------------------------------------
+// Photo zoom: tap a dish photo to see it alone over a blurred page.
+// Native <dialog>: Escape, focus containment and ::backdrop come free.
+// ---------------------------------------------------------------------
+(function () {
+  const photos = document.querySelectorAll(".dish img.dish-photo, .fav-card img.dish-photo");
+  if (!photos.length || typeof HTMLDialogElement !== "function") return;
+  const dlg = document.createElement("dialog");
+  dlg.className = "photo-zoom";
+  const big = document.createElement("img");
+  const shut = document.createElement("button");
+  shut.type = "button";
+  shut.className = "photo-zoom-close";
+  shut.setAttribute("aria-label", L10N.close);
+  shut.textContent = "×";
+  dlg.append(big, shut);
+  document.body.append(dlg);
+  let opener = null;
+  function open(img) {
+    opener = img;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    dlg.setAttribute("aria-label", img.alt);
+    dlg.showModal();
+  }
+  dlg.addEventListener("click", () => dlg.close());   // anywhere, photo included
+  dlg.addEventListener("close", () => opener && opener.focus({ preventScroll: true }));
+  photos.forEach((img) => {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `${L10N.zoom}: ${img.alt}`);
+    img.addEventListener("click", () => open(img));
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+    });
+  });
+})();

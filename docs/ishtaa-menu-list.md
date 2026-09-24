@@ -68,6 +68,11 @@
 
 ## Beverages
 
+- **Pink Guava Soda** — RM 12.00 · Veg
+- **Blackcurrant Soda** — RM 12.00 · Veg
+- **Mixed Berries Soda** — RM 12.00 · Veg
+- **Orange Soda** — RM 12.00 · Veg
+- **Mango Soda** — RM 12.00 · Veg
 - **Chai (Hot)** — RM 4.00 · Veg
 - **Chai (Iced)** — RM 6.00 · Veg
 - **Masala Chai (Hot)** — RM 5.00 · Veg
@@ -101,11 +106,6 @@
 - **Salt / Sweet Lassi (Iced)** — RM 10.00 · Veg
 - **Mango Lassi (Iced)** — RM 12.00 · Veg
 - **Fresh Juices (Orange · Carrot) (Iced)** — RM 12.00 · Veg
-- **Pink Guava Soda (Iced)** — RM 12.00 · Veg
-- **Blackcurrant Soda (Iced)** — RM 12.00 · Veg
-- **Mixed Berries Soda (Iced)** — RM 12.00 · Veg
-- **Orange Soda (Iced)** — RM 12.00 · Veg
-- **Mango Soda (Iced)** — RM 12.00 · Veg
 
 ## Copy-paste for Google Sheets (4 languages)
 
@@ -154,6 +154,11 @@
 "Desserts","Payasam","传统奶布丁（Payasam）","パヤサム","파야삼","","7.00","Veg","","","",""
 "Desserts","Kesari","粗麦甜点（Kesari）","ケサリ","케사리","","7.00","Veg","","","",""
 "Desserts","Plain Butter Cake","原味牛油蛋糕","プレーンバターケーキ","플레인 버터 케이크","","8.00","Veg","Yes","","",""
+"Beverages","Pink Guava Soda","粉红番石榴苏打","ピンクグアバソーダ","핑크 구아바 소다","","12.00","Veg","","","",""
+"Beverages","Blackcurrant Soda","黑加仑苏打","カシスソーダ","블랙커런트 소다","","12.00","Veg","","","",""
+"Beverages","Mixed Berries Soda","混合莓果苏打","ミックスベリーソーダ","믹스베리 소다","","12.00","Veg","","","",""
+"Beverages","Orange Soda","香橙苏打","オレンジソーダ","오렌지 소다","","12.00","Veg","","","",""
+"Beverages","Mango Soda","芒果苏打","マンゴーソーダ","망고 소다","","12.00","Veg","","","",""
 "Beverages","Chai (Hot)","奶茶","チャイ","차이 티","Hot","4.00","Veg","","","",""
 "Beverages","Chai (Iced)","奶茶","チャイ","차이 티","Iced","6.00","Veg","","","",""
 "Beverages","Masala Chai (Hot)","香料奶茶","マサラチャイ","마살라 차이","Hot","5.00","Veg","","","",""
@@ -187,9 +192,4 @@
 "Beverages","Salt / Sweet Lassi (Iced)","咸拉西 / 甜拉西","プレーンラッシー（塩味 / 甘味 選択可能）","플레인 라씨 (솔트 / 스위트 선택)","Iced","10.00","Veg","","","",""
 "Beverages","Mango Lassi (Iced)","芒果拉西","マンゴーラッシー","망고 라씨","Iced","12.00","Veg","","","",""
 "Beverages","Fresh Juices (Orange · Carrot) (Iced)","鲜果汁","フレッシュ生搾りジュース","생과일 주스","Iced","12.00","Veg","","","",""
-"Beverages","Pink Guava Soda (Iced)","粉红番石榴苏打","ピンクグアバソーダ","핑크 구아바 소다","Iced","12.00","Veg","","","",""
-"Beverages","Blackcurrant Soda (Iced)","黑加仑苏打","カシスソーダ","블랙커런트 소다","Iced","12.00","Veg","","","",""
-"Beverages","Mixed Berries Soda (Iced)","混合莓果苏打","ミックスベリーソーダ","믹스베리 소다","Iced","12.00","Veg","","","",""
-"Beverages","Orange Soda (Iced)","香橙苏打","オレンジソーダ","오렌지 소다","Iced","12.00","Veg","","","",""
-"Beverages","Mango Soda (Iced)","芒果苏打","マンゴーソーダ","망고 소다","Iced","12.00","Veg","","","",""
 ```
