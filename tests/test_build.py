@@ -1,5 +1,6 @@
 """Build regression tests use disposable copies, never the user's working tree."""
 from datetime import date
+import re
 from pathlib import Path
 import os
 import shutil
@@ -58,7 +59,7 @@ class BuildTests(unittest.TestCase):
         result = self.run_build()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.snapshot(), before)
-        self.assertIn("44 dishes, 51 schema offers, 6 homepage cards", result.stdout)
+        self.assertIn("43 dishes, 50 schema offers, 6 homepage cards", result.stdout)
 
     def test_staged_and_unstaged_source_dates(self):
         env = dict(os.environ, GIT_AUTHOR_DATE="2020-01-02T12:00:00+00:00",
@@ -94,7 +95,11 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(self.snapshot(), before)
 
     def test_missing_visible_price_is_rejected(self):
-        self.change("menu.html", '<span class="price">RM 48.00</span>', '')
+        # Take whichever price comes first rather than naming a dish: the old
+        # fixture was Fish Head Curry, which broke this test when it left the menu.
+        menu = (self.cwd / "menu.html").read_text(encoding="utf-8")
+        first = re.search(r'<span class="price">RM [\d.]+</span>', menu).group(0)
+        self.change("menu.html", first, '')
         result = self.run_build()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("price check failed", result.stderr)

@@ -23,16 +23,15 @@
 - **Mutton Varuval** — RM 21.90 · Non-Veg
 - **Mutton Masala** — RM 21.90 · Non-Veg
 - **Mutton Dhalca** ⭐ — RM 21.90 · Non-Veg
-- **Tawa Fried Prawns** — RM 21.90 · Non-Veg
-- **Prawn Sambal** ⭐ — RM 21.90 · Non-Veg
-- **Prawn Sothy** ⭐ — RM 21.90 · Non-Veg
+- **Tawa Fried Prawns** — RM 23.90 · Non-Veg
+- **Prawn Sambal** ⭐ — RM 23.90 · Non-Veg
+- **Prawn Sothy** ⭐ — RM 23.90 · Non-Veg
 - **Tawa Fried Sotong** — RM 21.90 · Non-Veg
 - **Sotong Sambal** — RM 21.90 · Non-Veg
 - **Fried Fish** — RM 21.90 · Non-Veg
 - **Fish Sambal** — RM 19.90 · Non-Veg
 - **Fish Curry** ⭐ — RM 21.90 · Non-Veg
 - **Polichattu Fish** — RM 39.90 · Non-Veg · Available soon
-- **Fish Head Curry** — RM 48.00 · Non-Veg · Available soon
 
 ## Eggs
 
@@ -125,16 +124,15 @@
 "Non-Vegetarian Ala Carte","Mutton Varuval","羊肉瓦鲁瓦尔","マトンヴァルヴァル","양고기 바루발","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Mutton Masala","羊肉玛萨拉","マトンマサラ","양고기 마살라","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Mutton Dhalca","扁豆炖羊肉","マトンダルチャ","머튼 달차","","21.90","Non-Veg","Yes","","",""
-"Non-Vegetarian Ala Carte","Tawa Fried Prawns","铁板香煎虾","エビのタワフライ","새우 타와 프라이","","21.90","Non-Veg","","","",""
-"Non-Vegetarian Ala Carte","Prawn Sambal","叁巴虾","エビのサンバル炒め","새우 삼발 볶음","","21.90","Non-Veg","Yes","","",""
-"Non-Vegetarian Ala Carte","Prawn Sothy","索提奶汁虾","エビのソティ","새우 소디","","21.90","Non-Veg","Yes","","",""
+"Non-Vegetarian Ala Carte","Tawa Fried Prawns","铁板香煎虾","エビのタワフライ","새우 타와 프라이","","23.90","Non-Veg","","","",""
+"Non-Vegetarian Ala Carte","Prawn Sambal","叁巴虾","エビのサンバル炒め","새우 삼발 볶음","","23.90","Non-Veg","Yes","","",""
+"Non-Vegetarian Ala Carte","Prawn Sothy","索提奶汁虾","エビのソティ","새우 소디","","23.90","Non-Veg","Yes","","",""
 "Non-Vegetarian Ala Carte","Tawa Fried Sotong","铁板香煎鱿鱼","イカのタワフライ","오징어 타와 프라이","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Sotong Sambal","叁巴鱿鱼","イカのサンバル","오징어 삼발","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fried Fish","酥炸马鲛鱼","フライドフィッシュ","생선 튀김","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fish Sambal","叁巴马鲛鱼","魚のサンバル","생선 삼발","","19.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fish Curry","咖喱马鲛鱼","フィッシュカレー","생선 커리","","21.90","Non-Veg","Yes","","",""
 "Non-Vegetarian Ala Carte","Polichattu Fish","喀拉拉香蕉叶烤鱼","ポリチャットゥフィッシュ","폴리차투 피시","","39.90","Non-Veg","","","","Available soon"
-"Non-Vegetarian Ala Carte","Fish Head Curry","咖喱鱼头","フィッシュヘッドカレー（高級魚の頭のカレー大皿）","피쉬 헤드 커리 (생선 머리 커리)","","48.00","Non-Veg","","","","Available soon"
 "Eggs","Egg Bhurji","印度炒蛋","エッグブルジ","에그 부르지","","10.00","Non-Veg","","","",""
 "Eggs","Masala Omelette","香料煎蛋卷","マサラオムレツ","마살라 오믈렛","","5.00","Non-Veg","","","",""
 "Eggs","Plain Omelette","原味煎蛋卷","プレーンオムレツ","플레인 오믈렛","","4.00","Non-Veg","","","",""
