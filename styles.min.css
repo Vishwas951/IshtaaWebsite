@@ -511,6 +511,18 @@ transition: color 0.2s, background 0.2s;
 .search-clear:hover { color: var(--navy); background: rgba(33, 44, 98, 0.07); }
 .search-clear svg { width: 17px; height: 17px; }
 .no-results { text-align: center; padding: 60px 24px 20px; color: var(--ink-dim); font-size: 1.05rem; }
+.no-results p { margin-bottom: 16px; }
+.clear-diet {
+min-height: 44px;
+max-width: 100%;
+padding: 10px 18px;
+border: 1px solid var(--navy);
+border-radius: var(--radius-pill);
+background: var(--navy);
+color: #fff;
+font: inherit;
+cursor: pointer;
+}
 .search-suggest {
 position: absolute;
 top: calc(100% + 10px);

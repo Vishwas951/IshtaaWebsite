@@ -35,7 +35,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.min.css?v=20260929-1">
+  <link rel="stylesheet" href="styles.min.css?v=20260929-2">
 
   <script type="application/ld+json">
   {
@@ -217,7 +217,12 @@
   </div>
 
   <main id="main">
-    <p class="no-results" id="noResults" hidden>Nothing on the menu matches that. Try another word, like &ldquo;chicken&rdquo; or &ldquo;rice&rdquo;.</p>
+    <div class="no-results" id="noResults" hidden>
+      <p id="noResultsGeneral">Nothing on the menu matches that. Try another word, like &ldquo;chicken&rdquo; or &ldquo;rice&rdquo;.</p>
+      <p id="noResultsVeg" hidden>No matches with &ldquo;Veg only&rdquo; selected. Clear the dietary filter to see matching dishes or drinks.</p>
+      <p id="noResultsNonveg" hidden>No matches with &ldquo;Non-Veg only&rdquo; selected. Clear the dietary filter to see matching dishes or drinks.</p>
+      <button class="clear-diet" id="clearDietFilter" type="button" hidden>Clear dietary filter</button>
+    </div>
     <!-- BANANA LEAF -->
     <section class="menu-section" id="banana-leaf">
       <div class="wrap">
@@ -705,6 +710,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20260929" defer></script>
+  <script src="script.js?v=20260929-1" defer></script>
 </body>
 </html>

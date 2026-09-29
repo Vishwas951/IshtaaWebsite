@@ -53,6 +53,29 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
       return;
     }
     const designCases = [
+      ['filtered-empty-search', async page => {
+        for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
+          await page.goto('https://ishtaa.test/' + prefix + 'menu');
+          const search = page.locator('#menuSearch');
+          await page.locator('#vegToggle').click();
+          await search.fill('chicken');
+          assert(await page.locator('#noResultsVeg').isVisible(), 'Name the active Veg filter');
+          await page.locator('#clearDietFilter').click();
+          assert.equal(await search.inputValue(), 'chicken');
+          assert.equal(await page.locator('#vegToggle').getAttribute('aria-pressed'), 'false');
+          assert(await page.locator('.dish:visible .nonveg-ind').count() > 0);
+          assert(await search.evaluate(e => e === document.activeElement), 'Do not leave focus on a now-hidden reset button');
+          await search.fill('chai');
+          await page.locator('#nonvegToggle').click();
+          assert(await page.locator('#noResultsNonveg').isVisible(), 'Non-Veg also hides vegetarian drinks');
+          await page.locator('#clearDietFilter').click();
+          assert(await page.locator('.bev-wrap:visible').count() > 0);
+          await page.locator('#vegToggle').click();
+          await search.fill('zzzz-no-dish');
+          assert(await page.locator('#noResultsGeneral').isVisible(), 'Do not blame the filter when no matching item exists');
+          assert.equal(await page.locator('#clearDietFilter').isVisible(), false);
+        }
+      }],
       ['empty-estimate', async page => {
         assert.equal(await page.locator('#tray').isVisible(), false, 'Empty estimate must not leave a visible strip');
         await page.locator('#trayBar').focus();

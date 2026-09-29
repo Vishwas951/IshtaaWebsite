@@ -138,6 +138,10 @@ T = {
  "aria-label=\"Search the menu\"": "aria-label=\"搜索菜单\"",
  "aria-label=\"Clear search\"": "aria-label=\"清除搜索\"",
  "Nothing on the menu matches that. Try another word, like &ldquo;chicken&rdquo; or &ldquo;rice&rdquo;.": "没有找到相关菜品——换个词试试，比如 chicken 或 rice。",
+ # New recovery copy: owner/native-language review pending.
+ "No matches with &ldquo;Veg only&rdquo; selected. Clear the dietary filter to see matching dishes or drinks.": "已选择“仅素食”，没有匹配结果。清除饮食筛选即可查看匹配的菜品或饮品。",
+ "No matches with &ldquo;Non-Veg only&rdquo; selected. Clear the dietary filter to see matching dishes or drinks.": "已选择“仅荤食”，没有匹配结果。清除饮食筛选即可查看匹配的菜品或饮品。",
+ "Clear dietary filter": "清除饮食筛选",
  "All prices in RM · Tap ADD on any dish to estimate your bill. Nothing is ordered or paid online.": "所有价格以马币（RM）计 · 点击菜品上的「加入」估算账单——本网站不提供在线点餐或付款。",
  "Veg only": "仅素食", "Non-Veg only": "仅荤食",
  "Traditional Banana Leaf": "传统香蕉叶饭",
@@ -386,6 +390,10 @@ T = {
  "aria-label=\"Search the menu\"": "aria-label=\"メニューを検索\"",
  "aria-label=\"Clear search\"": "aria-label=\"検索をクリア\"",
  "Nothing on the menu matches that. Try another word, like &ldquo;chicken&rdquo; or &ldquo;rice&rdquo;.": "検索結果が見つかりませんでした。「チキン」や「ライス」など、別のキーワードで検索してみてください。",
+ # New recovery copy: owner/native-language review pending.
+ "No matches with &ldquo;Veg only&rdquo; selected. Clear the dietary filter to see matching dishes or drinks.": "「ベジのみ」が選択されているため、該当するメニューがありません。食事フィルターを解除すると、検索に一致する料理や飲み物が表示されます。",
+ "No matches with &ldquo;Non-Veg only&rdquo; selected. Clear the dietary filter to see matching dishes or drinks.": "「ノンベジのみ」が選択されているため、該当するメニューがありません。食事フィルターを解除すると、検索に一致する料理や飲み物が表示されます。",
+ "Clear dietary filter": "食事フィルターを解除",
  "All prices in RM · Tap ADD on any dish to estimate your bill. Nothing is ordered or paid online.": "価格はすべてRM表示 · 各料理の「追加」をタップすると会計の目安を計算できます——オンラインでの注文・決済には対応しておりません。",
  "Veg only": "ベジのみ", "Non-Veg only": "ノンベジのみ",
  "Traditional Banana Leaf": "伝統のバナナリーフライス",
@@ -637,6 +645,10 @@ T = {
  "aria-label=\"Search the menu\"": "aria-label=\"메뉴 검색\"",
  "aria-label=\"Clear search\"": "aria-label=\"검색 지우기\"",
  "Nothing on the menu matches that. Try another word, like &ldquo;chicken&rdquo; or &ldquo;rice&rdquo;.": "일치하는 메뉴가 없습니다 — chicken, rice 같은 다른 단어로 검색해보세요.",
+ # New recovery copy: owner/native-language review pending.
+ "No matches with &ldquo;Veg only&rdquo; selected. Clear the dietary filter to see matching dishes or drinks.": "'채식만'이 선택되어 일치하는 메뉴가 없습니다. 식단 필터를 해제하면 검색어에 맞는 음식이나 음료를 볼 수 있습니다.",
+ "No matches with &ldquo;Non-Veg only&rdquo; selected. Clear the dietary filter to see matching dishes or drinks.": "'육류·해산물만'이 선택되어 일치하는 메뉴가 없습니다. 식단 필터를 해제하면 검색어에 맞는 음식이나 음료를 볼 수 있습니다.",
+ "Clear dietary filter": "식단 필터 해제",
  "All prices in RM · Tap ADD on any dish to estimate your bill. Nothing is ordered or paid online.": "모든 가격은 RM 기준 · 메뉴의 '담기'를 눌러 예상 금액을 계산해보세요 — 온라인 주문·결제는 없습니다.",
  "Veg only": "채식만", "Non-Veg only": "육류·해산물만",
  "Traditional Banana Leaf": "전통 바나나 리프 라이스",

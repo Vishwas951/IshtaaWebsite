@@ -35,7 +35,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/styles.min.css?v=20260929-1">
+  <link rel="stylesheet" href="/styles.min.css?v=20260929-2">
 
   <script type="application/ld+json">
   {
@@ -217,7 +217,12 @@
   </div>
 
   <main id="main">
-    <p class="no-results" id="noResults" hidden>没有找到相关菜品——换个词试试，比如 chicken 或 rice。</p>
+    <div class="no-results" id="noResults" hidden>
+      <p id="noResultsGeneral">没有找到相关菜品——换个词试试，比如 chicken 或 rice。</p>
+      <p id="noResultsVeg" hidden>已选择“仅素食”，没有匹配结果。清除饮食筛选即可查看匹配的菜品或饮品。</p>
+      <p id="noResultsNonveg" hidden>已选择“仅荤食”，没有匹配结果。清除饮食筛选即可查看匹配的菜品或饮品。</p>
+      <button class="clear-diet" id="clearDietFilter" type="button" hidden>清除饮食筛选</button>
+    </div>
     <!-- BANANA LEAF -->
     <section class="menu-section" id="banana-leaf">
       <div class="wrap">
@@ -705,6 +710,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20260929" defer></script>
+  <script src="/script.js?v=20260929-1" defer></script>
 </body>
 </html>

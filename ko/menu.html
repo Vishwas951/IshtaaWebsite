@@ -35,7 +35,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/styles.min.css?v=20260929-1">
+  <link rel="stylesheet" href="/styles.min.css?v=20260929-2">
 
   <script type="application/ld+json">
   {
@@ -217,7 +217,12 @@
   </div>
 
   <main id="main">
-    <p class="no-results" id="noResults" hidden>일치하는 메뉴가 없습니다 — chicken, rice 같은 다른 단어로 검색해보세요.</p>
+    <div class="no-results" id="noResults" hidden>
+      <p id="noResultsGeneral">일치하는 메뉴가 없습니다 — chicken, rice 같은 다른 단어로 검색해보세요.</p>
+      <p id="noResultsVeg" hidden>'채식만'이 선택되어 일치하는 메뉴가 없습니다. 식단 필터를 해제하면 검색어에 맞는 음식이나 음료를 볼 수 있습니다.</p>
+      <p id="noResultsNonveg" hidden>'육류·해산물만'이 선택되어 일치하는 메뉴가 없습니다. 식단 필터를 해제하면 검색어에 맞는 음식이나 음료를 볼 수 있습니다.</p>
+      <button class="clear-diet" id="clearDietFilter" type="button" hidden>식단 필터 해제</button>
+    </div>
     <!-- BANANA LEAF -->
     <section class="menu-section" id="banana-leaf">
       <div class="wrap">
@@ -705,6 +710,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20260929" defer></script>
+  <script src="/script.js?v=20260929-1" defer></script>
 </body>
 </html>

@@ -110,16 +110,20 @@ if (vegToggle && nonvegToggle) {
   }
 
   function applyMenuFilters() {
+    let matchesWithoutDiet = 0;
     // Dish cards: diet from indicator, text from full card content
     document.querySelectorAll(".dish").forEach((card) => {
       const isVeg = !!card.querySelector(".veg-ind");
       const dietOk = !((mode === "veg" && !isVeg) || (mode === "nonveg" && isVeg));
       const textOk = !query || textMatches(card.textContent + " " + (card.dataset.en || ""));
+      if (textOk) matchesWithoutDiet++;
       card.style.display = dietOk && textOk ? "" : "none";
     });
     // Beverage rows (all vegetarian): match on drink name
     document.querySelectorAll(".bev-table tbody tr").forEach((tr) => {
-      const ok = mode !== "nonveg" && (!query || textMatches(tr.cells[0].textContent + " " + (tr.dataset.en || "")));
+      const textOk = !query || textMatches(tr.cells[0].textContent + " " + (tr.dataset.en || ""));
+      if (textOk) matchesWithoutDiet++;
+      const ok = mode !== "nonveg" && textOk;
       tr.style.display = ok ? "" : "none";
     });
     document.querySelectorAll(".bev-wrap").forEach((w) => {
@@ -145,6 +149,17 @@ if (vegToggle && nonvegToggle) {
     const anySection = [...document.querySelectorAll(".menu-section")].some((s) => s.style.display !== "none");
     const noRes = document.getElementById("noResults");
     if (noRes) noRes.hidden = anySection;
+    // Blame the dietary filter only when clearing it will actually help.
+    const dietHidesMatches = !anySection && !!mode && matchesWithoutDiet > 0;
+    [
+      ["noResultsGeneral", dietHidesMatches],
+      ["noResultsVeg", !dietHidesMatches || mode !== "veg"],
+      ["noResultsNonveg", !dietHidesMatches || mode !== "nonveg"],
+      ["clearDietFilter", !dietHidesMatches],
+    ].forEach(([id, hidden]) => {
+      const el = document.getElementById(id);
+      if (el) el.hidden = hidden; // Tolerate an older cached HTML page.
+    });
     // Reflect state on the switches
     vegToggle.classList.toggle("on", mode === "veg");
     nonvegToggle.classList.toggle("on", mode === "nonveg");
@@ -154,6 +169,12 @@ if (vegToggle && nonvegToggle) {
 
   vegToggle.addEventListener("click", () => { mode = mode === "veg" ? null : "veg"; applyMenuFilters(); refreshSuggestions(); });
   nonvegToggle.addEventListener("click", () => { mode = mode === "nonveg" ? null : "nonveg"; applyMenuFilters(); refreshSuggestions(); });
+  document.getElementById("clearDietFilter")?.addEventListener("click", () => {
+    mode = null;
+    applyMenuFilters();
+    refreshSuggestions();
+    menuSearch.focus();
+  });
 
   // Keep an open suggestion list honest when the dietary filter changes
   function refreshSuggestions() {
