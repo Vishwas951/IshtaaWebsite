@@ -4,7 +4,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const root = path.resolve(__dirname, '..');
+const root = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : path.resolve(__dirname, '..');
 const baseline = process.argv.includes('--baseline');
 const csp = fs.readFileSync(path.join(root, '_headers'), 'utf8').match(/Content-Security-Policy: (.*)/)[1];
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
@@ -52,6 +52,53 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
       await ctx.close();
       return;
     }
+    const designCases = [
+      ['empty-estimate', async page => {
+        assert.equal(await page.locator('#tray').isVisible(), false, 'Empty estimate must not leave a visible strip');
+        await page.locator('#trayBar').focus();
+        assert.equal(await page.locator('#trayBar').evaluate(e => e === document.activeElement), false, 'Empty estimate must not accept focus');
+      }],
+      ['estimate-keyboard', async page => {
+        await page.locator('.stepper .plus').first().click();
+        const bar = page.locator('#trayBar');
+        const assertFocusNotCovered = async () => {
+          const covered = await page.evaluate(() => {
+            const focused = document.activeElement;
+            const r = focused.getBoundingClientRect();
+            const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            return !!hit?.closest('#tray') && !focused.closest('#tray');
+          });
+          assert.equal(covered, false, 'Estimate covers the keyboard-focused control');
+        };
+        await bar.click();
+        await bar.press('Shift+Tab');
+        await assertFocusNotCovered();
+        if (await bar.getAttribute('aria-expanded') === 'true') await bar.click();
+        await bar.click();
+        await page.keyboard.press('Escape');
+        assert.equal(await bar.getAttribute('aria-expanded'), 'false', 'Escape must close the estimate');
+        assert(await bar.evaluate(e => e === document.activeElement), 'Escape must return focus to the disclosure');
+        for (const key of ['Tab', 'Shift+Tab']) {
+          await bar.click();
+          for (let i = 0; i < 12; i++) {
+            await page.keyboard.press(key);
+            await assertFocusNotCovered();
+          }
+          if (await bar.getAttribute('aria-expanded') === 'true') await bar.click();
+        }
+      }],
+    ];
+    for (const [name, run] of designCases) {
+      if (process.env.DESIGN_CASE && process.env.DESIGN_CASE !== name) continue;
+      const ctx = await context({width: 390, height: 844});
+      const page = await ctx.newPage();
+      await page.goto('https://ishtaa.test/menu');
+      await run(page);
+      console.log('PASS design', name);
+      cases++;
+      await ctx.close();
+    }
+    if (process.env.DESIGN_CASE) return;
     for (const viewport of [{width: 390, height: 844}, {width: 1280, height: 820}]) {
       const ctx = await context(viewport, {isMobile: viewport.width < 600, hasTouch: viewport.width < 600});
       for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {

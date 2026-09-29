@@ -280,6 +280,21 @@ if (vegToggle && nonvegToggle) {
 // Bill estimator
 // ---------------------------------------------------------------------
 const tray = document.getElementById("tray");
+// A disclosure, not a modal: leave the page available and collapse when
+// keyboard focus returns to it. Floating controls must not sit under it.
+function setEstimateOpen(open) {
+  if (!tray) return;
+  tray.classList.toggle("open", open);
+  document.getElementById("trayBar").setAttribute("aria-expanded", open);
+  document.getElementById("trayHint").textContent = open ? L10N.hide : L10N.view;
+  if (open && fabPanel) {
+    fabPanel.classList.remove("open");
+    fabBtn?.setAttribute("aria-expanded", "false");
+  }
+  [fabBtn, document.querySelector(".filter-bar")].forEach((el) => {
+    if (el) el.inert = open;
+  });
+}
 if (tray) {
   const cart = new Map(); // name -> { price, qty }
   let lastAddTrigger = null;
@@ -331,11 +346,10 @@ if (tray) {
     els.total.textContent = fmt(subtotal + svc + sst);
     els.summary.textContent = `${count} ${count === 1 ? L10N.item : L10N.items} · ${fmt(subtotal + svc + sst)}`;
     tray.classList.toggle("visible", count > 0);
+    tray.inert = count === 0;
     if (count === 0) {
       // Collapsing on empty must also reset the label and announced state
-      tray.classList.remove("open");
-      els.bar.setAttribute("aria-expanded", "false");
-      els.hint.textContent = L10N.view;
+      setEstimateOpen(false);
     }
     // sync steppers
     document.querySelectorAll(".stepper").forEach((s) => {
@@ -377,9 +391,10 @@ if (tray) {
   });
 
   els.bar.addEventListener("click", () => {
-    const open = tray.classList.toggle("open");
-    els.bar.setAttribute("aria-expanded", open);
-    els.hint.textContent = open ? L10N.hide : L10N.view;
+    setEstimateOpen(!tray.classList.contains("open"));
+  });
+  document.addEventListener("focusin", (e) => {
+    if (tray.classList.contains("open") && !tray.contains(e.target)) setEstimateOpen(false);
   });
   els.service.addEventListener("change", render);
   els.sst.addEventListener("change", render);
@@ -743,9 +758,13 @@ document.addEventListener("keydown", (e) => {
     return true;
   };
   const byId = (id) => document.getElementById(id);
-  close(byId("burgerPanel"), byId("navBurger"), "hidden") ||
-  close(byId("langMenu"), byId("langBtn"), "hidden") ||
-  close(byId("fabPanel"), byId("fabBtn"), "class");
+  const closed = close(byId("burgerPanel"), byId("navBurger"), "hidden") ||
+    close(byId("langMenu"), byId("langBtn"), "hidden") ||
+    close(byId("fabPanel"), byId("fabBtn"), "class");
+  if (!closed && tray?.classList.contains("open")) {
+    setEstimateOpen(false);
+    byId("trayBar").focus();
+  }
 });
 
 // ---------------------------------------------------------------------

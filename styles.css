@@ -954,6 +954,7 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
    Bill estimator tray
    -------------------------------------------------------------------------- */
 .tray {
+  visibility: hidden;
   position: fixed;
   left: 50%; bottom: 20px;
   transform: translateX(-50%) translateY(120%);
@@ -971,7 +972,8 @@ body:has(.tray.visible) .fab-panel { bottom: 168px; }
   max-height: calc(100vh - 108px);
   max-height: calc(100dvh - 108px - env(safe-area-inset-bottom, 0px));
 }
-.tray.visible { transform: translateX(-50%) translateY(0); }
+.tray.visible { visibility: visible; transform: translateX(-50%) translateY(0); }
+.fab[inert], .filter-bar[inert] { visibility: hidden; }
 .tray-bar {
   display: flex;
   justify-content: space-between;
