@@ -1105,7 +1105,23 @@ body.home-framed .hero { padding: 120px 0 70px; position: relative; z-index: 1; 
 /* --- Hero content on the grainient --- */
 body.home-framed .hero h1 { color: #fff; }
 body.home-framed .hero h1 .gold { color: #e6c072; }
-body.home-framed .hero p.lede { color: rgba(255, 255, 255, 0.88); }
+body.home-framed .hero p.lede {
+  color: rgba(255, 255, 255, 0.88);
+  position: relative;
+  isolation: isolate;
+}
+/* A local, soft-edged scrim protects every line without dimming the shader
+   or changing the text's layout. The centre stays dark even on bright frames. */
+body.home-framed .hero p.lede::before {
+  content: "";
+  position: absolute;
+  inset: -20px -18px;
+  z-index: -1;
+  border-radius: 20px;
+  background: rgba(19, 27, 63, 0.84);
+  filter: blur(12px);
+  pointer-events: none;
+}
 body.home-framed .hero .badge {
   background: rgba(19, 27, 63, 0.34);
   border: 1px solid rgba(255, 255, 255, 0.26);
@@ -1295,11 +1311,11 @@ body.home-framed .btn-glass {
     0 10px 30px rgba(10, 15, 40, 0.25);
 }
 body.home-framed .hero .badge.liquid-lens {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(19, 27, 63, 0.80);
   border: 1px solid rgba(255, 255, 255, 0.5);
 }
 body.home-framed .btn-glass.liquid-lens {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(19, 27, 63, 0.76);
   border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
