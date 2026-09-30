@@ -53,6 +53,38 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
       return;
     }
     const designCases = [
+      ['estimate-charges', async page => {
+        for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
+          await page.goto('https://ishtaa.test/' + prefix + 'menu');
+          assert.equal(await page.locator('#tService').isChecked(), false, 'No service charge by default');
+          assert.equal(await page.locator('#tSst').isChecked(), false, 'No SST by default');
+          assert.equal(await page.locator('#tTakeaway').isChecked(), false, 'Takeaway is optional');
+          const plus = page.locator('.stepper .plus').first();
+          const bar = page.locator('#trayBar');
+          await plus.click();
+          await bar.click();
+          assert.equal(await page.locator('#tTotal').textContent(), 'RM 12.90');
+          await page.locator('#tTakeaway').check();
+          assert.equal(await page.locator('#tTakeawayAmt').textContent(), 'RM 2.00');
+          assert.equal(await page.locator('#tTotal').textContent(), 'RM 14.90');
+          assert((await bar.textContent()).includes('RM 14.90'), 'Summary includes takeaway');
+          await bar.click();
+          await plus.click();
+          await bar.click();
+          assert.equal(await page.locator('#tTotal').textContent(), 'RM 27.80', 'Two dishes still incur just RM 2');
+          await page.locator('#tTakeaway').uncheck();
+          assert.equal(await page.locator('#tTotal').textContent(), 'RM 25.80');
+          await page.locator('#tService').check();
+          await page.locator('#tSst').check();
+          assert.equal(await page.locator('#tTotal').textContent(), 'RM 30.08', 'Existing optional charge calculation is unchanged');
+          await page.locator('#tTakeaway').check();
+          assert.equal(await page.locator('#tTotal').textContent(), 'RM 32.08', 'Takeaway remains a flat RM 2 addition');
+          await page.locator('#tClear').click();
+          assert.equal(await page.locator('#tTakeawayAmt').textContent(), 'RM 0.00', 'No fee for an empty estimate');
+          assert.equal(await page.locator('#tTotal').textContent(), 'RM 0.00');
+          assert.equal(await page.locator('#tray').isVisible(), false);
+        }
+      }],
       ['narrow-menu-reflow', async page => {
         await page.setViewportSize({width: 320, height: 568});
         for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {

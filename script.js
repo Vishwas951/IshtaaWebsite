@@ -330,6 +330,8 @@ if (tray) {
     serviceAmt: document.getElementById("tServiceAmt"),
     sst: document.getElementById("tSst"),
     sstAmt: document.getElementById("tSstAmt"),
+    takeaway: document.getElementById("tTakeaway"),
+    takeawayAmt: document.getElementById("tTakeawayAmt"),
     total: document.getElementById("tTotal"),
     clear: document.getElementById("tClear"),
     bar: document.getElementById("trayBar"),
@@ -361,11 +363,16 @@ if (tray) {
     }
     const svc = els.service.checked ? subtotal * TAX_CONFIG.serviceChargeRate : 0;
     const sst = els.sst.checked ? (subtotal + svc) * TAX_CONFIG.sstRate : 0;
+    // Owner-confirmed flat fee per nonempty takeaway bill, not per dish.
+    // Optional access also supports older HTML cached without this control.
+    const takeaway = count > 0 && els.takeaway?.checked ? 2 : 0;
+    const total = subtotal + svc + sst + takeaway;
     els.subtotal.textContent = fmt(subtotal);
     els.serviceAmt.textContent = fmt(svc);
     els.sstAmt.textContent = fmt(sst);
-    els.total.textContent = fmt(subtotal + svc + sst);
-    els.summary.textContent = `${count} ${count === 1 ? L10N.item : L10N.items} · ${fmt(subtotal + svc + sst)}`;
+    if (els.takeawayAmt) els.takeawayAmt.textContent = fmt(takeaway);
+    els.total.textContent = fmt(total);
+    els.summary.textContent = `${count} ${count === 1 ? L10N.item : L10N.items} · ${fmt(total)}`;
     tray.classList.toggle("visible", count > 0);
     tray.inert = count === 0;
     if (count === 0) {
@@ -429,6 +436,7 @@ if (tray) {
   });
   els.service.addEventListener("change", render);
   els.sst.addEventListener("change", render);
+  els.takeaway?.addEventListener("change", render);
   els.clear.addEventListener("click", () => { cart.clear(); render(); });
 }
 
