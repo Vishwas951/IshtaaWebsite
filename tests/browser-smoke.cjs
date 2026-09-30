@@ -53,6 +53,43 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
       return;
     }
     const designCases = [
+      ['narrow-menu-reflow', async page => {
+        await page.setViewportSize({width: 320, height: 568});
+        for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
+          await page.goto('https://ishtaa.test/' + prefix + 'menu');
+          assert(await page.locator('.bev-table').evaluate(e => e.getBoundingClientRect().right <= document.documentElement.clientWidth), 'Drinks table must fit the narrow page');
+        }
+      }],
+      ['reduced-motion-surfaces', async page => {
+        assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto', 'Reduced motion must disable smooth scrolling');
+        await page.locator('.dish img.dish-photo').first().click();
+        assert.equal(await page.locator('.photo-zoom').evaluate(e => getComputedStyle(e, '::backdrop').animationName), 'none', 'Reduced motion must cover the dialog backdrop');
+        await page.keyboard.press('Escape');
+      }],
+      ['reduced-motion-live', async page => {
+        await page.addInitScript(() => {
+          window.__shaderDraws = 0;
+          const draw = WebGL2RenderingContext.prototype.drawArrays;
+          WebGL2RenderingContext.prototype.drawArrays = function (...args) {
+            window.__shaderDraws++;
+            return draw.apply(this, args);
+          };
+        });
+        await page.emulateMedia({reducedMotion: 'no-preference'});
+        await page.goto('https://ishtaa.test/');
+        await page.waitForTimeout(200);
+        const initial = await page.evaluate(() => window.__shaderDraws);
+        assert(initial > 1, 'Shader must animate with no motion preference');
+        await page.emulateMedia({reducedMotion: 'reduce'});
+        await page.waitForTimeout(100);
+        const stopped = await page.evaluate(() => window.__shaderDraws);
+        await page.waitForTimeout(200);
+        assert.equal(await page.evaluate(() => window.__shaderDraws), stopped, 'Shader must stop when preference changes without reload');
+        await page.emulateMedia({reducedMotion: 'no-preference'});
+        await page.waitForTimeout(200);
+        assert(await page.evaluate(() => window.__shaderDraws) > stopped + 1, 'Shader must resume when reduced motion is turned off');
+        assert.equal(await page.locator('link[href*="Great+Vibes"]').count(), 0);
+      }],
       ['filtered-empty-search', async page => {
         for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
           await page.goto('https://ishtaa.test/' + prefix + 'menu');
@@ -89,9 +126,11 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
             const focused = document.activeElement;
             const r = focused.getBoundingClientRect();
             const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-            return !!hit?.closest('#tray') && !focused.closest('#tray');
+            return hit?.closest('#tray') && !focused.closest('#tray')
+              ? {focused: focused.outerHTML.slice(0, 250), coveredBy: hit.outerHTML.slice(0, 250), top: r.y, left: r.x}
+              : null;
           });
-          assert.equal(covered, false, 'Estimate covers the keyboard-focused control');
+          assert.equal(covered, null, 'Estimate covers the keyboard-focused control: ' + JSON.stringify(covered));
         };
         await bar.click();
         await bar.press('Shift+Tab');
@@ -122,7 +161,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
       await ctx.close();
     }
     if (process.env.DESIGN_CASE) return;
-    for (const viewport of [{width: 390, height: 844}, {width: 1280, height: 820}]) {
+    for (const viewport of [{width: 320, height: 568}, {width: 390, height: 844}, {width: 1280, height: 820}]) {
       const ctx = await context(viewport, {isMobile: viewport.width < 600, hasTouch: viewport.width < 600});
       for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
         for (const name of ['index.html', 'menu.html']) {
@@ -177,12 +216,19 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
             assert.equal(await page.locator('.dish--soon .stepper:visible').count(), 0);
             const plus = page.locator('.stepper .plus').first();
             const second = page.locator('.stepper .plus').nth(1);
-            await plus.click();
-            await second.click();
+            // On a short phone, scroll the dish into the reading area first,
+            // as a diner would, rather than auto-scrolling it under the FAB.
+            const clickDish = async button => {
+              await button.evaluate(e => e.scrollIntoView({block: 'center', behavior: 'instant'}));
+              if (viewport.width < 600) await button.tap(); else await button.click();
+            };
+            await clickDish(plus);
+            await clickDish(second);
             await page.locator('#trayBar').click();
             assert.equal(await page.locator('#trayBar').getAttribute('aria-expanded'), 'true');
             const box = await page.locator('#tray').boundingBox();
-            assert(box.y >= 100, 'Tray overlaps navigation');
+            const navBox = await page.locator('.nav').boundingBox();
+            assert(box.y >= navBox.y + navBox.height, 'Tray overlaps navigation');
             await page.locator('#tService').uncheck();
             await page.locator('#tSst').uncheck();
             assert.equal(await page.locator('#tTotal').textContent(), await page.locator('#tSubtotal').textContent());
@@ -194,7 +240,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
             await page.keyboard.press('Enter');
             assert.equal(await page.locator('#trayBar').getAttribute('aria-expanded'), 'false');
             assert.equal(await page.evaluate(() => !!document.activeElement.closest('#tray')), false);
-            await plus.click();
+            await clickDish(plus);
             await page.locator('#trayBar').click();
             await page.locator('[data-remove]').focus();
             await page.keyboard.press('Enter');

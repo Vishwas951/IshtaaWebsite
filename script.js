@@ -416,6 +416,16 @@ if (tray) {
   });
   document.addEventListener("focusin", (e) => {
     if (tray.classList.contains("open") && !tray.contains(e.target)) setEstimateOpen(false);
+    if (!tray.classList.contains("visible") || tray.contains(e.target) ||
+        !e.target.matches(":focus-visible")) return;
+    // The collapsed bar can also cover a link the browser considers already
+    // on-screen. Reveal it immediately, including with reduced motion enabled.
+    const target = e.target.getBoundingClientRect();
+    const overlay = tray.getBoundingClientRect();
+    if (target.bottom > overlay.top && target.top < overlay.bottom &&
+        target.right > overlay.left && target.left < overlay.right) {
+      e.target.scrollIntoView({block: "center", behavior: "instant"});
+    }
   });
   els.service.addEventListener("change", render);
   els.sst.addEventListener("change", render);
@@ -632,7 +642,8 @@ void main(){
     gl.uniform2f(uRes, cv.width, cv.height);
   }
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceMotion = motionPreference.matches;
   let visible = true;
   let raf = 0;
   const t0 = performance.now();
@@ -648,6 +659,12 @@ void main(){
     if (visible && !reduceMotion) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
     else cancelAnimationFrame(raf);
   }).observe(cv);
+  motionPreference.addEventListener("change", (e) => {
+    reduceMotion = e.matches;
+    cancelAnimationFrame(raf);
+    // Paint a complete static frame, or resume exactly one animation loop.
+    frame();
+  });
   frame();
 })();
 
