@@ -53,6 +53,52 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
       return;
     }
     const designCases = [
+      ['photo-dismissal', async page => {
+        for (const viewport of [{width: 320, height: 568}, {width: 390, height: 844}, {width: 844, height: 390}, {width: 1280, height: 820}]) {
+          await page.setViewportSize(viewport);
+          for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
+            for (const name of ['index.html', 'menu.html']) {
+              await page.goto('https://ishtaa.test/' + prefix + name);
+              const photo = page.locator('.dish img.dish-photo, .fav-card:not([hidden]) img.dish-photo').first();
+              const dialog = page.locator('.photo-zoom');
+              const close = page.locator('.photo-zoom-close');
+              await photo.click();
+              // The viewer swaps in its high-resolution source after opening.
+              // decode() can reject during that valid source change.
+              await page.waitForFunction(() => {
+                const img = document.querySelector('.photo-zoom img');
+                return img.complete && img.naturalWidth > 0;
+              });
+              assert.equal(await close.evaluate(e => getComputedStyle(e).opacity), '1', 'Close button must always be visible');
+              assert(await close.getAttribute('aria-label'), 'Close has an accessible label');
+              const buttonBox = await close.boundingBox(), imageBox = await dialog.locator('img').boundingBox();
+              assert(buttonBox.width >= 44 && buttonBox.height >= 44, 'Comfortable close target');
+              assert(buttonBox.y + buttonBox.height <= imageBox.y, 'Close must not cover the photo');
+              for (const box of [buttonBox, imageBox]) {
+                assert(box.x >= 0 && box.y >= 0 && box.x + box.width <= viewport.width + 1 && box.y + box.height <= viewport.height + 1, 'Photo and close must fit the viewport');
+              }
+              if (process.env.ARTIFACT_DIR && !prefix && name === 'menu.html') {
+                fs.mkdirSync(process.env.ARTIFACT_DIR, {recursive: true});
+                await page.screenshot({path: path.join(process.env.ARTIFACT_DIR, `${viewport.width}-photo-close.png`)});
+              }
+              await close.click();
+              assert.equal(await dialog.isVisible(), false);
+              assert(await photo.evaluate(e => e === document.activeElement), 'Close returns focus to opener');
+              await photo.press('Enter');
+              await page.keyboard.press('Escape');
+              assert.equal(await dialog.isVisible(), false);
+              assert(await photo.evaluate(e => e === document.activeElement), 'Escape returns focus');
+              await photo.press('Space');
+              await close.press('Enter');
+              assert.equal(await dialog.isVisible(), false, 'Keyboard close works');
+              await photo.click();
+              await page.mouse.click(2, 2);
+              assert.equal(await dialog.isVisible(), false, 'Backdrop still closes');
+              assert(await photo.evaluate(e => e === document.activeElement));
+            }
+          }
+        }
+      }],
       ['estimate-charges', async page => {
         for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
           await page.goto('https://ishtaa.test/' + prefix + 'menu');
