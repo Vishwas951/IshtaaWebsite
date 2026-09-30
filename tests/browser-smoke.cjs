@@ -136,6 +136,17 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
         for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
           await page.goto('https://ishtaa.test/' + prefix + 'menu');
           assert(await page.locator('.bev-table').evaluate(e => e.getBoundingClientRect().right <= document.documentElement.clientWidth), 'Drinks table must fit the narrow page');
+          await page.locator('.stepper .plus').first().click();
+          await page.locator('#trayBar').click();
+          await page.locator('#tTakeaway').check();
+          assert(await page.locator('#tServiceAmt, #tSstAmt, #tTakeawayAmt').evaluateAll(amounts => amounts.every(e => {
+            const range = document.createRange();
+            range.selectNodeContents(e);
+            const rects = [...range.getClientRects()];
+            const panel = e.closest('.tray-panel').getBoundingClientRect();
+            return rects.length === 1 && rects[0].right <= panel.right;
+          })), 'Each currency amount must stay on one line within the estimate');
+          await page.locator('#tClear').click();
         }
       }],
       ['reduced-motion-surfaces', async page => {
