@@ -29,7 +29,7 @@
 - **Tawa Fried Sotong** — RM 21.90 · Non-Veg
 - **Sotong Sambal** — RM 21.90 · Non-Veg
 - **Fried Fish** — RM 21.90 · Non-Veg
-- **Fish Sambal** — RM 19.90 · Non-Veg
+- **Fish Sambal** — RM 21.90 · Non-Veg
 - **Fish Curry** ⭐ — RM 21.90 · Non-Veg
 - **Polichattu Fish** — RM 39.90 · Non-Veg · Available soon
 
@@ -130,7 +130,7 @@
 "Non-Vegetarian Ala Carte","Tawa Fried Sotong","铁板香煎鱿鱼","イカのタワフライ","오징어 타와 프라이","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Sotong Sambal","叁巴鱿鱼","イカのサンバル","오징어 삼발","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fried Fish","酥炸马鲛鱼","フライドフィッシュ","생선 튀김","","21.90","Non-Veg","","","",""
-"Non-Vegetarian Ala Carte","Fish Sambal","叁巴马鲛鱼","魚のサンバル","생선 삼발","","19.90","Non-Veg","","","",""
+"Non-Vegetarian Ala Carte","Fish Sambal","叁巴马鲛鱼","魚のサンバル","생선 삼발","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fish Curry","咖喱马鲛鱼","フィッシュカレー","생선 커리","","21.90","Non-Veg","Yes","","",""
 "Non-Vegetarian Ala Carte","Polichattu Fish","喀拉拉香蕉叶烤鱼","ポリチャットゥフィッシュ","폴리차투 피시","","39.90","Non-Veg","","","","Available soon"
 "Eggs","Egg Bhurji","印度炒蛋","エッグブルジ","에그 부르지","","10.00","Non-Veg","","","",""
