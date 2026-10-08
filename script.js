@@ -119,25 +119,14 @@ if (vegToggle && nonvegToggle) {
       if (textOk) matchesWithoutDiet++;
       card.style.display = dietOk && textOk ? "" : "none";
     });
-    // Beverage rows (all vegetarian): match on drink name
-    document.querySelectorAll(".bev-table tbody tr").forEach((tr) => {
-      const textOk = !query || textMatches(tr.cells[0].textContent + " " + (tr.dataset.en || ""));
-      if (textOk) matchesWithoutDiet++;
-      const ok = mode !== "nonveg" && textOk;
-      tr.style.display = ok ? "" : "none";
-    });
-    document.querySelectorAll(".bev-wrap").forEach((w) => {
-      const any = [...w.querySelectorAll("tbody tr")].some((tr) => tr.style.display !== "none");
-      w.style.display = any ? "" : "none";
-    });
-    // Hide sub-groups (Sodas) whose cards are all filtered out
+    // Hide drink groups whose cards are all filtered out
     document.querySelectorAll(".sub-group").forEach((g) => {
       const any = [...g.querySelectorAll(".dish")].some((d) => d.style.display !== "none");
       g.style.display = any ? "" : "none";
     });
     // Hide sections left with nothing visible
     document.querySelectorAll(".menu-section").forEach((sec) => {
-      const anyVisible = [...sec.querySelectorAll(".dish, .bev-wrap")].some((el) => el.style.display !== "none");
+      const anyVisible = [...sec.querySelectorAll(".dish")].some((el) => el.style.display !== "none");
       sec.style.display = anyVisible ? "" : "none";
     });
     // Keep the FAB category list in sync
@@ -190,13 +179,6 @@ if (vegToggle && nonvegToggle) {
       price: d.querySelector(".price")?.textContent || "",
       veg: !!d.querySelector(".veg-ind"),
       el: d,
-    })),
-    ...[...document.querySelectorAll(".bev-table tbody tr")].map((tr) => ({
-      name: tr.cells[0].textContent.trim().replace(/\s+/g, " "),
-      search: tr.cells[0].textContent + " " + (tr.dataset.en || ""),
-      price: "",
-      veg: true,
-      el: tr,
     })),
   ];
   // Suggestions must obey the same dietary filter as the cards, or we offer
@@ -317,7 +299,7 @@ function setEstimateOpen(open) {
   });
 }
 if (tray) {
-  const cart = new Map(); // name -> { price, qty }
+  const cart = new Map(); // name -> { price, qty, note }
   let lastAddTrigger = null;
 
   const fmt = (n) => "RM " + n.toFixed(2);
@@ -342,7 +324,7 @@ if (tray) {
     const removeIndex = [...els.items.querySelectorAll("[data-remove]")].indexOf(document.activeElement);
     let count = 0, subtotal = 0;
     els.items.innerHTML = "";
-    for (const [name, { price, qty }] of cart) {
+    for (const [name, { price, qty, note }] of cart) {
       count += qty;
       subtotal += price * qty;
       // Built with DOM APIs (not innerHTML) so item names can never inject markup
@@ -351,6 +333,12 @@ if (tray) {
       const nm = document.createElement("span");
       nm.className = "t-name";
       nm.textContent = `${qty} × ${name}`;
+      if (note) {
+        const n = document.createElement("small");
+        n.className = "t-note";
+        n.textContent = note;
+        nm.append(n);
+      }
       const amt = document.createElement("span");
       amt.textContent = fmt(price * qty);
       const x = document.createElement("button");
@@ -397,8 +385,8 @@ if (tray) {
     }
   }
 
-  function add(name, price, delta) {
-    const cur = cart.get(name) || { price, qty: 0 };
+  function add(name, price, delta, note) {
+    const cur = cart.get(name) || { price, qty: 0, note };
     cur.qty += delta;
     if (cur.qty <= 0) cart.delete(name); else cart.set(name, cur);
     render();
@@ -409,13 +397,32 @@ if (tray) {
     if (stepBtn) {
       const s = stepBtn.closest(".stepper");
       if (stepBtn.classList.contains("plus")) lastAddTrigger = stepBtn;
-      add(s.dataset.item, parseFloat(s.dataset.price), stepBtn.classList.contains("plus") ? 1 : -1);
+      // "From 4 pm" items stay addable; the estimate says when they are served
+      const note = s.closest(".dish")?.querySelector(".when-off")?.textContent;
+      add(s.dataset.item, parseFloat(s.dataset.price), stepBtn.classList.contains("plus") ? 1 : -1, note);
       return;
     }
-    const mini = e.target.closest(".mini-add");
-    if (mini) { lastAddTrigger = mini; add(mini.dataset.item, parseFloat(mini.dataset.price), 1); return; }
     const rm = e.target.closest("[data-remove]");
     if (rm) { const n = rm.dataset.remove; const cur = cart.get(n); if (cur) { cart.delete(n); render(); } }
+  });
+
+  document.addEventListener("change", (e) => {
+    const pick = e.target.closest(".variant-switch input");
+    if (!pick) return;
+    const card = pick.closest(".dish");
+    const step = card.querySelector(".stepper");
+    step.dataset.item = pick.dataset.item;
+    step.dataset.price = pick.dataset.price;
+    labelStepper(step);
+    card.querySelector(".price").textContent = fmt(parseFloat(pick.dataset.price));
+    const photo = card.querySelector(".dish-photo");
+    if (photo && pick.dataset.photo && !photo.src.endsWith(pick.dataset.photo)) {
+      photo.src = pick.dataset.photo;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        photo.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+      }
+    }
+    render(); // the stepper now counts the other version
   });
 
   els.bar.addEventListener("click", () => {
@@ -447,9 +454,8 @@ if (tray) {
 // ---------------------------------------------------------------------
 const recCards = document.querySelectorAll("#favourites .fav-card[data-rec]");
 if (recCards.length) {
-  // Only dishes actually being served belong here. Apricot Delight was
-  // retired; nasi lemak and polichattu are "available soon" on the menu,
-  // so recommending them would send people to a dish they cannot order.
+  // Only dishes served all day belong here. Apricot Delight was retired,
+  // polichattu is "available soon", and nasi lemak starts at 4 pm.
   const REC_POOLS = {
     morning: ["banana-leaf", "green-chicken-masala", "chicken-65"],
     lunch: ["banana-leaf", "green-chicken-masala", "prawn-sambal"],
@@ -486,14 +492,12 @@ if (window.matchMedia("(hover: hover)").matches) {
 // ---------------------------------------------------------------------
 // Accessible names for menu controls and dietary indicators
 // ---------------------------------------------------------------------
-document.querySelectorAll(".stepper").forEach((s) => {
+function labelStepper(s) {
   const item = s.dataset.item;
   s.querySelector(".plus")?.setAttribute("aria-label", `${L10N.add} ${item}`);
   s.querySelector(".minus")?.setAttribute("aria-label", `${L10N.remove} ${item}`);
-});
-document.querySelectorAll(".mini-add").forEach((b) => {
-  b.setAttribute("aria-label", `${L10N.add} ${b.dataset.item}`);
-});
+}
+document.querySelectorAll(".stepper").forEach(labelStepper);
 document.querySelectorAll(".veg-ind").forEach((el) => {
   el.setAttribute("role", "img");
   el.setAttribute("aria-label", "Vegetarian");
@@ -859,3 +863,29 @@ document.addEventListener("keydown", (e) => {
     });
   });
 })();
+
+// ---------------------------------------------------------------------
+// Served-from times (nasi lemak 4 pm, evening specials 6 pm, tea time
+// 3 to 6 pm) follow the restaurant's clock, not the visitor's, and flip
+// between "From 4 pm" and "Serving now" while the page stays open.
+// ---------------------------------------------------------------------
+const whenTags = document.querySelectorAll(".when[data-from]");
+if (whenTags.length) {
+  const klClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kuala_Lumpur", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  const updateWhen = () => {
+    const now = Object.fromEntries(klClock.formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const mins = Number(now.hour) * 60 + Number(now.minute);
+    whenTags.forEach((tag) => {
+      // Closed on Mondays, so nothing is "serving now" then
+      const on = now.weekday !== "Mon" && mins >= tag.dataset.from * 60 && mins < tag.dataset.to * 60;
+      tag.classList.toggle("is-on", on);
+      tag.querySelector(".when-on").hidden = !on;
+      tag.querySelector(".when-off").hidden = on;
+    });
+  };
+  updateWhen();
+  setInterval(updateWhen, 15000); // ponytail: polling, flips within 15 s of the hour
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) updateWhen(); });
+}

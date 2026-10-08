@@ -135,7 +135,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
         await page.setViewportSize({width: 320, height: 568});
         for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
           await page.goto('https://ishtaa.test/' + prefix + 'menu');
-          assert(await page.locator('.bev-table').evaluate(e => e.getBoundingClientRect().right <= document.documentElement.clientWidth), 'Drinks table must fit the narrow page');
+          assert(await page.locator('.variant-switch').first().evaluate(e => e.getBoundingClientRect().right <= document.documentElement.clientWidth), 'Drink switches must fit the narrow page');
           await page.locator('.stepper .plus').first().click();
           await page.locator('#trayBar').click();
           await page.locator('#tTakeaway').check();
@@ -195,7 +195,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
           await page.locator('#nonvegToggle').click();
           assert(await page.locator('#noResultsNonveg').isVisible(), 'Non-Veg also hides vegetarian drinks');
           await page.locator('#clearDietFilter').click();
-          assert(await page.locator('.bev-wrap:visible').count() > 0);
+          assert(await page.locator('.drink:visible').count() > 0);
           await page.locator('#vegToggle').click();
           await search.fill('zzzz-no-dish');
           assert(await page.locator('#noResultsGeneral').isVisible(), 'Do not blame the filter when no matching item exists');
@@ -237,6 +237,55 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
           }
           if (await bar.getAttribute('aria-expanded') === 'true') await bar.click();
         }
+      }],
+      ['drink-switch', async page => {
+        const card = page.locator('.drink', {has: page.locator('h3', {hasText: /^Masala Chai$/})});
+        const price = card.locator('.price');
+        assert.equal(await price.textContent(), 'RM 5.00', 'Hot is the default');
+        await card.locator('label', {hasText: 'Iced'}).click();
+        assert.equal(await price.textContent(), 'RM 7.00', 'Iced shows the iced price');
+        await card.locator('.stepper .plus').click();
+        await card.locator('label', {hasText: 'Hot'}).click();
+        assert.equal(await card.locator('.stepper').getAttribute('data-qty'), '0', 'Hot and Iced are counted separately');
+        await card.locator('.stepper .plus').click();
+        await page.locator('#trayBar').click();
+        const rows = await page.locator('#trayItems .t-name').allTextContents();
+        assert.deepEqual(rows.sort(), ['1 × Masala Chai (Hot)', '1 × Masala Chai (Iced)']);
+        await page.locator('#trayBar').click();
+        // Keyboard: arrow keys move between the two halves like any radio group
+        await card.locator('input:checked').focus();
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await price.textContent(), 'RM 7.00');
+        // A drink with both photos swaps to the iced one
+        const bru = page.locator('.drink', {has: page.locator('h3', {hasText: /^Bru Coffee$/})});
+        await bru.locator('label', {hasText: 'Iced'}).click();
+        assert((await bru.locator('.dish-photo').getAttribute('src')).endsWith('/photos/bru-coffee-iced.webp'));
+        // Juice uses the same switch for flavour
+        const juice = page.locator('.drink', {has: page.locator('h3', {hasText: /^Fresh Juice$/})});
+        await juice.locator('label', {hasText: 'Carrot'}).click();
+        assert.equal(await juice.locator('.stepper').getAttribute('data-item'), 'Fresh Carrot Juice');
+      }],
+      ['served-from-times', async page => {
+        // 15:59:40 on a Thursday, Malaysia time: nasi lemak not yet, but still addable
+        await page.clock.install({time: new Date('2026-10-08T15:59:40+08:00')});
+        await page.goto('https://ishtaa.test/menu');
+        const chip = page.locator('#nasi-lemak .sec-head .when');
+        assert.equal(await chip.locator('.when-off').isVisible(), true, 'From 4 pm before four');
+        const nl = page.locator('#nasi-lemak .stepper .plus').first();
+        await nl.scrollIntoViewIfNeeded();
+        await nl.click();
+        await page.locator('#trayBar').click();
+        assert.equal(await page.locator('#trayItems .t-note').first().textContent(), 'From 4 pm', 'The estimate says when it is served');
+        await page.locator('#trayBar').click();
+        // The label flips on its own at four, no reload
+        await page.clock.fastForward(30000);
+        assert.equal(await chip.locator('.when-on').isVisible(), true, 'Serving now after four');
+        assert.equal(await page.locator('#evening-specials .sec-head .when .when-off').isVisible(), true, 'Evening specials still from 6 pm');
+        assert.equal(await page.locator('#tea-time .sec-head .when .when-on').isVisible(), true, 'Tea time is serving at four');
+        // Closed on Mondays: never "serving now"
+        await page.clock.setFixedTime(new Date('2026-10-12T17:00:00+08:00'));
+        await page.goto('https://ishtaa.test/menu');
+        assert.equal(await chip.locator('.when-off').isVisible(), true, 'Monday shows the time, not serving now');
       }],
     ];
     for (const [name, run] of designCases) {
@@ -297,7 +346,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
             assert(await page.locator('.dish:visible').count() > 0);
             await page.locator('#nonvegToggle').click();
             assert.equal(await page.locator('.dish:visible .veg-ind').count(), 0);
-            assert.equal(await page.locator('.bev-wrap:visible').count(), 0);
+            assert.equal(await page.locator('.drink:visible').count(), 0);
             await page.locator('#nonvegToggle').click();
             await search.fill('zzzz-no-dish');
             assert(await page.locator('#noResults').isVisible());

@@ -35,7 +35,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/styles.min.css?v=20260930-2">
+  <link rel="stylesheet" href="/styles.min.css?v=20261008">
 
   <script type="application/ld+json">
   {
@@ -45,7 +45,7 @@
     "name": "Ishtaa Menu",
     "inLanguage": "ja",
     "datePublished": "2026-07-02",
-    "dateModified": "2026-10-06",
+    "dateModified": "2026-10-08",
     "hasMenuSection": [
       {
         "@type": "MenuSection", "name": "伝統のバナナリーフライス",
@@ -122,6 +122,19 @@
         ]
       },
       {
+        "@type": "MenuSection", "name": "イブニングスペシャル",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "イディアッパム", "image": "https://www.ishtaa.my/photos/idiyappam.webp", "description": "手で押し出した米粉の細麺を蒸したてで。当店自慢のカレー3種を添えて。午後6時から提供。", "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "メドゥ・ワダ", "image": "https://www.ishtaa.my/photos/medu-vada.webp", "description": "外はカリッと、中はふんわりの豆のドーナツ。ディップ用にカレー3種を添えて。午後6時から提供。", "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "MYR" } }
+        ]
+      },
+      {
+        "@type": "MenuSection", "name": "ティータイムスナック",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "ポテトカレーパフ", "image": "https://www.ishtaa.my/photos/potato-curry-puff.webp", "description": "黄金色のサクサク生地で、やさしくスパイスを効かせたポテトを包みました。午後3時〜6時に提供。", "offers": { "@type": "Offer", "price": "1.50", "priceCurrency": "MYR" } }
+        ]
+      },
+      {
         "@type": "MenuSection", "name": "デザート",
         "hasMenuItem": [
           
@@ -132,19 +145,31 @@
       },
       {
         "@type": "MenuSection", "name": "お飲み物",
-        "description": "Chai, coffee, lassi, fresh juices, sodas and more — hot and iced.",
+        "description": "チャイ, coffee, lassi, fresh juices, sodas and more — hot and iced.",
         "hasMenuItem": [
-          { "@type": "MenuItem", "name": "チャイ", "offers": { "@type": "Offer", "price": "4.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "マサラチャイ", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Rose Milk", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Milo", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "チャイ", "image": "https://www.ishtaa.my/photos/chai.webp", "offers": [{ "@type": "Offer", "name": "ホット", "price": "4.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "6.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "マサラチャイ", "image": "https://www.ishtaa.my/photos/masala-chai.webp", "offers": [{ "@type": "Offer", "name": "ホット", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "ジンジャーチャイ（生姜チャイ）", "image": "https://www.ishtaa.my/photos/ginger-chai.webp", "offers": [{ "@type": "Offer", "name": "ホット", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "カルダモンチャイ", "image": "https://www.ishtaa.my/photos/cardamom-chai.webp", "offers": [{ "@type": "Offer", "name": "ホット", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "レモンチャイ", "image": "https://www.ishtaa.my/photos/lemon-chai-iced.webp", "offers": [{ "@type": "Offer", "name": "ホット", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "ブラックチャイ（ミルクなし・ストレート）", "offers": [{ "@type": "Offer", "name": "ホット", "price": "3.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "5.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "スライマニ・ブラックチャイ", "offers": [{ "@type": "Offer", "name": "ホット", "price": "4.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "6.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "ハニーレモン・ブラックチャイ", "offers": [{ "@type": "Offer", "name": "ホット", "price": "7.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "9.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "ブル・コーヒー（インド最高級プレミアムコーヒー）", "image": "https://www.ishtaa.my/photos/bru-coffee.webp", "offers": [{ "@type": "Offer", "name": "ホット", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "ブラックコーヒー", "offers": [{ "@type": "Offer", "name": "ホット", "price": "3.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "5.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "ネスカフェ", "offers": [{ "@type": "Offer", "name": "ホット", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "ミロ", "offers": [{ "@type": "Offer", "name": "ホット", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "ローズミルク", "offers": [{ "@type": "Offer", "name": "ホット", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "10.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "新鮮な生乳（プレーンミルク）", "offers": [{ "@type": "Offer", "name": "ホット", "price": "4.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "8.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "プレーンラッシー（塩味 / 甘味 選択可能）", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "マンゴーラッシー", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "フレッシュ生搾りジュース", "description": "Orange or Carrot", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "フレッシュジュース", "offers": [{ "@type": "Offer", "name": "オレンジ", "price": "12.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "キャロット", "price": "12.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "お水", "offers": [{ "@type": "Offer", "name": "ホット", "price": "1.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "アイス", "price": "1.00", "priceCurrency": "MYR" }] },
           { "@type": "MenuItem", "name": "ピンクグアバソーダ", "image": "https://www.ishtaa.my/photos/pink-guava-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "マンゴーソーダ", "image": "https://www.ishtaa.my/photos/mango-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "オレンジソーダ", "image": "https://www.ishtaa.my/photos/orange-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "カシスソーダ", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "ミックスベリーソーダ", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "オレンジソーダ", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "マンゴーソーダ", "image": "https://www.ishtaa.my/photos/mango-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } }
+          { "@type": "MenuItem", "name": "ミックスベリーソーダ", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } }
         ]
       }
     ]
@@ -480,62 +505,100 @@
     <!-- NASI LEMAK -->
     <section class="menu-section" id="nasi-lemak">
       <div class="wrap">
-        <div class="sec-head"><h2>ナシレマク</h2><span class="soon-tag">近日提供</span><div class="line"></div></div>
+        <div class="sec-head"><h2>ナシレマク</h2><span class="when" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><div class="line"></div></div>
         <p class="sec-desc">ココナッツミルクでふっくらと炊き上げた香り豊かなご飯に、伝統的なサンバルソース、カリカリの小魚（イカンビリス）、香ばしいピーナッツ、きゅうりを添えたマレーシアの国民的料理。お好みのメインをお選びいただけます。</p>
         <div class="menu-grid">
-          <article data-en="classic nasi lemak rm 9.90 fragrant coconut rice with house sambal, crisp anchovies, roasted peanuts, cucumber, and your egg your way, golden boiled or sunny side up. the timeless original. − 0 +" class="dish glass glass-hover dish--soon">
+          <article data-en="classic nasi lemak rm 9.90 fragrant coconut rice with house sambal, crisp anchovies, roasted peanuts, cucumber, and your egg your way, golden boiled or sunny side up. the timeless original. from 4 pm serving now − 0 +" class="dish glass glass-hover">
             <img class="dish-photo" src="/photos/classic-nasi-lemak.webp" alt="クラシック・ナシレマク" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>クラシック・ナシレマク</h3><span class="price">RM 9.90</span></div>
             <p class="desc">自慢のココナッツライスに特製サンバルソース、カリカリの小魚、ローストピーナッツ、きゅうり、そしてお好みで選べる卵（ゆで卵 または 目玉焼き）を添えた、時代を超えて愛される伝統の味。</p>
-            <div class="row-foot"><span class="nonveg-ind" title="Contains egg and anchovies"></span><span class="stepper" data-qty="0" data-item="クラシック・ナシレマク" data-price="9.9"><button class="minus" aria-label="Remove one">−</button><span class="qty">0</span><button class="plus" aria-label="Add one">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind" title="Contains egg and anchovies"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="クラシック・ナシレマク" data-price="9.9"><button class="minus" aria-label="Remove one">−</button><span class="qty">0</span><button class="plus" aria-label="Add one">+</button></span></div>
           </article>
-          <article data-en="nasi lemak with fried chicken rm 18.90 fragrant coconut rice set with golden house-fried chicken. − 0 +" class="dish glass glass-hover dish--soon">
+          <article data-en="nasi lemak with fried chicken rm 18.90 fragrant coconut rice set with golden house-fried chicken. from 4 pm serving now − 0 +" class="dish glass glass-hover">
             <img class="dish-photo" src="/photos/nasi-lemak-fried-chicken.webp" alt="ナシレマ（フライドチキン）" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>ナシレマ（フライドチキン）</h3><span class="price">RM 18.90</span></div>
             <p class="desc">香り高いココナッツライスに自家製フライドチキンを添えて。</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="ナシレマ（フライドチキン）" data-price="18.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="ナシレマ（フライドチキン）" data-price="18.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article data-en="nasi lemak with chicken sambal rm 20.90 fragrant coconut rice with chicken in our slow-simmered signature sambal. − 0 +" class="dish glass glass-hover dish--soon">
+          <article data-en="nasi lemak with chicken sambal rm 20.90 fragrant coconut rice with chicken in our slow-simmered signature sambal. from 4 pm serving now − 0 +" class="dish glass glass-hover">
             <img class="dish-photo" src="/photos/nasi-lemak-chicken-sambal.webp" alt="ナシレマ（サンバルチキン）" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>ナシレマ（サンバルチキン）</h3><span class="price">RM 20.90</span></div>
             <p class="desc">香り高いココナッツライスに、じっくり煮込んだサンバルチキンを。</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="ナシレマ（サンバルチキン）" data-price="20.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="ナシレマ（サンバルチキン）" data-price="20.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article data-en="nasi lemak with chicken rendang rm 22.90 fragrant coconut rice with rich, slow-cooked chicken rendang. − 0 +" class="dish glass glass-hover dish--soon">
+          <article data-en="nasi lemak with chicken rendang rm 22.90 fragrant coconut rice with rich, slow-cooked chicken rendang. from 4 pm serving now − 0 +" class="dish glass glass-hover">
             <img class="dish-photo" src="/photos/nasi-lemak-chicken-rendang.webp" alt="ナシレマ（チキンルンダン）" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>ナシレマ（チキンルンダン）</h3><span class="price">RM 22.90</span></div>
             <p class="desc">香り高いココナッツライスに、コク深いチキンルンダンを。</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="ナシレマ（チキンルンダン）" data-price="22.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="ナシレマ（チキンルンダン）" data-price="22.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article data-en="nasi lemak with mutton varuval rm 31.90 fragrant coconut rice with dry-roasted pepper-and-fennel mutton varuval. − 0 +" class="dish glass glass-hover dish--soon">
+          <article data-en="nasi lemak with mutton varuval rm 31.90 fragrant coconut rice with dry-roasted pepper-and-fennel mutton varuval. from 4 pm serving now − 0 +" class="dish glass glass-hover">
             <img class="dish-photo" src="/photos/nasi-lemak-mutton-varuval.webp" alt="ナシレマ（マトンヴァルヴァル）" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>ナシレマ（マトンヴァルヴァル）</h3><span class="price">RM 31.90</span></div>
             <p class="desc">香り高いココナッツライスに、ペッパーとフェンネルのマトンヴァルヴァルを。</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="ナシレマ（マトンヴァルヴァル）" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="ナシレマ（マトンヴァルヴァル）" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article data-en="nasi lemak with mutton masala rm 31.90 fragrant coconut rice with slow-braised aromatic mutton masala. − 0 +" class="dish glass glass-hover dish--soon">
+          <article data-en="nasi lemak with mutton masala rm 31.90 fragrant coconut rice with slow-braised aromatic mutton masala. from 4 pm serving now − 0 +" class="dish glass glass-hover">
             <img class="dish-photo" src="/photos/nasi-lemak-mutton-masala.webp" alt="ナシレマ（マトンマサラ）" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>ナシレマ（マトンマサラ）</h3><span class="price">RM 31.90</span></div>
             <p class="desc">香り高いココナッツライスに、香り豊かなマトンマサラを。</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="ナシレマ（マトンマサラ）" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="ナシレマ（マトンマサラ）" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article data-en="nasi lemak with fried prawns rm 31.90 fragrant coconut rice with crisp golden fried prawns. − 0 +" class="dish glass glass-hover dish--soon">
+          <article data-en="nasi lemak with fried prawns rm 31.90 fragrant coconut rice with crisp golden fried prawns. from 4 pm serving now − 0 +" class="dish glass glass-hover">
             <img class="dish-photo" src="/photos/nasi-lemak-fried-prawns.webp" alt="ナシレマ（エビフライ）" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>ナシレマ（エビフライ）</h3><span class="price">RM 31.90</span></div>
             <p class="desc">香り高いココナッツライスに、カリッと揚げたエビを。</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="ナシレマ（エビフライ）" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="ナシレマ（エビフライ）" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article data-en="nasi lemak with prawn sambal rm 31.90 fragrant coconut rice with plump prawns in signature sambal. − 0 +" class="dish glass glass-hover dish--soon">
+          <article data-en="nasi lemak with prawn sambal rm 31.90 fragrant coconut rice with plump prawns in signature sambal. from 4 pm serving now − 0 +" class="dish glass glass-hover">
             <img class="dish-photo" src="/photos/nasi-lemak-prawn-sambal.webp" alt="ナシレマ（エビサンバル）" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>ナシレマ（エビサンバル）</h3><span class="price">RM 31.90</span></div>
             <p class="desc">香り高いココナッツライスに、サンバルで和えたぷりぷりエビを。</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="ナシレマ（エビサンバル）" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">午後4時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="ナシレマ（エビサンバル）" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- DESSERTS -->
+        <!-- EVENING SPECIALS -->
+    <section class="menu-section" id="evening-specials">
+      <div class="wrap">
+        <div class="sec-head"><h2>イブニングスペシャル</h2><span class="when" data-from="18" data-to="22"><span class="when-off">午後6時から</span><span class="when-on" hidden>提供中</span></span><div class="line"></div></div>
+        <p class="sec-desc">南インドの定番ティフィンを、夕方から作りたてで。</p>
+        <div class="menu-grid">
+          <article data-en="idiyappam rm 6.00 soft, hand-pressed string hoppers, steamed fresh and served with three of our house curries. from 6 pm serving now − 0 +" class="dish glass glass-hover">
+            <img class="dish-photo" src="/photos/idiyappam.webp" alt="イディアッパム" width="640" height="480" loading="lazy" decoding="async">
+            <div class="top"><h3>イディアッパム</h3><span class="price">RM 6.00</span></div>
+            <p class="desc">手で押し出した米粉の細麺を蒸したてで。当店自慢のカレー3種を添えて。</p>
+            <div class="row-foot"><span class="veg-ind"></span><span class="when when--card" data-from="18" data-to="22"><span class="when-off">午後6時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="イディアッパム" data-price="6"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+          </article>
+          <article data-en="medu vada rm 6.00 crisp lentil doughnuts, light and fluffy inside, with three house curries for dipping. from 6 pm serving now − 0 +" class="dish glass glass-hover">
+            <img class="dish-photo" src="/photos/medu-vada.webp" alt="メドゥ・ワダ" width="640" height="480" loading="lazy" decoding="async">
+            <div class="top"><h3>メドゥ・ワダ</h3><span class="price">RM 6.00</span></div>
+            <p class="desc">外はカリッと、中はふんわりの豆のドーナツ。ディップ用にカレー3種を添えて。</p>
+            <div class="row-foot"><span class="veg-ind"></span><span class="when when--card" data-from="18" data-to="22"><span class="when-off">午後6時から</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="メドゥ・ワダ" data-price="6"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEA TIME SNACKS -->
+    <section class="menu-section" id="tea-time">
+      <div class="wrap">
+        <div class="sec-head"><h2>ティータイムスナック</h2><span class="when" data-from="15" data-to="18"><span class="when-off">午後3時〜6時</span><span class="when-on" hidden>提供中</span></span><div class="line"></div></div>
+        <p class="sec-desc">午後のひと口に。温かいチャイと一緒にどうぞ。</p>
+        <div class="menu-grid">
+          <article data-en="potato curry puff rm 1.50 flaky golden pastry folded around a gently spiced potato filling. 3 to 6 pm serving now − 0 +" class="dish glass glass-hover">
+            <img class="dish-photo" src="/photos/potato-curry-puff.webp" alt="ポテトカレーパフ" width="640" height="480" loading="lazy" decoding="async">
+            <div class="top"><h3>ポテトカレーパフ</h3><span class="price">RM 1.50</span></div>
+            <p class="desc">黄金色のサクサク生地で、やさしくスパイスを効かせたポテトを包みました。</p>
+            <div class="row-foot"><span class="veg-ind"></span><span class="when when--card" data-from="15" data-to="18"><span class="when-off">午後3時〜6時</span><span class="when-on" hidden>提供中</span></span><span class="stepper" data-qty="0" data-item="ポテトカレーパフ" data-price="1.5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- DESSERTS -->
     <section class="menu-section" id="desserts">
       <div class="wrap">
         <div class="sec-head"><h2>デザート</h2><div class="line"></div></div>
@@ -571,66 +634,209 @@
         <div class="sec-head"><h2>お飲み物</h2><div class="line"></div></div>
         <p class="sec-desc">すべてのドリンクをひとつに——ホットでもアイスでも。</p>
         <p class="sec-note">ミルクを使用したドリンクは、すべて新鮮な生乳で作っています。</p>
-        <div class="bev-wrap glass" style="max-width:760px; margin:0 auto;">
-          <table class="bev-table">
-            <thead><tr><th>ドリンク</th><th>ホット</th><th>アイス</th></tr></thead>
-            <tbody>
-            <tr data-en="chai"><td>チャイ</td><td class="num"><span class="p">4.00</span><button class="mini-add" data-item="チャイ（ホット）" data-price="4">+</button></td><td class="num"><span class="p">6.00</span><button class="mini-add" data-item="チャイ（アイス）" data-price="6">+</button></td></tr>
-            <tr data-en="masala chai"><td>マサラチャイ</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="マサラチャイ（ホット）" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="マサラチャイ（アイス）" data-price="7">+</button></td></tr>
-            <tr data-en="ginger chai"><td>ジンジャーチャイ（生姜チャイ）</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="ジンジャーチャイ（ホット）" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="ジンジャーチャイ（アイス）" data-price="7">+</button></td></tr>
-            <tr data-en="cardamom chai"><td>カルダモンチャイ</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="カルダモンチャイ（ホット）" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="カルダモンチャイ（アイス）" data-price="7">+</button></td></tr>
-            <tr data-en="black chai"><td>ブラックチャイ（ミルクなし・ストレート）</td><td class="num"><span class="p">3.00</span><button class="mini-add" data-item="ブラックチャイ（ホット）" data-price="3">+</button></td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="ブラックチャイ（アイス）" data-price="5">+</button></td></tr>
-            <tr data-en="sulaiman black chai"><td>スライマニ・ブラックチャイ</td><td class="num"><span class="p">4.00</span><button class="mini-add" data-item="スライマニ・ブラックチャイ（ホット）" data-price="4">+</button></td><td class="num"><span class="p">6.00</span><button class="mini-add" data-item="スライマニ・ブラックチャイ（アイス）" data-price="6">+</button></td></tr>
-            <tr data-en="water"><td>お水</td><td class="num"><span class="p">1.00</span><button class="mini-add" data-item="お水（ホット）" data-price="1">+</button></td><td class="num"><span class="p">1.00</span><button class="mini-add" data-item="お水（アイス）" data-price="1">+</button></td></tr>
-            <tr data-en="lemon chai"><td>レモンチャイ</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="レモンチャイ（ホット）" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="レモンチャイ（アイス）" data-price="7">+</button></td></tr>
-            <tr data-en="honey lemon black chai"><td>ハニーレモン・ブラックチャイ</td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="ハニーレモン・ブラックチャイ（ホット）" data-price="7">+</button></td><td class="num"><span class="p">9.00</span><button class="mini-add" data-item="ハニーレモン・ブラックチャイ（アイス）" data-price="9">+</button></td></tr>
-            <tr data-en="bru coffee"><td>ブル・コーヒー（インド最高級プレミアムコーヒー）</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="ブル・コーヒー（ホット）" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="ブル・コーヒー（アイス）" data-price="7">+</button></td></tr>
-            <tr data-en="black coffee"><td>ブラックコーヒー</td><td class="num"><span class="p">3.00</span><button class="mini-add" data-item="ブラックコーヒー（ホット）" data-price="3">+</button></td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="ブラックコーヒー（アイス）" data-price="5">+</button></td></tr>
-            <tr data-en="nescafe"><td>ネスカフェ</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="ネスカフェ（ホット）" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="ネスカフェ（アイス）" data-price="7">+</button></td></tr>
-            <tr data-en="rose milk"><td>ローズミルク</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="ローズミルク（ホット）" data-price="5">+</button></td><td class="num"><span class="p">10.00</span><button class="mini-add" data-item="ローズミルク（アイス）" data-price="10">+</button></td></tr>
-            <tr data-en="milo"><td>ミロ</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="ミロ（ホット）" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="ミロ（アイス）" data-price="7">+</button></td></tr>
-            <tr data-en="fresh milk"><td>新鮮な生乳（プレーンミルク）</td><td class="num"><span class="p">4.00</span><button class="mini-add" data-item="新鮮な生乳（ホット）" data-price="4">+</button></td><td class="num"><span class="p">8.00</span><button class="mini-add" data-item="新鮮な生乳（アイス）" data-price="8">+</button></td></tr>
-            <tr data-en="salt / sweet lassi"><td>プレーンラッシー（塩味 / 甘味 選択可能）</td><td class="num"><span class="p">&mdash;</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">10.00</span><button class="mini-add" data-item="プレーンラッシー（塩味 / 甘味）" data-price="10">+</button></td></tr>
-            <tr data-en="mango lassi"><td>マンゴーラッシー</td><td class="num"><span class="p">&mdash;</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">12.00</span><button class="mini-add" data-item="マンゴーラッシー" data-price="12">+</button></td></tr>
-            <tr data-en="fresh juices"><td>フレッシュジュース <span style="color:var(--ink-faint); font-size:0.85rem;">(Orange &middot; Carrot)</span></td><td class="num"><span class="p">&mdash;</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">12.00</span><button class="mini-add" data-item="フレッシュ生搾りジュース" data-price="12">+</button></td></tr>
-          </tbody>
-          </table>
+        <div class="sub-group">
+          <div class="sub-head"><h3>チャイ＆ティー</h3><div class="line"></div></div>
+          <div class="menu-grid">
+            <article data-en="chai rm 4.00 temperature hot iced − 0 +" class="dish glass glass-hover drink">
+              <img class="dish-photo" src="/photos/chai.webp" alt="チャイ" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>チャイ</h3><span class="price">RM 4.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-chai" data-item="チャイ（ホット）" data-price="4" data-photo="/photos/chai.webp" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-chai" data-item="チャイ（アイス）" data-price="6" data-photo="/photos/chai.webp"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="チャイ（ホット）" data-price="4"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="masala chai rm 5.00 temperature hot iced − 0 +" class="dish glass glass-hover drink">
+              <img class="dish-photo" src="/photos/masala-chai.webp" alt="マサラチャイ" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>マサラチャイ</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-masala-chai" data-item="マサラチャイ（ホット）" data-price="5" data-photo="/photos/masala-chai.webp" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-masala-chai" data-item="マサラチャイ（アイス）" data-price="7" data-photo="/photos/masala-chai.webp"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="マサラチャイ（ホット）" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="ginger chai rm 5.00 temperature hot iced − 0 +" class="dish glass glass-hover drink">
+              <img class="dish-photo" src="/photos/ginger-chai.webp" alt="ジンジャーチャイ（生姜チャイ）" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>ジンジャーチャイ（生姜チャイ）</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-ginger-chai" data-item="ジンジャーチャイ（ホット）" data-price="5" data-photo="/photos/ginger-chai.webp" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-ginger-chai" data-item="ジンジャーチャイ（アイス）" data-price="7" data-photo="/photos/ginger-chai.webp"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ジンジャーチャイ（ホット）" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="cardamom chai rm 5.00 temperature hot iced − 0 +" class="dish glass glass-hover drink">
+              <img class="dish-photo" src="/photos/cardamom-chai.webp" alt="カルダモンチャイ" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>カルダモンチャイ</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-cardamom-chai" data-item="カルダモンチャイ（ホット）" data-price="5" data-photo="/photos/cardamom-chai.webp" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-cardamom-chai" data-item="カルダモンチャイ（アイス）" data-price="7" data-photo="/photos/cardamom-chai.webp"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="カルダモンチャイ（ホット）" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="lemon chai rm 7.00 temperature hot iced − 0 +" class="dish glass glass-hover drink">
+              <img class="dish-photo" src="/photos/lemon-chai-iced.webp" alt="レモンチャイ" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>レモンチャイ</h3><span class="price">RM 7.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-lemon-chai" data-item="レモンチャイ（ホット）" data-price="5" data-photo="/photos/lemon-chai-iced.webp"><span>ホット</span></label>
+                <label><input type="radio" name="v-lemon-chai" data-item="レモンチャイ（アイス）" data-price="7" data-photo="/photos/lemon-chai-iced.webp" checked><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="レモンチャイ（アイス）" data-price="7"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+          <div class="menu-grid menu-grid--compact">
+            <article data-en="black chai rm 3.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>ブラックチャイ（ミルクなし・ストレート）</h3><span class="price">RM 3.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-black-chai" data-item="ブラックチャイ（ホット）" data-price="3" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-black-chai" data-item="ブラックチャイ（アイス）" data-price="5"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ブラックチャイ（ホット）" data-price="3"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="sulaiman black chai rm 4.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>スライマニ・ブラックチャイ</h3><span class="price">RM 4.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-sulaiman-black-chai" data-item="スライマニ・ブラックチャイ（ホット）" data-price="4" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-sulaiman-black-chai" data-item="スライマニ・ブラックチャイ（アイス）" data-price="6"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="スライマニ・ブラックチャイ（ホット）" data-price="4"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="honey lemon black chai rm 7.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>ハニーレモン・ブラックチャイ</h3><span class="price">RM 7.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-honey-lemon-black-chai" data-item="ハニーレモン・ブラックチャイ（ホット）" data-price="7" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-honey-lemon-black-chai" data-item="ハニーレモン・ブラックチャイ（アイス）" data-price="9"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ハニーレモン・ブラックチャイ（ホット）" data-price="7"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+        </div>
+        <div class="sub-group">
+          <div class="sub-head"><h3>コーヒー＆ミルク</h3><div class="line"></div></div>
+          <div class="menu-grid">
+            <article data-en="bru coffee rm 5.00 temperature hot iced − 0 +" class="dish glass glass-hover drink">
+              <img class="dish-photo" src="/photos/bru-coffee.webp" alt="ブル・コーヒー（インド最高級プレミアムコーヒー）" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>ブル・コーヒー（インド最高級プレミアムコーヒー）</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-bru-coffee" data-item="ブル・コーヒー（ホット）" data-price="5" data-photo="/photos/bru-coffee.webp" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-bru-coffee" data-item="ブル・コーヒー（アイス）" data-price="7" data-photo="/photos/bru-coffee-iced.webp"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ブル・コーヒー（ホット）" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+          <div class="menu-grid menu-grid--compact">
+            <article data-en="black coffee rm 3.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>ブラックコーヒー</h3><span class="price">RM 3.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-black-coffee" data-item="ブラックコーヒー（ホット）" data-price="3" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-black-coffee" data-item="ブラックコーヒー（アイス）" data-price="5"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ブラックコーヒー（ホット）" data-price="3"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="nescafe rm 5.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>ネスカフェ</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-nescafe" data-item="ネスカフェ（ホット）" data-price="5" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-nescafe" data-item="ネスカフェ（アイス）" data-price="7"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ネスカフェ（ホット）" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="milo rm 5.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>ミロ</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-milo" data-item="ミロ（ホット）" data-price="5" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-milo" data-item="ミロ（アイス）" data-price="7"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ミロ（ホット）" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="rose milk rm 5.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>ローズミルク</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-rose-milk" data-item="ローズミルク（ホット）" data-price="5" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-rose-milk" data-item="ローズミルク（アイス）" data-price="10"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ローズミルク（ホット）" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="fresh milk rm 4.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>新鮮な生乳（プレーンミルク）</h3><span class="price">RM 4.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-fresh-milk" data-item="新鮮な生乳（ホット）" data-price="4" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-fresh-milk" data-item="新鮮な生乳（アイス）" data-price="8"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="新鮮な生乳（ホット）" data-price="4"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+        </div>
+        <div class="sub-group">
+          <div class="sub-head"><h3>ラッシー・ジュース・お水</h3><div class="line"></div></div>
+          <div class="menu-grid menu-grid--compact">
+            <article data-en="salt / sweet lassi rm 10.00 iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>プレーンラッシー（塩味 / 甘味 選択可能）</h3><span class="price">RM 10.00</span></div>
+              <span class="variant-fixed">アイス</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="プレーンラッシー（塩味 / 甘味）" data-price="10"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="mango lassi rm 12.00 iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>マンゴーラッシー</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">アイス</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="マンゴーラッシー" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="fresh juice rm 12.00 flavour orange carrot − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>フレッシュジュース</h3><span class="price">RM 12.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">フレーバー</legend>
+                <label><input type="radio" name="v-fresh-juice" data-item="フレッシュオレンジジュース" data-price="12" checked><span>オレンジ</span></label>
+                <label><input type="radio" name="v-fresh-juice" data-item="フレッシュキャロットジュース" data-price="12"><span>キャロット</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="フレッシュオレンジジュース" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="water rm 1.00 temperature hot iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>お水</h3><span class="price">RM 1.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">温度</legend>
+                <label><input type="radio" name="v-water" data-item="お水（ホット）" data-price="1" checked><span>ホット</span></label>
+                <label><input type="radio" name="v-water" data-item="お水（アイス）" data-price="1"><span>アイス</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="お水（ホット）" data-price="1"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
         </div>
         <div class="sub-group">
           <div class="sub-head"><h3>ソーダ</h3><div class="line"></div></div>
-          <p class="sub-desc">アイスでのご提供です。</p>
           <div class="menu-grid">
-            <article data-en="pink guava soda rm 12.00 − 0 +" class="dish glass glass-hover">
+            <article data-en="pink guava soda rm 12.00 iced − 0 +" class="dish glass glass-hover drink">
               <img class="dish-photo" src="/photos/pink-guava-soda.webp" alt="ピンクグアバソーダ" width="640" height="480" loading="lazy" decoding="async">
               <div class="top"><h3>ピンクグアバソーダ</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">アイス</span>
               <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ピンクグアバソーダ" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
             </article>
-            <article data-en="blackcurrant soda rm 12.00 − 0 +" class="dish glass glass-hover">
-              <div class="dish-photo dish-photo--pending"><img src="/brand-mark.svg" alt="" width="40" height="43"></div>
-              <div class="top"><h3>カシスソーダ</h3><span class="price">RM 12.00</span></div>
-              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="カシスソーダ" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
-            </article>
-            <article data-en="mixed berries soda rm 12.00 − 0 +" class="dish glass glass-hover">
-              <div class="dish-photo dish-photo--pending"><img src="/brand-mark.svg" alt="" width="40" height="43"></div>
-              <div class="top"><h3>ミックスベリーソーダ</h3><span class="price">RM 12.00</span></div>
-              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ミックスベリーソーダ" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
-            </article>
-            <article data-en="orange soda rm 12.00 − 0 +" class="dish glass glass-hover">
-              <div class="dish-photo dish-photo--pending"><img src="/brand-mark.svg" alt="" width="40" height="43"></div>
-              <div class="top"><h3>オレンジソーダ</h3><span class="price">RM 12.00</span></div>
-              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="オレンジソーダ" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
-            </article>
-            <article data-en="mango soda rm 12.00 − 0 +" class="dish glass glass-hover">
+            <article data-en="mango soda rm 12.00 iced − 0 +" class="dish glass glass-hover drink">
               <img class="dish-photo" src="/photos/mango-soda.webp" alt="マンゴーソーダ" width="640" height="480" loading="lazy" decoding="async">
               <div class="top"><h3>マンゴーソーダ</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">アイス</span>
               <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="マンゴーソーダ" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="orange soda rm 12.00 iced − 0 +" class="dish glass glass-hover drink">
+              <img class="dish-photo" src="/photos/orange-soda.webp" alt="オレンジソーダ" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>オレンジソーダ</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">アイス</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="オレンジソーダ" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+          <div class="menu-grid menu-grid--compact">
+            <article data-en="blackcurrant soda rm 12.00 iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>カシスソーダ</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">アイス</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="カシスソーダ" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article data-en="mixed berries soda rm 12.00 iced − 0 +" class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>ミックスベリーソーダ</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">アイス</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="ミックスベリーソーダ" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
             </article>
           </div>
         </div>
       </div>
     </section>
   <aside class="menu-notes" aria-label="Menu notes">
-    <p class="menu-note menu-note--key">上記の価格はすべて、サービス料およびSST（売上・サービス税）を含んでおりません。</p>
+    <p class="menu-note menu-note--key">テイクアウト：1会計につき RM 2.00。</p>
+    <p class="menu-note">当店の価格にはサービス料・SSTはかかりません。</p>
     <p class="menu-note">写真は撮影用に盛り付けたものです。実際の盛り付けは写真と異なる場合がございます。</p>
   </aside>
   </main>
@@ -644,6 +850,8 @@
     <a href="#eggs">卵料理 <span class="count">3</span></a>
     <a href="#veg">ベジタリアン単品料理 <span class="count">7</span></a>
     <a href="#nasi-lemak">Nasi Lemak <span class="count">8</span></a>
+    <a href="#evening-specials">イブニングスペシャル <span class="count">2</span></a>
+    <a href="#tea-time">ティータイムスナック <span class="count">1</span></a>
     <a href="#desserts">デザート <span class="count">3</span></a>
     <a href="#beverages">お飲み物 <span class="count">23</span></a>
   </nav>
@@ -714,6 +922,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20260930-1" defer></script>
+  <script src="/script.js?v=20261008" defer></script>
 </body>
 </html>

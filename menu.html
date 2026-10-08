@@ -35,7 +35,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" media="print" id="gfont">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.min.css?v=20260930-2">
+  <link rel="stylesheet" href="styles.min.css?v=20261008">
 
   <script type="application/ld+json">
   {
@@ -45,7 +45,7 @@
     "name": "Ishtaa Menu",
     "inLanguage": "en",
     "datePublished": "2026-07-02",
-    "dateModified": "2026-10-06",
+    "dateModified": "2026-10-08",
     "hasMenuSection": [
       {
         "@type": "MenuSection", "name": "Traditional Banana Leaf",
@@ -122,6 +122,19 @@
         ]
       },
       {
+        "@type": "MenuSection", "name": "Evening Specials",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "Idiyappam", "image": "https://www.ishtaa.my/photos/idiyappam.webp", "description": "Soft, hand-pressed string hoppers, steamed fresh and served with three of our house curries. Served from 6 pm.", "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "Medu Vada", "image": "https://www.ishtaa.my/photos/medu-vada.webp", "description": "Crisp lentil doughnuts, light and fluffy inside, with three house curries for dipping. Served from 6 pm.", "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "MYR" } }
+        ]
+      },
+      {
+        "@type": "MenuSection", "name": "Tea Time Snacks",
+        "hasMenuItem": [
+          { "@type": "MenuItem", "name": "Potato Curry Puff", "image": "https://www.ishtaa.my/photos/potato-curry-puff.webp", "description": "Flaky golden pastry folded around a gently spiced potato filling. Served 3 to 6 pm.", "offers": { "@type": "Offer", "price": "1.50", "priceCurrency": "MYR" } }
+        ]
+      },
+      {
         "@type": "MenuSection", "name": "Desserts",
         "hasMenuItem": [
           
@@ -134,17 +147,29 @@
         "@type": "MenuSection", "name": "Beverages",
         "description": "Chai, coffee, lassi, fresh juices, sodas and more — hot and iced.",
         "hasMenuItem": [
-          { "@type": "MenuItem", "name": "Chai", "offers": { "@type": "Offer", "price": "4.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Masala Chai", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Rose Milk", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Milo", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "Chai", "image": "https://www.ishtaa.my/photos/chai.webp", "offers": [{ "@type": "Offer", "name": "Hot", "price": "4.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "6.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Masala Chai", "image": "https://www.ishtaa.my/photos/masala-chai.webp", "offers": [{ "@type": "Offer", "name": "Hot", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Ginger Chai", "image": "https://www.ishtaa.my/photos/ginger-chai.webp", "offers": [{ "@type": "Offer", "name": "Hot", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Cardamom Chai", "image": "https://www.ishtaa.my/photos/cardamom-chai.webp", "offers": [{ "@type": "Offer", "name": "Hot", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Lemon Chai", "image": "https://www.ishtaa.my/photos/lemon-chai-iced.webp", "offers": [{ "@type": "Offer", "name": "Hot", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Black Chai", "offers": [{ "@type": "Offer", "name": "Hot", "price": "3.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "5.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Sulaiman Black Chai", "offers": [{ "@type": "Offer", "name": "Hot", "price": "4.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "6.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Honey Lemon Black Chai", "offers": [{ "@type": "Offer", "name": "Hot", "price": "7.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "9.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Bru Coffee", "image": "https://www.ishtaa.my/photos/bru-coffee.webp", "offers": [{ "@type": "Offer", "name": "Hot", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Black Coffee", "offers": [{ "@type": "Offer", "name": "Hot", "price": "3.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "5.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Nescafe", "offers": [{ "@type": "Offer", "name": "Hot", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Milo", "offers": [{ "@type": "Offer", "name": "Hot", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "7.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Rose Milk", "offers": [{ "@type": "Offer", "name": "Hot", "price": "5.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "10.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Fresh Milk", "offers": [{ "@type": "Offer", "name": "Hot", "price": "4.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "8.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Salt / Sweet Lassi", "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "Mango Lassi", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Fresh Juices", "description": "Orange or Carrot", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "Fresh Juice", "offers": [{ "@type": "Offer", "name": "Orange", "price": "12.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Carrot", "price": "12.00", "priceCurrency": "MYR" }] },
+          { "@type": "MenuItem", "name": "Water", "offers": [{ "@type": "Offer", "name": "Hot", "price": "1.00", "priceCurrency": "MYR" }, { "@type": "Offer", "name": "Iced", "price": "1.00", "priceCurrency": "MYR" }] },
           { "@type": "MenuItem", "name": "Pink Guava Soda", "image": "https://www.ishtaa.my/photos/pink-guava-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "Mango Soda", "image": "https://www.ishtaa.my/photos/mango-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
+          { "@type": "MenuItem", "name": "Orange Soda", "image": "https://www.ishtaa.my/photos/orange-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
           { "@type": "MenuItem", "name": "Blackcurrant Soda", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Mixed Berries Soda", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Orange Soda", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } },
-          { "@type": "MenuItem", "name": "Mango Soda", "image": "https://www.ishtaa.my/photos/mango-soda.webp", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } }
+          { "@type": "MenuItem", "name": "Mixed Berries Soda", "offers": { "@type": "Offer", "price": "12.00", "priceCurrency": "MYR" } }
         ]
       }
     ]
@@ -480,62 +505,100 @@
     <!-- NASI LEMAK -->
     <section class="menu-section" id="nasi-lemak">
       <div class="wrap">
-        <div class="sec-head"><h2>Nasi Lemak</h2><span class="soon-tag">Available soon</span><div class="line"></div></div>
+        <div class="sec-head"><h2>Nasi Lemak</h2><span class="when" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><div class="line"></div></div>
         <p class="sec-desc">Fragrant coconut rice served with traditional sambal, crisp anchovies, peanuts, and cucumber, tailored with your selection.</p>
         <div class="menu-grid">
-          <article class="dish glass glass-hover dish--soon">
+          <article class="dish glass glass-hover">
             <img class="dish-photo" src="photos/classic-nasi-lemak.webp" alt="Classic Nasi Lemak" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>Classic Nasi Lemak</h3><span class="price">RM 9.90</span></div>
             <p class="desc">Fragrant coconut rice with house sambal, crisp anchovies, roasted peanuts, cucumber, and your egg your way, golden boiled or sunny side up. The timeless original.</p>
-            <div class="row-foot"><span class="nonveg-ind" title="Contains egg and anchovies"></span><span class="stepper" data-qty="0" data-item="Classic Nasi Lemak" data-price="9.9"><button class="minus" aria-label="Remove one">−</button><span class="qty">0</span><button class="plus" aria-label="Add one">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind" title="Contains egg and anchovies"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Classic Nasi Lemak" data-price="9.9"><button class="minus" aria-label="Remove one">−</button><span class="qty">0</span><button class="plus" aria-label="Add one">+</button></span></div>
           </article>
-          <article class="dish glass glass-hover dish--soon">
+          <article class="dish glass glass-hover">
             <img class="dish-photo" src="photos/nasi-lemak-fried-chicken.webp" alt="Nasi Lemak with Fried Chicken" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>Nasi Lemak with Fried Chicken</h3><span class="price">RM 18.90</span></div>
             <p class="desc">Fragrant coconut rice set with golden house-fried chicken.</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Fried Chicken" data-price="18.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Fried Chicken" data-price="18.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article class="dish glass glass-hover dish--soon">
+          <article class="dish glass glass-hover">
             <img class="dish-photo" src="photos/nasi-lemak-chicken-sambal.webp" alt="Nasi Lemak with Chicken Sambal" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>Nasi Lemak with Chicken Sambal</h3><span class="price">RM 20.90</span></div>
             <p class="desc">Fragrant coconut rice with chicken in our slow-simmered signature sambal.</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Chicken Sambal" data-price="20.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Chicken Sambal" data-price="20.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article class="dish glass glass-hover dish--soon">
+          <article class="dish glass glass-hover">
             <img class="dish-photo" src="photos/nasi-lemak-chicken-rendang.webp" alt="Nasi Lemak with Chicken Rendang" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>Nasi Lemak with Chicken Rendang</h3><span class="price">RM 22.90</span></div>
             <p class="desc">Fragrant coconut rice with rich, slow-cooked chicken rendang.</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Chicken Rendang" data-price="22.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Chicken Rendang" data-price="22.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article class="dish glass glass-hover dish--soon">
+          <article class="dish glass glass-hover">
             <img class="dish-photo" src="photos/nasi-lemak-mutton-varuval.webp" alt="Nasi Lemak with Mutton Varuval" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>Nasi Lemak with Mutton Varuval</h3><span class="price">RM 31.90</span></div>
             <p class="desc">Fragrant coconut rice with dry-roasted pepper-and-fennel mutton varuval.</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Mutton Varuval" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Mutton Varuval" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article class="dish glass glass-hover dish--soon">
+          <article class="dish glass glass-hover">
             <img class="dish-photo" src="photos/nasi-lemak-mutton-masala.webp" alt="Nasi Lemak with Mutton Masala" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>Nasi Lemak with Mutton Masala</h3><span class="price">RM 31.90</span></div>
             <p class="desc">Fragrant coconut rice with slow-braised aromatic mutton masala.</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Mutton Masala" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Mutton Masala" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article class="dish glass glass-hover dish--soon">
+          <article class="dish glass glass-hover">
             <img class="dish-photo" src="photos/nasi-lemak-fried-prawns.webp" alt="Nasi Lemak with Fried Prawns" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>Nasi Lemak with Fried Prawns</h3><span class="price">RM 31.90</span></div>
             <p class="desc">Fragrant coconut rice with crisp golden fried prawns.</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Fried Prawns" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Fried Prawns" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
-          <article class="dish glass glass-hover dish--soon">
+          <article class="dish glass glass-hover">
             <img class="dish-photo" src="photos/nasi-lemak-prawn-sambal.webp" alt="Nasi Lemak with Prawn Sambal" width="640" height="480" loading="lazy" decoding="async">
             <div class="top"><h3>Nasi Lemak with Prawn Sambal</h3><span class="price">RM 31.90</span></div>
             <p class="desc">Fragrant coconut rice with plump prawns in signature sambal.</p>
-            <div class="row-foot"><span class="nonveg-ind"></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Prawn Sambal" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            <div class="row-foot"><span class="nonveg-ind"></span><span class="when when--card" data-from="16" data-to="22"><span class="when-off">From 4 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Nasi Lemak with Prawn Sambal" data-price="31.9"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- DESSERTS -->
+        <!-- EVENING SPECIALS -->
+    <section class="menu-section" id="evening-specials">
+      <div class="wrap">
+        <div class="sec-head"><h2>Evening Specials</h2><span class="when" data-from="18" data-to="22"><span class="when-off">From 6 pm</span><span class="when-on" hidden>Serving now</span></span><div class="line"></div></div>
+        <p class="sec-desc">South Indian tiffin favourites, made fresh for the evening.</p>
+        <div class="menu-grid">
+          <article class="dish glass glass-hover">
+            <img class="dish-photo" src="photos/idiyappam.webp" alt="Idiyappam" width="640" height="480" loading="lazy" decoding="async">
+            <div class="top"><h3>Idiyappam</h3><span class="price">RM 6.00</span></div>
+            <p class="desc">Soft, hand-pressed string hoppers, steamed fresh and served with three of our house curries.</p>
+            <div class="row-foot"><span class="veg-ind"></span><span class="when when--card" data-from="18" data-to="22"><span class="when-off">From 6 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Idiyappam" data-price="6"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+          </article>
+          <article class="dish glass glass-hover">
+            <img class="dish-photo" src="photos/medu-vada.webp" alt="Medu Vada" width="640" height="480" loading="lazy" decoding="async">
+            <div class="top"><h3>Medu Vada</h3><span class="price">RM 6.00</span></div>
+            <p class="desc">Crisp lentil doughnuts, light and fluffy inside, with three house curries for dipping.</p>
+            <div class="row-foot"><span class="veg-ind"></span><span class="when when--card" data-from="18" data-to="22"><span class="when-off">From 6 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Medu Vada" data-price="6"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEA TIME SNACKS -->
+    <section class="menu-section" id="tea-time">
+      <div class="wrap">
+        <div class="sec-head"><h2>Tea Time Snacks</h2><span class="when" data-from="15" data-to="18"><span class="when-off">3 to 6 pm</span><span class="when-on" hidden>Serving now</span></span><div class="line"></div></div>
+        <p class="sec-desc">Small bites for the afternoon, best with a hot chai.</p>
+        <div class="menu-grid">
+          <article class="dish glass glass-hover">
+            <img class="dish-photo" src="photos/potato-curry-puff.webp" alt="Potato Curry Puff" width="640" height="480" loading="lazy" decoding="async">
+            <div class="top"><h3>Potato Curry Puff</h3><span class="price">RM 1.50</span></div>
+            <p class="desc">Flaky golden pastry folded around a gently spiced potato filling.</p>
+            <div class="row-foot"><span class="veg-ind"></span><span class="when when--card" data-from="15" data-to="18"><span class="when-off">3 to 6 pm</span><span class="when-on" hidden>Serving now</span></span><span class="stepper" data-qty="0" data-item="Potato Curry Puff" data-price="1.5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- DESSERTS -->
     <section class="menu-section" id="desserts">
       <div class="wrap">
         <div class="sec-head"><h2>Desserts</h2><div class="line"></div></div>
@@ -571,66 +634,209 @@
         <div class="sec-head"><h2>Beverages</h2><div class="line"></div></div>
         <p class="sec-desc">Every drink in one place, hot or iced.</p>
         <p class="sec-note">All milk based beverages are made from Fresh Milk.</p>
-        <div class="bev-wrap glass" style="max-width:760px; margin:0 auto;">
-          <table class="bev-table">
-            <thead><tr><th>Drink</th><th>Hot</th><th>Cold</th></tr></thead>
-            <tbody>
-            <tr><td>Chai</td><td class="num"><span class="p">4.00</span><button class="mini-add" data-item="Chai (Hot)" data-price="4">+</button></td><td class="num"><span class="p">6.00</span><button class="mini-add" data-item="Chai (Cold)" data-price="6">+</button></td></tr>
-            <tr><td>Masala Chai</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Masala Chai (Hot)" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="Masala Chai (Cold)" data-price="7">+</button></td></tr>
-            <tr><td>Ginger Chai</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Ginger Chai (Hot)" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="Ginger Chai (Cold)" data-price="7">+</button></td></tr>
-            <tr><td>Cardamom Chai</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Cardamom Chai (Hot)" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="Cardamom Chai (Cold)" data-price="7">+</button></td></tr>
-            <tr><td>Black Chai</td><td class="num"><span class="p">3.00</span><button class="mini-add" data-item="Black Chai (Hot)" data-price="3">+</button></td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Black Chai (Cold)" data-price="5">+</button></td></tr>
-            <tr><td>Sulaiman Black Chai</td><td class="num"><span class="p">4.00</span><button class="mini-add" data-item="Sulaiman Black Chai (Hot)" data-price="4">+</button></td><td class="num"><span class="p">6.00</span><button class="mini-add" data-item="Sulaiman Black Chai (Cold)" data-price="6">+</button></td></tr>
-            <tr><td>Water</td><td class="num"><span class="p">1.00</span><button class="mini-add" data-item="Water (Hot)" data-price="1">+</button></td><td class="num"><span class="p">1.00</span><button class="mini-add" data-item="Water (Cold)" data-price="1">+</button></td></tr>
-            <tr><td>Lemon Chai</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Lemon Chai (Hot)" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="Lemon Chai (Cold)" data-price="7">+</button></td></tr>
-            <tr><td>Honey Lemon Black Chai</td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="Honey Lemon Black Chai (Hot)" data-price="7">+</button></td><td class="num"><span class="p">9.00</span><button class="mini-add" data-item="Honey Lemon Black Chai (Cold)" data-price="9">+</button></td></tr>
-            <tr><td>Bru Coffee</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Bru Coffee (Hot)" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="Bru Coffee (Cold)" data-price="7">+</button></td></tr>
-            <tr><td>Black Coffee</td><td class="num"><span class="p">3.00</span><button class="mini-add" data-item="Black Coffee (Hot)" data-price="3">+</button></td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Black Coffee (Cold)" data-price="5">+</button></td></tr>
-            <tr><td>Nescafe</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Nescafe (Hot)" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="Nescafe (Cold)" data-price="7">+</button></td></tr>
-            <tr><td>Rose Milk</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Rose Milk (Hot)" data-price="5">+</button></td><td class="num"><span class="p">10.00</span><button class="mini-add" data-item="Rose Milk (Cold)" data-price="10">+</button></td></tr>
-            <tr><td>Milo</td><td class="num"><span class="p">5.00</span><button class="mini-add" data-item="Milo (Hot)" data-price="5">+</button></td><td class="num"><span class="p">7.00</span><button class="mini-add" data-item="Milo (Cold)" data-price="7">+</button></td></tr>
-            <tr><td>Fresh Milk</td><td class="num"><span class="p">4.00</span><button class="mini-add" data-item="Fresh Milk (Hot)" data-price="4">+</button></td><td class="num"><span class="p">8.00</span><button class="mini-add" data-item="Fresh Milk (Cold)" data-price="8">+</button></td></tr>
-            <tr><td>Salt / Sweet Lassi</td><td class="num"><span class="p">&mdash;</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">10.00</span><button class="mini-add" data-item="Lassi (Salt/Sweet)" data-price="10">+</button></td></tr>
-            <tr><td>Mango Lassi</td><td class="num"><span class="p">&mdash;</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">12.00</span><button class="mini-add" data-item="Mango Lassi" data-price="12">+</button></td></tr>
-            <tr><td>Fresh Juices <span style="color:var(--ink-faint); font-size:0.85rem;">(Orange &middot; Carrot)</span></td><td class="num"><span class="p">&mdash;</span><span class="slot" aria-hidden="true"></span></td><td class="num"><span class="p">12.00</span><button class="mini-add" data-item="Fresh Juice" data-price="12">+</button></td></tr>
-          </tbody>
-          </table>
+        <div class="sub-group">
+          <div class="sub-head"><h3>Chai &amp; Tea</h3><div class="line"></div></div>
+          <div class="menu-grid">
+            <article class="dish glass glass-hover drink">
+              <img class="dish-photo" src="photos/chai.webp" alt="Chai" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>Chai</h3><span class="price">RM 4.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-chai" data-item="Chai (Hot)" data-price="4" data-photo="/photos/chai.webp" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-chai" data-item="Chai (Iced)" data-price="6" data-photo="/photos/chai.webp"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Chai (Hot)" data-price="4"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink">
+              <img class="dish-photo" src="photos/masala-chai.webp" alt="Masala Chai" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>Masala Chai</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-masala-chai" data-item="Masala Chai (Hot)" data-price="5" data-photo="/photos/masala-chai.webp" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-masala-chai" data-item="Masala Chai (Iced)" data-price="7" data-photo="/photos/masala-chai.webp"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Masala Chai (Hot)" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink">
+              <img class="dish-photo" src="photos/ginger-chai.webp" alt="Ginger Chai" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>Ginger Chai</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-ginger-chai" data-item="Ginger Chai (Hot)" data-price="5" data-photo="/photos/ginger-chai.webp" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-ginger-chai" data-item="Ginger Chai (Iced)" data-price="7" data-photo="/photos/ginger-chai.webp"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Ginger Chai (Hot)" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink">
+              <img class="dish-photo" src="photos/cardamom-chai.webp" alt="Cardamom Chai" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>Cardamom Chai</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-cardamom-chai" data-item="Cardamom Chai (Hot)" data-price="5" data-photo="/photos/cardamom-chai.webp" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-cardamom-chai" data-item="Cardamom Chai (Iced)" data-price="7" data-photo="/photos/cardamom-chai.webp"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Cardamom Chai (Hot)" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink">
+              <img class="dish-photo" src="photos/lemon-chai-iced.webp" alt="Lemon Chai" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>Lemon Chai</h3><span class="price">RM 7.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-lemon-chai" data-item="Lemon Chai (Hot)" data-price="5" data-photo="/photos/lemon-chai-iced.webp"><span>Hot</span></label>
+                <label><input type="radio" name="v-lemon-chai" data-item="Lemon Chai (Iced)" data-price="7" data-photo="/photos/lemon-chai-iced.webp" checked><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Lemon Chai (Iced)" data-price="7"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+          <div class="menu-grid menu-grid--compact">
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Black Chai</h3><span class="price">RM 3.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-black-chai" data-item="Black Chai (Hot)" data-price="3" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-black-chai" data-item="Black Chai (Iced)" data-price="5"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Black Chai (Hot)" data-price="3"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Sulaiman Black Chai</h3><span class="price">RM 4.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-sulaiman-black-chai" data-item="Sulaiman Black Chai (Hot)" data-price="4" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-sulaiman-black-chai" data-item="Sulaiman Black Chai (Iced)" data-price="6"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Sulaiman Black Chai (Hot)" data-price="4"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Honey Lemon Black Chai</h3><span class="price">RM 7.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-honey-lemon-black-chai" data-item="Honey Lemon Black Chai (Hot)" data-price="7" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-honey-lemon-black-chai" data-item="Honey Lemon Black Chai (Iced)" data-price="9"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Honey Lemon Black Chai (Hot)" data-price="7"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+        </div>
+        <div class="sub-group">
+          <div class="sub-head"><h3>Coffee &amp; Milk</h3><div class="line"></div></div>
+          <div class="menu-grid">
+            <article class="dish glass glass-hover drink">
+              <img class="dish-photo" src="photos/bru-coffee.webp" alt="Bru Coffee" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>Bru Coffee</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-bru-coffee" data-item="Bru Coffee (Hot)" data-price="5" data-photo="/photos/bru-coffee.webp" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-bru-coffee" data-item="Bru Coffee (Iced)" data-price="7" data-photo="/photos/bru-coffee-iced.webp"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Bru Coffee (Hot)" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+          <div class="menu-grid menu-grid--compact">
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Black Coffee</h3><span class="price">RM 3.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-black-coffee" data-item="Black Coffee (Hot)" data-price="3" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-black-coffee" data-item="Black Coffee (Iced)" data-price="5"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Black Coffee (Hot)" data-price="3"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Nescafe</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-nescafe" data-item="Nescafe (Hot)" data-price="5" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-nescafe" data-item="Nescafe (Iced)" data-price="7"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Nescafe (Hot)" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Milo</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-milo" data-item="Milo (Hot)" data-price="5" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-milo" data-item="Milo (Iced)" data-price="7"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Milo (Hot)" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Rose Milk</h3><span class="price">RM 5.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-rose-milk" data-item="Rose Milk (Hot)" data-price="5" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-rose-milk" data-item="Rose Milk (Iced)" data-price="10"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Rose Milk (Hot)" data-price="5"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Fresh Milk</h3><span class="price">RM 4.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-fresh-milk" data-item="Fresh Milk (Hot)" data-price="4" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-fresh-milk" data-item="Fresh Milk (Iced)" data-price="8"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Fresh Milk (Hot)" data-price="4"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+        </div>
+        <div class="sub-group">
+          <div class="sub-head"><h3>Lassi, Juice &amp; Water</h3><div class="line"></div></div>
+          <div class="menu-grid menu-grid--compact">
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Salt / Sweet Lassi</h3><span class="price">RM 10.00</span></div>
+              <span class="variant-fixed">Iced</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Lassi (Salt/Sweet)" data-price="10"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Mango Lassi</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">Iced</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Mango Lassi" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Fresh Juice</h3><span class="price">RM 12.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Flavour</legend>
+                <label><input type="radio" name="v-fresh-juice" data-item="Fresh Orange Juice" data-price="12" checked><span>Orange</span></label>
+                <label><input type="radio" name="v-fresh-juice" data-item="Fresh Carrot Juice" data-price="12"><span>Carrot</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Fresh Orange Juice" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Water</h3><span class="price">RM 1.00</span></div>
+              <fieldset class="variant-switch"><legend class="sr-only">Temperature</legend>
+                <label><input type="radio" name="v-water" data-item="Water (Hot)" data-price="1" checked><span>Hot</span></label>
+                <label><input type="radio" name="v-water" data-item="Water (Iced)" data-price="1"><span>Iced</span></label>
+              </fieldset>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Water (Hot)" data-price="1"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
         </div>
         <div class="sub-group">
           <div class="sub-head"><h3>Sodas</h3><div class="line"></div></div>
-          <p class="sub-desc">Served iced.</p>
           <div class="menu-grid">
-            <article class="dish glass glass-hover">
+            <article class="dish glass glass-hover drink">
               <img class="dish-photo" src="photos/pink-guava-soda.webp" alt="Pink Guava Soda" width="640" height="480" loading="lazy" decoding="async">
               <div class="top"><h3>Pink Guava Soda</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">Iced</span>
               <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Pink Guava Soda" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
             </article>
-            <article class="dish glass glass-hover">
-              <div class="dish-photo dish-photo--pending"><img src="brand-mark.svg" alt="" width="40" height="43"></div>
-              <div class="top"><h3>Blackcurrant Soda</h3><span class="price">RM 12.00</span></div>
-              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Blackcurrant Soda" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
-            </article>
-            <article class="dish glass glass-hover">
-              <div class="dish-photo dish-photo--pending"><img src="brand-mark.svg" alt="" width="40" height="43"></div>
-              <div class="top"><h3>Mixed Berries Soda</h3><span class="price">RM 12.00</span></div>
-              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Mixed Berries Soda" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
-            </article>
-            <article class="dish glass glass-hover">
-              <div class="dish-photo dish-photo--pending"><img src="brand-mark.svg" alt="" width="40" height="43"></div>
-              <div class="top"><h3>Orange Soda</h3><span class="price">RM 12.00</span></div>
-              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Orange Soda" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
-            </article>
-            <article class="dish glass glass-hover">
+            <article class="dish glass glass-hover drink">
               <img class="dish-photo" src="photos/mango-soda.webp" alt="Mango Soda" width="640" height="480" loading="lazy" decoding="async">
               <div class="top"><h3>Mango Soda</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">Iced</span>
               <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Mango Soda" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink">
+              <img class="dish-photo" src="photos/orange-soda.webp" alt="Orange Soda" width="640" height="480" loading="lazy" decoding="async">
+              <div class="top"><h3>Orange Soda</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">Iced</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Orange Soda" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+          </div>
+          <div class="menu-grid menu-grid--compact">
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Blackcurrant Soda</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">Iced</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Blackcurrant Soda" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
+            </article>
+            <article class="dish glass glass-hover drink dish--compact">
+              <div class="top"><h3>Mixed Berries Soda</h3><span class="price">RM 12.00</span></div>
+              <span class="variant-fixed">Iced</span>
+              <div class="row-foot"><span class="veg-ind"></span><span class="stepper" data-qty="0" data-item="Mixed Berries Soda" data-price="12"><button class="minus">−</button><span class="qty">0</span><button class="plus">+</button></span></div>
             </article>
           </div>
         </div>
       </div>
     </section>
   <aside class="menu-notes" aria-label="Menu notes">
-    <p class="menu-note menu-note--key">All the above mentioned prices are excluding service charge and SST.</p>
+    <p class="menu-note menu-note--key">Takeaway: RM 2.00 per bill.</p>
+    <p class="menu-note">No service charge or SST on any of our prices.</p>
     <p class="menu-note">Styled for photography. Actual dish presentation may vary from the image shown.</p>
   </aside>
   </main>
@@ -644,6 +850,8 @@
     <a href="#eggs">Eggs <span class="count">3</span></a>
     <a href="#veg">Vegetarian Ala Carte <span class="count">7</span></a>
     <a href="#nasi-lemak">Nasi Lemak <span class="count">8</span></a>
+    <a href="#evening-specials">Evening Specials <span class="count">2</span></a>
+    <a href="#tea-time">Tea Time Snacks <span class="count">1</span></a>
     <a href="#desserts">Desserts <span class="count">3</span></a>
     <a href="#beverages">Beverages <span class="count">23</span></a>
   </nav>
@@ -714,6 +922,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20260930-1" defer></script>
+  <script src="script.js?v=20261008" defer></script>
 </body>
 </html>
