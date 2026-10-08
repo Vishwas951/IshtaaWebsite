@@ -175,8 +175,8 @@ if (vegToggle && nonvegToggle) {
   const searchIndex = [
     ...[...document.querySelectorAll(".dish")].map((d) => ({
       name: d.querySelector("h3").textContent,
-      search: d.querySelector("h3").textContent + " " + (d.dataset.en || ""),
-      price: d.querySelector(".price")?.textContent || "",
+      // Same text the card filter searches, so "carrot" finds the juice both ways
+      search: d.textContent + " " + (d.dataset.en || ""),
       veg: !!d.querySelector(".veg-ind"),
       el: d,
     })),
@@ -219,10 +219,14 @@ if (vegToggle && nonvegToggle) {
       const n = document.createElement("span");
       n.textContent = it.name;
       b.appendChild(n);
-      if (it.price) {
+      // Read the price now, not at page load: a drink's switch may have changed
+      // it. Name the chosen version so "RM 7.00" is not mistaken for the hot one.
+      const price = it.el.querySelector(".price")?.textContent;
+      if (price) {
         const p = document.createElement("span");
         p.className = "s-price";
-        p.textContent = it.price;
+        const version = it.el.querySelector(".variant-switch input:checked + span")?.textContent;
+        p.textContent = version ? `${price} · ${version}` : price;
         b.appendChild(p);
       }
       // Retain input focus for a pointer pick, but activate through click so

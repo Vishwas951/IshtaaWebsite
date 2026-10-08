@@ -264,6 +264,35 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
         const juice = page.locator('.drink', {has: page.locator('h3', {hasText: /^Fresh Juice$/})});
         await juice.locator('label', {hasText: 'Carrot'}).click();
         assert.equal(await juice.locator('.stepper').getAttribute('data-item'), 'Fresh Carrot Juice');
+        // Suggestions quote the price of the version currently chosen, and say which
+        const search = page.locator('#menuSearch');
+        const suggestion = name => page.locator('#searchSuggest button', {has: page.locator('span', {hasText: new RegExp('^' + name + '$')})}).locator('.s-price');
+        await search.fill('masala chai');
+        assert.equal(await suggestion('Masala Chai').textContent(), 'RM 7.00 · Iced');
+        await page.locator('#searchClear').click();
+        await card.locator('label', {hasText: 'Hot'}).click();
+        await search.fill('masala chai');
+        assert.equal(await suggestion('Masala Chai').textContent(), 'RM 5.00 · Hot');
+        await search.fill('lemon chai');
+        assert.equal(await suggestion('Lemon Chai').textContent(), 'RM 7.00 · Iced', 'Lemon Chai starts on its iced photo');
+        // A flavour word finds the juice in suggestions as well as on the page
+        await search.fill('carrot');
+        assert.equal(await suggestion('Fresh Juice').count(), 1, 'Carrot suggests the juice');
+        await page.locator('#searchClear').click();
+      }],
+      ['large-text-fits', async page => {
+        // Visitors who enlarge text: headings with a time label and card footers wrap instead of running off screen
+        await page.clock.install({time: new Date('2026-10-08T18:30:00+08:00')});
+        for (const width of [320, 390]) {
+          await page.setViewportSize({width, height: 844});
+          for (const prefix of ['', 'zh/', 'ja/', 'ko/']) {
+            await page.goto('https://ishtaa.test/' + prefix + 'menu');
+            await page.addStyleTag({content: 'html{font-size:200%!important}'});
+            const over = await page.evaluate(() => [...document.querySelectorAll('.sec-head *, .row-foot *, .dish .top *, .variant-switch')]
+              .filter(e => e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 0.5).map(e => e.className || e.tagName));
+            assert.deepEqual(over, [], `${width}px ${prefix || 'en'} at 200% text`);
+          }
+        }
       }],
       ['served-from-times', async page => {
         // 15:59:40 on a Thursday, Malaysia time: nasi lemak not yet, but still addable
@@ -282,6 +311,17 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
         assert.equal(await chip.locator('.when-on').isVisible(), true, 'Serving now after four');
         assert.equal(await page.locator('#evening-specials .sec-head .when .when-off').isVisible(), true, 'Evening specials still from 6 pm');
         assert.equal(await page.locator('#tea-time .sec-head .when .when-on').isVisible(), true, 'Tea time is serving at four');
+        // Every boundary, on Malaysia time (this machine's own clock zone differs)
+        const at = async t => { await page.clock.setSystemTime(new Date(t + '+08:00')); await page.clock.runFor(16000); };
+        const on = id => page.locator(`#${id} .sec-head .when .when-on`).isVisible();
+        await at('2026-10-08T14:59:30'); assert.equal(await on('tea-time'), false, 'tea not before 3 pm');
+        await at('2026-10-08T15:00:00'); assert.equal(await on('tea-time'), true, 'tea from 3 pm');
+        await at('2026-10-08T17:59:30'); assert.equal(await on('evening-specials'), false, 'evening not before 6 pm');
+        await at('2026-10-08T18:00:00');
+        assert.equal(await on('evening-specials'), true, 'evening from 6 pm');
+        assert.equal(await on('tea-time'), false, 'tea ends at 6 pm');
+        await at('2026-10-08T22:00:00');
+        assert.equal(await on('nasi-lemak') || await on('evening-specials'), false, 'nothing after closing at 10 pm');
         // Closed on Mondays: never "serving now"
         await page.clock.setFixedTime(new Date('2026-10-12T17:00:00+08:00'));
         await page.goto('https://ishtaa.test/menu');
