@@ -87,10 +87,10 @@
 - **Cardamom Chai (Iced)** — RM 7.00 · Veg
 - **Lemon Chai (Hot)** — RM 5.00 · Veg
 - **Lemon Chai (Iced)** — RM 7.00 · Veg
-- **Black Chai (Hot)** — RM 3.00 · Veg
-- **Black Chai (Iced)** — RM 5.00 · Veg
 - **Sulaiman Black Chai (Hot)** — RM 4.00 · Veg
 - **Sulaiman Black Chai (Iced)** — RM 6.00 · Veg
+- **Black Chai (Hot)** — RM 3.00 · Veg
+- **Black Chai (Iced)** — RM 5.00 · Veg
 - **Honey Lemon Black Chai (Hot)** — RM 7.00 · Veg
 - **Honey Lemon Black Chai (Iced)** — RM 9.00 · Veg
 - **Bru Coffee (Hot)** — RM 5.00 · Veg
@@ -105,8 +105,8 @@
 - **Rose Milk (Iced)** — RM 10.00 · Veg
 - **Fresh Milk (Hot)** — RM 4.00 · Veg
 - **Fresh Milk (Iced)** — RM 8.00 · Veg
-- **Salt / Sweet Lassi (Iced)** — RM 10.00 · Veg
 - **Mango Lassi (Iced)** — RM 12.00 · Veg
+- **Salt / Sweet Lassi (Iced)** — RM 10.00 · Veg
 - **Fresh Orange Juice (Iced)** — RM 12.00 · Veg
 - **Fresh Carrot Juice (Iced)** — RM 12.00 · Veg
 - **Water (Hot)** — RM 1.00 · Veg
@@ -177,10 +177,10 @@
 "Beverages","Cardamom Chai (Iced)","豆蔻奶茶","カルダモンチャイ","카다멈 차이","Iced","7.00","Veg","","","",""
 "Beverages","Lemon Chai (Hot)","柠檬奶茶","レモンチャイ","레몬 차이","Hot","5.00","Veg","","","",""
 "Beverages","Lemon Chai (Iced)","柠檬奶茶","レモンチャイ","레몬 차이","Iced","7.00","Veg","","","",""
-"Beverages","Black Chai (Hot)","纯奶茶","ブラックチャイ（ミルクなし・ストレート）","블랙 차이 (스트레이트 티)","Hot","3.00","Veg","","","",""
-"Beverages","Black Chai (Iced)","纯奶茶","ブラックチャイ（ミルクなし・ストレート）","블랙 차이 (스트레이트 티)","Iced","5.00","Veg","","","",""
 "Beverages","Sulaiman Black Chai (Hot)","苏莱曼黑茶","スライマニ・ブラックチャイ","술라이마니 블랙 차이","Hot","4.00","Veg","","","",""
 "Beverages","Sulaiman Black Chai (Iced)","苏莱曼黑茶","スライマニ・ブラックチャイ","술라이마니 블랙 차이","Iced","6.00","Veg","","","",""
+"Beverages","Black Chai (Hot)","纯奶茶","ブラックチャイ（ミルクなし・ストレート）","블랙 차이 (스트레이트 티)","Hot","3.00","Veg","","","",""
+"Beverages","Black Chai (Iced)","纯奶茶","ブラックチャイ（ミルクなし・ストレート）","블랙 차이 (스트레이트 티)","Iced","5.00","Veg","","","",""
 "Beverages","Honey Lemon Black Chai (Hot)","蜂蜜柠檬纯奶茶","ハニーレモン・ブラックチャイ","허니 레몬 블랙 차이","Hot","7.00","Veg","","","",""
 "Beverages","Honey Lemon Black Chai (Iced)","蜂蜜柠檬纯奶茶","ハニーレモン・ブラックチャイ","허니 레몬 블랙 차이","Iced","9.00","Veg","","","",""
 "Beverages","Bru Coffee (Hot)","Bru 咖啡","ブル・コーヒー（インド最高級プレミアムコーヒー）","브루 커피 (인도 프리미엄 커피)","Hot","5.00","Veg","","","",""
@@ -195,8 +195,8 @@
 "Beverages","Rose Milk (Iced)","玫瑰奶（Bandung）","ローズミルク","로즈 밀크","Iced","10.00","Veg","","","",""
 "Beverages","Fresh Milk (Hot)","鲜牛奶","新鮮な生乳（プレーンミルク）","신선한 생우유","Hot","4.00","Veg","","","",""
 "Beverages","Fresh Milk (Iced)","鲜牛奶","新鮮な生乳（プレーンミルク）","신선한 생우유","Iced","8.00","Veg","","","",""
-"Beverages","Salt / Sweet Lassi (Iced)","咸拉西 / 甜拉西","プレーンラッシー（塩味 / 甘味 選択可能）","플레인 라씨 (솔트 / 스위트 선택)","Iced","10.00","Veg","","","",""
 "Beverages","Mango Lassi (Iced)","芒果拉西","マンゴーラッシー","망고 라씨","Iced","12.00","Veg","","","",""
+"Beverages","Salt / Sweet Lassi (Iced)","咸拉西 / 甜拉西","プレーンラッシー（塩味 / 甘味 選択可能）","플레인 라씨 (솔트 / 스위트 선택)","Iced","10.00","Veg","","","",""
 "Beverages","Fresh Orange Juice (Iced)","","","","Iced","12.00","Veg","","","",""
 "Beverages","Fresh Carrot Juice (Iced)","","","","Iced","12.00","Veg","","","",""
 "Beverages","Water (Hot)","饮用水","お水","물","Hot","1.00","Veg","","","",""
