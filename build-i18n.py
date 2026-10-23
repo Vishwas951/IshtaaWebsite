@@ -885,6 +885,29 @@ T = {
 }
 
 
+# TEMPORARY (Oct 2026): English-only dish renames. zh/ja/ko keep the old names,
+# so each new English name reuses the old name's translation. To revert, put
+# the old names back in menu.html, index.html and FAV_SOURCES, then delete this.
+EN_RENAMED = {
+    "Kerala Fried Chicken": "Fried Chicken",
+    "Chicken Vepudu": "Chicken Varuval",
+    "Hariyali Chicken": "Green Chicken Masala",
+    "Hyderabadi Mutton Dalcha": "Mutton Dhalca",
+    "Royyala Iguru": "Prawn Sambal",
+    "Fish Vepudu": "Fried Fish",
+    "Andhra Fish Pulusu": "Fish Curry",
+    "Fried Potlakaya": "Deep Fried Snake Gourd",
+    "Ghee Bagara Annam": "Basmati Ghee Rice",
+    "Arati Bhojanam with Herbal Ponni White Rice": "Banana Leaf with Herbal Ponni White Rice",
+    "Arati Bhojanam with Ghee Bagara Annam": "Banana Leaf with Basmati Ghee Rice",
+    "Arati Bhojanam — Herbal Ponni White Rice": "Banana Leaf — Herbal Ponni White Rice",
+    "Arati Bhojanam — Ghee Bagara Annam": "Banana Leaf — Basmati Ghee Rice",
+}
+for _t in T.values():
+    for _new, _old in EN_RENAMED.items():
+        _t[_new] = _t[_old]
+
+
 def localize(src_html, page, prefix, cfg, table):
     h = src_html
     code = cfg["code"]
@@ -928,6 +951,8 @@ def localize(src_html, page, prefix, cfg, table):
         def _dish_en(m):
             text = re.sub(r"<[^>]+>", " ", m.group(1))
             text = re.sub(r"\s+", " ", text).strip().lower().replace('"', "")
+            for new in sorted(EN_RENAMED, key=len, reverse=True):  # TEMPORARY: old names
+                text = text.replace(new.lower(), EN_RENAMED[new].lower())
             return m.group(0).replace('<article class="dish', f'<article data-en="{text}" class="dish', 1)
         h = re.sub(r'<article class="dish[^"]*">(.*?)</article>', _dish_en, h, flags=re.S)
         h = re.sub(r'<tr><td>([^<]+)',
@@ -966,10 +991,10 @@ def minify_css():
 # it speaks for: a "from RM x" price must equal the cheapest listed dish, a plain
 # "RM x" must equal that one dish exactly.
 FAV_SOURCES = {
-    "banana-leaf": ["Banana Leaf with Herbal Ponni White Rice", "Banana Leaf with Basmati Ghee Rice"],
-    "green-chicken-masala": ["Green Chicken Masala"],
+    "banana-leaf": ["Arati Bhojanam with Herbal Ponni White Rice", "Arati Bhojanam with Ghee Bagara Annam"],
+    "green-chicken-masala": ["Hariyali Chicken"],
     "mutton-masala": ["Mutton Masala"],
-    "prawn-sambal": ["Prawn Sambal"],
+    "prawn-sambal": ["Royyala Iguru"],
     "butter-cake": ["Plain Butter Cake"],
     "chicken-65": ["Chicken 65"],
 }
