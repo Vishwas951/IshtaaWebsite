@@ -894,6 +894,7 @@ EN_RENAMED = {
     "Hariyali Chicken": "Green Chicken Masala",
     "Hyderabadi Mutton Dalcha": "Mutton Dhalca",
     "Royyala Iguru": "Prawn Sambal",
+    "Royyala Vepudu": "Tawa Fried Prawns",
     "Fish Vepudu": "Fried Fish",
     "Andhra Fish Pulusu": "Fish Curry",
     "Fried Potlakaya": "Deep Fried Snake Gourd",
