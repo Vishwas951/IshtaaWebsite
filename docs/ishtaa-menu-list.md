@@ -31,7 +31,7 @@
 - **Fish Vepudu** — RM 21.90 · Non-Veg
 - **Fish Sambal** — RM 21.90 · Non-Veg
 - **Andhra Fish Pulusu** ⭐ — RM 21.90 · Non-Veg
-- **Polichattu Fish** — RM 39.90 · Non-Veg · Available soon
+- **Polichattu Fish** — RM 39.90 · Non-Veg
 
 ## Eggs
 
@@ -142,7 +142,7 @@
 "Non-Vegetarian Ala Carte","Fish Vepudu","酥炸马鲛鱼","フライドフィッシュ","생선 튀김","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fish Sambal","叁巴马鲛鱼","魚のサンバル","생선 삼발","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Andhra Fish Pulusu","咖喱马鲛鱼","フィッシュカレー","생선 커리","","21.90","Non-Veg","Yes","","",""
-"Non-Vegetarian Ala Carte","Polichattu Fish","喀拉拉香蕉叶烤鱼","ポリチャットゥフィッシュ","폴리차투 피시","","39.90","Non-Veg","","","","Available soon"
+"Non-Vegetarian Ala Carte","Polichattu Fish","喀拉拉香蕉叶烤鱼","ポリチャットゥフィッシュ","폴리차투 피시","","39.90","Non-Veg","","","",""
 "Eggs","Egg Bhurji","印度炒蛋","エッグブルジ","에그 부르지","","10.00","Non-Veg","","","",""
 "Eggs","Masala Omelette","香料煎蛋卷","マサラオムレツ","마살라 오믈렛","","5.00","Non-Veg","","","",""
 "Eggs","Plain Omelette","原味煎蛋卷","プレーンオムレツ","플레인 오믈렛","","4.00","Non-Veg","","","",""

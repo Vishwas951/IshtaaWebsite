@@ -459,7 +459,7 @@ if (tray) {
 const recCards = document.querySelectorAll("#favourites .fav-card[data-rec]");
 if (recCards.length) {
   // Only dishes served all day belong here. Apricot Delight was retired,
-  // polichattu is "available soon", and nasi lemak starts at 4 pm.
+  // and nasi lemak starts at 4 pm.
   const REC_POOLS = {
     morning: ["banana-leaf", "green-chicken-masala", "chicken-65"],
     lunch: ["banana-leaf", "green-chicken-masala", "prawn-sambal"],
