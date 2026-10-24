@@ -71,6 +71,7 @@
 
 ## Desserts
 
+- **Apricot Delight** ⭐ — RM 12.00 · Veg
 - **Payasam** — RM 7.00 · Veg
 - **Kesari** — RM 7.00 · Veg
 - **Plain Butter Cake** ⭐ — RM 8.00 · Veg
@@ -164,6 +165,7 @@
 "Evening Specials","Idiyappam","印度米线（Idiyappam）","イディアッパム","이디야빰","","6.00","Veg","","","","From 6 pm"
 "Evening Specials","Medu Vada","炸扁豆圈（Medu Vada）","メドゥ・ワダ","메두 바다","","6.00","Veg","","","","From 6 pm"
 "Tea Time Snacks","Potato Curry Puff","土豆咖喱角","ポテトカレーパフ","감자 커리퍼프","","1.50","Veg","","","","3 to 6 pm"
+"Desserts","Apricot Delight","杏子甜心","アプリコット・ディライト","살구 딜라이트 (에이프리콧 딜라이트)","","12.00","Veg","Yes","","",""
 "Desserts","Payasam","传统奶布丁（Payasam）","パヤサム","파야삼","","7.00","Veg","","","",""
 "Desserts","Kesari","粗麦甜点（Kesari）","ケサリ","케사리","","7.00","Veg","","","",""
 "Desserts","Plain Butter Cake","原味牛油蛋糕","プレーンバターケーキ","플레인 버터 케이크","","8.00","Veg","Yes","","",""

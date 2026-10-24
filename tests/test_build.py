@@ -59,7 +59,7 @@ class BuildTests(unittest.TestCase):
         result = self.run_build()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.snapshot(), before)
-        self.assertIn("69 dishes, 69 schema offers, 6 homepage cards", result.stdout)
+        self.assertIn("70 dishes, 70 schema offers, 6 homepage cards", result.stdout)
 
     def test_staged_and_unstaged_source_dates(self):
         env = dict(os.environ, GIT_AUTHOR_DATE="2020-01-02T12:00:00+00:00",
