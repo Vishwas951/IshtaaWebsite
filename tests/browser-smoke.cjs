@@ -310,16 +310,12 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
         await page.clock.fastForward(30000);
         assert.equal(await chip.locator('.when-on').isVisible(), true, 'Serving now after four');
         assert.equal(await page.locator('#evening-specials .sec-head .when .when-off').isVisible(), true, 'Evening specials still from 6 pm');
-        assert.equal(await page.locator('#tea-time .sec-head .when .when-on').isVisible(), true, 'Tea time is serving at four');
         // Every boundary, on Malaysia time (this machine's own clock zone differs)
         const at = async t => { await page.clock.setSystemTime(new Date(t + '+08:00')); await page.clock.runFor(16000); };
         const on = id => page.locator(`#${id} .sec-head .when .when-on`).isVisible();
-        await at('2026-10-08T14:59:30'); assert.equal(await on('tea-time'), false, 'tea not before 3 pm');
-        await at('2026-10-08T15:00:00'); assert.equal(await on('tea-time'), true, 'tea from 3 pm');
         await at('2026-10-08T17:59:30'); assert.equal(await on('evening-specials'), false, 'evening not before 6 pm');
         await at('2026-10-08T18:00:00');
         assert.equal(await on('evening-specials'), true, 'evening from 6 pm');
-        assert.equal(await on('tea-time'), false, 'tea ends at 6 pm');
         await at('2026-10-08T22:00:00');
         assert.equal(await on('nasi-lemak') || await on('evening-specials'), false, 'nothing after closing at 10 pm');
         // Closed on Mondays: never "serving now"

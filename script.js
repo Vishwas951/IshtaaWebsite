@@ -868,8 +868,7 @@ document.addEventListener("keydown", (e) => {
 })();
 
 // ---------------------------------------------------------------------
-// Served-from times (nasi lemak 4 pm, evening specials 6 pm, tea time
-// 3 to 6 pm) follow the restaurant's clock, not the visitor's, and flip
+// Served-from times (nasi lemak 4 pm, evening specials 6 pm) follow the restaurant's clock, not the visitor's, and flip
 // between "From 4 pm" and "Serving now" while the page stays open.
 // ---------------------------------------------------------------------
 const whenTags = document.querySelectorAll(".when[data-from]");
