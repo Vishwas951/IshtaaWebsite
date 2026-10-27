@@ -25,7 +25,7 @@
 - **Hyderabadi Mutton Dalcha** ⭐ — RM 21.90 · Non-Veg
 - **Tawa Fried Royyalu (Prawns)** — RM 23.90 · Non-Veg
 - **Royyala Iguru (Prawns)** ⭐ — RM 23.90 · Non-Veg
-- **Prawn Sothy** ⭐ — RM 23.90 · Non-Veg
+- **Royyala Sothy (Prawns)** ⭐ — RM 23.90 · Non-Veg
 - **Tawa Fried Sotong** — RM 21.90 · Non-Veg
 - **Sotong Sambal** — RM 21.90 · Non-Veg
 - **Tawa Fried Fish** — RM 21.90 · Non-Veg
@@ -134,7 +134,7 @@
 "Non-Vegetarian Ala Carte","Hyderabadi Mutton Dalcha","扁豆炖羊肉","マトンダルチャ","머튼 달차","","21.90","Non-Veg","Yes","","",""
 "Non-Vegetarian Ala Carte","Tawa Fried Royyalu (Prawns)","铁板香煎虾","エビのタワフライ","새우 타와 프라이","","23.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Royyala Iguru (Prawns)","叁巴虾","エビのサンバル炒め","새우 삼발 볶음","","23.90","Non-Veg","Yes","","",""
-"Non-Vegetarian Ala Carte","Prawn Sothy","索提奶汁虾","エビのソティ","새우 소디","","23.90","Non-Veg","Yes","","",""
+"Non-Vegetarian Ala Carte","Royyala Sothy (Prawns)","索提奶汁虾","エビのソティ","새우 소디","","23.90","Non-Veg","Yes","","",""
 "Non-Vegetarian Ala Carte","Tawa Fried Sotong","铁板香煎鱿鱼","イカのタワフライ","오징어 타와 프라이","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Sotong Sambal","叁巴鱿鱼","イカのサンバル","오징어 삼발","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Tawa Fried Fish","酥炸马鲛鱼","フライドフィッシュ","생선 튀김","","21.90","Non-Veg","","","",""

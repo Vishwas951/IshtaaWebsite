@@ -904,6 +904,7 @@ EN_RENAMED = {
     "Hyderabadi Mutton Dalcha": "Mutton Dhalca",
     "Royyala Iguru (Prawns)": "Prawn Sambal",
     "Tawa Fried Royyalu (Prawns)": "Tawa Fried Prawns",
+    "Royyala Sothy (Prawns)": "Prawn Sothy",
     "Tawa Fried Fish": "Fried Fish",
     "Andhra Fish Pulusu": "Fish Curry",
     "Fried Potlakaya": "Deep Fried Snake Gourd",
