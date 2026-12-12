@@ -261,9 +261,9 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
         await bru.locator('label', {hasText: 'Iced'}).click();
         assert((await bru.locator('.dish-photo').getAttribute('src')).endsWith('/photos/bru-coffee-iced.webp'));
         // Juice uses the same switch for flavour
-        const juice = page.locator('.drink', {has: page.locator('h3', {hasText: /^Fresh Juice$/})});
+        const juice = page.locator('.drink', {has: page.locator('h3', {hasText: /^Fresh Juices$/})});
         await juice.locator('label', {hasText: 'Carrot'}).click();
-        assert.equal(await juice.locator('.stepper').getAttribute('data-item'), 'Fresh Carrot Juice');
+        assert.equal(await juice.locator('.stepper').getAttribute('data-item'), 'Fresh Juices Carrot');
         // Suggestions quote the price of the version currently chosen, and say which
         const search = page.locator('#menuSearch');
         const suggestion = name => page.locator('#searchSuggest button', {has: page.locator('span', {hasText: new RegExp('^' + name + '$')})}).locator('.s-price');
@@ -277,7 +277,7 @@ const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
         assert.equal(await suggestion('Lemon Chai').textContent(), 'RM 7.00 · Iced', 'Lemon Chai starts on its iced photo');
         // A flavour word finds the juice in suggestions as well as on the page
         await search.fill('carrot');
-        assert.equal(await suggestion('Fresh Juice').count(), 1, 'Carrot suggests the juice');
+        assert.equal(await suggestion('Fresh Juices').count(), 1, 'Carrot suggests the juice');
         await page.locator('#searchClear').click();
       }],
       ['large-text-fits', async page => {
