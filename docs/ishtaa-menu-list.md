@@ -26,8 +26,6 @@
 - **Tawa Fried Royyalu (Prawns)** — RM 23.90 · Non-Veg
 - **Royyala Iguru (Prawns)** ⭐ — RM 23.90 · Non-Veg
 - **Royyala Sothy (Prawns)** ⭐ — RM 23.90 · Non-Veg
-- **Tawa Fried Sotong** — RM 21.90 · Non-Veg
-- **Sotong Sambal** — RM 21.90 · Non-Veg
 - **Tawa Fried Fish** — RM 21.90 · Non-Veg
 - **Fish Sambal** — RM 21.90 · Non-Veg
 - **Andhra Fish Pulusu** ⭐ — RM 21.90 · Non-Veg
@@ -136,8 +134,6 @@
 "Non-Vegetarian Ala Carte","Tawa Fried Royyalu (Prawns)","铁板香煎虾","エビのタワフライ","새우 타와 프라이","","23.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Royyala Iguru (Prawns)","叁巴虾","エビのサンバル炒め","새우 삼발 볶음","","23.90","Non-Veg","Yes","","",""
 "Non-Vegetarian Ala Carte","Royyala Sothy (Prawns)","索提奶汁虾","エビのソティ","새우 소디","","23.90","Non-Veg","Yes","","",""
-"Non-Vegetarian Ala Carte","Tawa Fried Sotong","铁板香煎鱿鱼","イカのタワフライ","오징어 타와 프라이","","21.90","Non-Veg","","","",""
-"Non-Vegetarian Ala Carte","Sotong Sambal","叁巴鱿鱼","イカのサンバル","오징어 삼발","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Tawa Fried Fish","酥炸金目鲈","フライドフィッシュ","생선 튀김","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Fish Sambal","叁巴马鲛鱼","魚のサンバル","생선 삼발","","21.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Andhra Fish Pulusu","咖喱马鲛鱼","フィッシュカレー","생선 커리","","21.90","Non-Veg","Yes","","",""
