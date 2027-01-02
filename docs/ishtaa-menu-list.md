@@ -14,7 +14,7 @@
 
 ## Non-Vegetarian Ala Carte
 
-- **Kerala Fried Chicken** — RM 8.90 · Non-Veg
+- **Kerala Fried Chicken** — RM 9.90 · Non-Veg
 - **Chicken Sambal** — RM 10.90 · Non-Veg
 - **Chicken Vepudu** — RM 10.90 · Non-Veg
 - **Chicken Curry** — RM 10.90 · Non-Veg
@@ -122,7 +122,7 @@
 "Traditional Banana Leaf","Arati Bhojanam with Basmathi Ghee Bagara Annam","香蕉叶巴斯马蒂酥油饭套餐","バナナリーフ（バスマティ・ギーライス）","바나나잎 바스마티 기 라이스 세트","","18.90","Veg","Yes","","",""
 "Ala Carte Rice","Herbal Ponni White Rice","草本粳米白饭","ハーブポンニ白ごはん","허브 폰니 백미밥","","5.00","Veg","","","",""
 "Ala Carte Rice","Basmathi Ghee Bagara Annam","巴斯马蒂酥油饭","バスマティ・ギーライス","바스마티 기 라이스","","10.00","Veg","","","",""
-"Non-Vegetarian Ala Carte","Kerala Fried Chicken","香炸鸡","フライドチキン","프라이드 치킨","","8.90","Non-Veg","","","",""
+"Non-Vegetarian Ala Carte","Kerala Fried Chicken","香炸鸡","フライドチキン","프라이드 치킨","","9.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Chicken Sambal","叁巴鸡","チキンサンバル","닭고기 삼발 볶음","","10.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Chicken Vepudu","鸡肉瓦鲁瓦尔","チキンヴァルヴァル","닭고기 바루발","","10.90","Non-Veg","","","",""
 "Non-Vegetarian Ala Carte","Chicken Curry","咖喱鸡","チキンカレー","치킨 커리","","10.90","Non-Veg","","","",""
